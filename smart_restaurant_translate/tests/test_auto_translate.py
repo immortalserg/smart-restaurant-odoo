@@ -10,11 +10,19 @@ DICTIONARY = {
     ("ru", "fr"): {"Кухня": "Cuisine", "Еда": "Nourriture", "Бар": "Bar"},
     ("fr", "en"): {"Grill": "Grill"},
     ("fr", "ru"): {"Grill": "Гриль"},
+    ("en", "ru"): {"Food": "Еда"},
+    ("en", "fr"): {"Food": "Nourriture"},
+    ("en", "de"): {"Food": "Lebensmittel"},
 }
+LANGUAGE_OF = {"Food": "en", "Grill": "fr", "Кухня": "ru", "Еда": "ru", "Бар": "ru"}
 
 
 def fake_translate(self, text, source, target):
     return DICTIONARY[(source, target)][text]
+
+
+def fake_detect(self, text):
+    return [(LANGUAGE_OF.get(text, "ru"), 90.0)]
 
 
 @tagged("post_install", "-at_install")
@@ -35,12 +43,33 @@ class TestAutoTranslate(TransactionCase):
             [("res_model", "=", record._name), ("res_id", "=", record.id)], order="id"
         )
 
-    def _run_queue(self, translate=fake_translate):
+    def _run_queue(self, translate=fake_translate, detect=fake_detect):
+        """Process the queue until empty (re-sourced jobs queue new ones)."""
+        processed = self.Job
+        Job = type(self.Job)
+        with (
+            patch.object(Job, "_lt_translate", translate),
+            patch.object(Job, "_lt_detect", detect),
+        ):
+            for _round in range(3):
+                jobs = self.Job.search([("state", "=", "queued")], order="id") - processed
+                if not jobs:
+                    break
+                cache = {}
+                for job in jobs:
+                    job._process(SUPPORTED, cache)
+                processed |= jobs
+        return processed
+
+    def _run_queue_once(self, translate):
         jobs = self.Job.search([("state", "=", "queued")], order="id")
-        with patch.object(type(self.Job), "_lt_translate", translate):
+        Job = type(self.Job)
+        with (
+            patch.object(Job, "_lt_translate", translate),
+            patch.object(Job, "_lt_detect", fake_detect),
+        ):
             for job in jobs:
-                job._process(SUPPORTED)
-        return jobs
+                job._process(SUPPORTED, {})
 
     def _names(self, record):
         return {lang: record.with_context(lang=lang).name for lang in ("en_US", "ru_RU", "fr_FR")}
@@ -108,11 +137,11 @@ class TestAutoTranslate(TransactionCase):
             raise ConnectionError("LibreTranslate down")
 
         for _attempt in range(4):
-            self._run_queue(broken)
+            self._run_queue_once(broken)
         jobs = self._jobs(station)
         self.assertEqual(set(jobs.mapped("state")), {"queued"})
         self.assertEqual(set(jobs.mapped("attempts")), {4})
-        self._run_queue(broken)
+        self._run_queue_once(broken)
         self.assertEqual(set(jobs.mapped("state")), {"failed"})
         jobs.action_retry()
         self._run_queue()
@@ -150,3 +179,73 @@ class TestAutoTranslate(TransactionCase):
         self.assertEqual(libretranslate_code("pt_BR", SUPPORTED), "pt-BR")
         self.assertEqual(libretranslate_code("zh_CN", SUPPORTED), "zh-Hans")
         self.assertIsNone(libretranslate_code("lb_LU", SUPPORTED))
+
+    def test_english_name_typed_in_russian_interface(self):
+        self.env["res.lang"]._activate_lang("de_DE")
+        category = self.env["pos.category"].with_context(lang="ru_RU").create({"name": "Food"})
+        self._run_queue()
+        self.assertEqual(
+            {
+                lang: category.with_context(lang=lang).name
+                for lang in ("en_US", "ru_RU", "fr_FR", "de_DE")
+            },
+            {"en_US": "Food", "ru_RU": "Еда", "fr_FR": "Nourriture", "de_DE": "Lebensmittel"},
+        )
+        Manual = self.env["sr.translate.manual"]
+        self.assertEqual(Manual._manual_langs(category, "name"), {"en_US"})
+
+    def test_existing_english_name_with_russian_user(self):
+        """The reported case: "Food" created before the module, then translated with a
+        Russian interface."""
+        self.env["ir.config_parameter"].sudo().set_bool("smart_restaurant_translate.enabled", False)
+        category = self.env["pos.category"].with_context(lang="ru_RU").create({"name": "Food"})
+        self.env["ir.config_parameter"].sudo().set_bool("smart_restaurant_translate.enabled", True)
+        self.env["pos.category"]._sr_translate_existing("ru_RU")
+        self._run_queue()
+        self.assertEqual(category.with_context(lang="ru_RU").name, "Еда")
+        self.assertEqual(category.with_context(lang="fr_FR").name, "Nourriture")
+
+    def test_low_confidence_detection_keeps_user_language(self):
+        def unsure(self, text):
+            return [("en", 20.0)]
+
+        station = self.Station.with_context(lang="ru_RU").create({"name": "Кухня"})
+        self._run_queue(detect=unsure)
+        self.assertEqual(station.with_context(lang="ru_RU").name, "Кухня")
+        self.assertEqual(station.with_context(lang="en_US").name, "Kitchen")
+
+    def test_detection_can_be_disabled(self):
+        self.env["ir.config_parameter"].sudo().set_bool(
+            "smart_restaurant_translate.no_detect", True
+        )
+        calls = []
+
+        def spy(self, text):
+            calls.append(text)
+            return [("en", 99.0)]
+
+        self.Station.with_context(lang="ru_RU").create({"name": "Кухня"})
+        self._run_queue(detect=spy)
+        self.assertFalse(calls)
+
+    def test_detection_failure_translates_from_user_language(self):
+        def down(self, text):
+            raise ConnectionError("detect down")
+
+        station = self.Station.with_context(lang="ru_RU").create({"name": "Кухня"})
+        self._run_queue(detect=down)
+        self.assertEqual(station.with_context(lang="fr_FR").name, "Cuisine")
+
+    def test_russian_text_saved_from_english_interface(self):
+        """The reported queue: names typed in Russian while the interface was English are
+        stored only as en_US; translating into en_US must not change the Russian source."""
+        self.env["ir.config_parameter"].sudo().set_bool("smart_restaurant_translate.enabled", False)
+        station = self.Station.with_context(lang="en_US").create({"name": "Кухня"})
+        self.assertNotIn("ru_RU", dict(station._get_stored_translations("name")))
+        self.env["ir.config_parameter"].sudo().set_bool("smart_restaurant_translate.enabled", True)
+        self.Station._sr_translate_existing("ru_RU")
+        jobs = self._run_queue()
+        self.assertEqual(
+            self._names(station), {"en_US": "Kitchen", "ru_RU": "Кухня", "fr_FR": "Cuisine"}
+        )
+        self.assertNotIn("cancelled", jobs.mapped("state"))

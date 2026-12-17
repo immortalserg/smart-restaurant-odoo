@@ -20,6 +20,14 @@
                                 <field name="sr_translate_api_key" password="True"/>
                             </div>
                             <div class="row">
+                                <label for="sr_translate_detect_confidence" class="col-lg-3 o_light_label"/>
+                                <field name="sr_translate_detect_confidence" readonly="sr_translate_no_detect"/>
+                            </div>
+                            <div class="row">
+                                <label for="sr_translate_no_detect" class="col-lg-3 o_light_label"/>
+                                <field name="sr_translate_no_detect"/>
+                            </div>
+                            <div class="row">
                                 <label for="sr_translate_timeout" class="col-lg-3 o_light_label"/>
                                 <field name="sr_translate_timeout"/>
                             </div>

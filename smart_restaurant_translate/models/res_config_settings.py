@@ -13,6 +13,17 @@ class ResConfigSettings(models.TransientModel):
     sr_translate_api_key = fields.Char(
         "LibreTranslate API key", config_parameter=PARAM_PREFIX + "api_key"
     )
+    sr_translate_no_detect = fields.Boolean(
+        "Disable language detection",
+        config_parameter=PARAM_PREFIX + "no_detect",
+        help="By default the language of a new name is detected, so an English name typed "
+        "in a Russian interface is translated from English.",
+    )
+    sr_translate_detect_confidence = fields.Integer(
+        "Minimum detection confidence (%)",
+        default=50,
+        config_parameter=PARAM_PREFIX + "detect_confidence",
+    )
     sr_translate_timeout = fields.Integer(
         "Timeout (s)", default=20, config_parameter=PARAM_PREFIX + "timeout"
     )

@@ -62,6 +62,9 @@ class TranslateJob(models.Model):
         required=True,
         index=True,
     )
+    source_checked = fields.Boolean(
+        help="The language of the source text was already checked by language detection."
+    )
     attempts = fields.Integer(default=0)
     error = fields.Text()
     done_date = fields.Datetime()
@@ -76,6 +79,8 @@ class TranslateJob(models.Model):
             "url": params.get_str(PARAM_PREFIX + "url").strip().rstrip("/"),
             "api_key": params.get_str(PARAM_PREFIX + "api_key"),
             "timeout": params.get_int(PARAM_PREFIX + "timeout") or 20,
+            "detect": not params.get_bool(PARAM_PREFIX + "no_detect"),
+            "detect_confidence": params.get_int(PARAM_PREFIX + "detect_confidence", 50),
         }
 
     @api.model
@@ -124,10 +129,49 @@ class TranslateJob(models.Model):
         )
         return result["translatedText"]
 
+    @api.model
+    def _lt_detect(self, text):
+        """Return ``[(libretranslate_code, confidence 0-100), ...]``, best first."""
+        result = self._lt_request("/detect", {"q": text})
+        return [(item["language"], float(item.get("confidence") or 0)) for item in result]
+
+    @api.model
+    def _detect_odoo_lang(self, text, supported, cache):
+        """Installed Odoo language the text is written in, or None when unsure."""
+        if text in cache:
+            return cache[text]
+        settings = self._get_settings()
+        lang = None
+        if settings["detect"]:
+            installed = {code for code, _name in self.env["res.lang"].get_installed()} | {"en_US"}
+
+            # When several Odoo languages share a code, prefer the main variant
+            # (en_US, fr_FR, de_DE, ru_RU) over regional ones (en_GB, fr_BE).
+            def main_variant_first(odoo_lang):
+                base, _sep, country = odoo_lang.partition("_")
+                return (odoo_lang != "en_US" and base.upper() != country, odoo_lang)
+
+            by_code = {}
+            for odoo_lang in sorted(installed, key=main_variant_first):
+                code = libretranslate_code(odoo_lang, supported)
+                if code:
+                    by_code.setdefault(code, odoo_lang)
+            try:
+                detections = self._lt_detect(text)
+            except Exception as error:  # noqa: BLE001 — translate from the user's language
+                _logger.info("LibreTranslate language detection failed: %s", error)
+                detections = []
+            if detections:
+                code, confidence = detections[0]
+                if confidence >= settings["detect_confidence"]:
+                    lang = by_code.get(code)
+        cache[text] = lang
+        return lang
+
     # -- queue -------------------------------------------------------------------
 
     @api.model
-    def _enqueue(self, record, field_name, source_lang, target_langs):
+    def _enqueue(self, record, field_name, source_lang, target_langs, checked=False):
         """Queue translations of ``record.field_name`` from ``source_lang``."""
         record.ensure_one()
         text = record.with_context(lang=source_lang)[field_name]
@@ -143,6 +187,15 @@ class TranslateJob(models.Model):
         ).write({"state": "cancelled", "error": "Superseded by a newer source text"})
         if not text or not target_langs:
             return Job
+        # Pin the source text to its language. Without an explicit value the language
+        # falls back to en_US, and translating into en_US would change the source.
+        # StoredTranslations answers every language through fallback, so check the
+        # raw dict for an explicit value.
+        stored = dict(record.sudo()._get_stored_translations(field_name) or {})
+        if source_lang not in stored:
+            record.sudo().with_context(sr_translate_auto=True).update_field_translations(
+                field_name, {source_lang: text}
+            )
         jobs = Job.create(
             [
                 {
@@ -152,6 +205,7 @@ class TranslateJob(models.Model):
                     "source_lang": source_lang,
                     "target_lang": lang,
                     "source_text": text,
+                    "source_checked": checked,
                 }
                 for lang in sorted(target_langs)
             ]
@@ -172,12 +226,13 @@ class TranslateJob(models.Model):
             _logger.warning("LibreTranslate unavailable: %s", error)
             return
         remaining = len(jobs)
+        detect_cache = {}
         for job in jobs:
-            job._process(supported)
+            job._process(supported, detect_cache)
             remaining -= 1
             self.env["ir.cron"]._commit_progress(1, remaining=remaining)
 
-    def _process(self, supported):
+    def _process(self, supported, detect_cache=None):
         """Translate one job. ``supported``: LibreTranslate language codes."""
         self.ensure_one()
         if self.state != "queued":
@@ -194,6 +249,13 @@ class TranslateJob(models.Model):
         if self.env["sr.translate.manual"]._is_manual(record, self.field_name, self.target_lang):
             self.write({"state": "skipped", "error": "Translation was edited manually"})
             return
+        if not self.source_checked:
+            detected = self._detect_odoo_lang(
+                self.source_text, supported, {} if detect_cache is None else detect_cache
+            )
+            if detected and detected != self.source_lang:
+                self._resource(record, detected)
+                return
         source = libretranslate_code(self.source_lang, supported)
         target = libretranslate_code(self.target_lang, supported)
         if not source or not target:
@@ -226,6 +288,29 @@ class TranslateJob(models.Model):
                 "translated_text": text,
                 "error": False,
                 "done_date": fields.Datetime.now(),
+            }
+        )
+
+    def _resource(self, record, real_lang):
+        """The text was typed in ``real_lang``, not in the writer's language.
+
+        Store it as ``real_lang``, make the writer's language translatable again and
+        queue every non-manual language from ``real_lang``.
+        """
+        Manual = self.env["sr.translate.manual"]
+        field_name = self.field_name
+        Manual._unmark(record, field_name, [self.source_lang])
+        record.sudo().with_context(sr_translate_auto=True).update_field_translations(
+            field_name, {real_lang: self.source_text}
+        )
+        Manual._mark(record, field_name, [real_lang])
+        langs = {code for code, _name in self.env["res.lang"].get_installed()} | {"en_US"}
+        targets = langs - Manual._manual_langs(record, field_name) - {real_lang}
+        self._enqueue(record, field_name, real_lang, targets, checked=True)
+        self.write(
+            {
+                "state": "cancelled",
+                "error": f"Text is in {real_lang}; translations queued from {real_lang}",
             }
         )
 

@@ -1,0 +1,118 @@
+# CLAUDE.md — SmartRestaurant for Odoo
+
+Context for AI assistants (and humans) joining this project. Read this file fully before
+changing anything. Talk to the user in the language they write in (the project owner,
+Sergei / `immortalserg`, writes in Russian).
+
+## What this project is
+
+Free, MIT-licensed restaurant modules for **Odoo 20 Community**, built as a long-term
+product. Goals: simplified restaurant setup, an **own kitchen display system (KDS)**
+(Odoo's Preparation Display is Enterprise-only), catalog tooling (recipes, import/export,
+photos, modifiers) and automatic translations via LibreTranslate.
+
+Decisions already made — do not reopen without the user asking:
+- Platform: Odoo **20** Community (not 19, not Enterprise). One branch per Odoo major
+  version, OCA style: `20.0` is the default branch.
+- Native Odoo addons, not an external frontend. Reuse native POS, `pos_restaurant`,
+  `pos_self_order`, `mrp` (kit BoMs for recipes) instead of rebuilding them.
+- License: MIT (`'license': 'Other OSI approved licence'` in manifests).
+- Own KDS module (`smart_restaurant_kds`).
+
+## Repositories
+
+| Repo | Role |
+|---|---|
+| `immortalserg/smart-restaurant-odoo` (this) | The Odoo modules |
+| `immortalserg/ha-apps` | Home Assistant apps that run Odoo; test environment (see below) |
+| `immortalserg/SmartRestaurant` | Legacy FastAPI frontend for ERPNext/URY. Reference only; its requirements are copied to `docs/legacy-erpnext-requirements.md` |
+
+## Current state (2026-12-17)
+
+- `smart_restaurant_base`: security privilege "SmartRestaurant" with groups Cook,
+  Cashier, Manager. Cook implies only `base.group_user` (no POS/sales access);
+  Cashier implies `point_of_sale.group_pos_user`; Manager implies Cook, Cashier and
+  `point_of_sale.group_pos_manager`. A combined cashier/cook gets both groups.
+- `smart_restaurant_kds`: model `sr.kds.station` (name, sequence, active, color,
+  company, `pos_config_ids`, `pos_category_ids`), unique name per company, multi-company
+  rule, list/form views, menu Point of Sale → Configuration → Kitchen Stations.
+  `_accepts(product, pos_config)` routes by POS category including parent categories
+  and by point of sale; empty filters mean "everything".
+- 8 tests (roles, routing, uniqueness, access), green locally on Odoo 20.0 source and
+  in GitHub Actions (`odoo:20` image).
+- Installed by the owner on the Home Assistant test instance.
+
+## Next step
+
+KDS MVP, see `docs/roadmap.md`. First research task: find in Odoo **20.0** source where
+the POS sends an order to the kitchen (preparation changes / kitchen printing path in
+`point_of_sale` and `pos_restaurant`) and hook ticket creation there — tickets must be
+created when the order is sent to the kitchen, not at payment, so prepayment and
+postpayment both work. Self-order kiosk orders must go the same way. Then:
+`sr.kds.ticket` / `sr.kds.ticket.line` with states accepted → preparing → ready →
+handed over, timestamps and user per transition; real-time via `bus.bus`; standalone
+OWL screen on its own route for tablets / Fully Kiosk with a low-privilege device user;
+pickup display. Add-on order (re-order at an open table) creates a new ticket;
+cancellations are marked on the existing ticket.
+
+## Odoo 20 specifics (verified against 20.0 source — differ from older docs and from 19)
+
+- Access rights: `security/ir.access.csv`, **not** `ir.model.access.csv`. Columns:
+  `id,name,model_id,group_id/id,operation,domain`. `model_id` is the model name
+  (e.g. `sr.kds.station`), `operation` is a subset of `crud`, empty `group_id` + domain
+  makes a global record rule (e.g. `"[('company_id', 'in', company_ids)]"`).
+  `ir.access` exists only in 20; Odoo 19 modules cannot be reused as-is.
+- Groups: `res.groups.privilege` (with `category_id`), groups use `privilege_id`.
+  Users: `group_ids` (not `groups_id`). Groups have `user_ids`.
+- SQL constraints: `_name_x = models.Constraint("unique (...)", "message")`.
+- Views: `<list>` (not `<tree>`). Demo data is off by default.
+- Manifest version format: `20.0.x.y.z`. pylint-odoo wants `README.rst` per module and
+  no redundant `installable: True`.
+- Product POS categories: `product.template.pos_categ_ids` (many2many `pos.category`,
+  hierarchical via `parent_id`).
+
+## Rules
+
+- Extend Odoo only through inheritance, `patch()` and `t-inherit`. **Never copy files
+  from Odoo (LGPL-3) or OCA (AGPL-3)** into this repo: copied code keeps its license and
+  cannot be MIT.
+- Keep modules thin and on public extension points; a port to Odoo 21 is expected yearly.
+- Every model change ships with tests (`TransactionCase`, tag `post_install`, `-at_install`).
+- Model prefix `sr.`; module prefix `smart_restaurant_`.
+- `pre-commit run --all-files` must pass (ruff, ruff-format, pylint-odoo).
+- Work on a feature branch and open a PR to `20.0` unless the user says otherwise.
+  Ask before pushing to `20.0`, creating repos or changing repo settings.
+
+## Develop and test
+
+Local (no Docker): Odoo 20 from source + PostgreSQL 16.
+
+```sh
+git clone --depth 1 -b 20.0 https://github.com/odoo/odoo ../odoo
+python3 -m venv ../venv && ../venv/bin/pip install psycopg2-binary -r ../odoo/requirements.txt
+# (drop psycopg2 and python-ldap from requirements if they fail to build)
+../venv/bin/python ../odoo/odoo-bin -d sr_test --db_host <host> --db_user <user> \
+  --addons-path=../odoo/addons,../odoo/odoo/addons,. \
+  -i smart_restaurant_kds --test-tags /smart_restaurant_base,/smart_restaurant_kds \
+  --stop-after-init --log-level=test
+```
+
+Docker: `docker compose up -d` (Odoo on 127.0.0.1:8069). CI: `.github/workflows/ci.yml`
+runs pre-commit and the module tests in `odoo:20`.
+
+## Test environment of the owner (Home Assistant)
+
+`immortalserg/ha-apps` provides four apps sharing one external PostgreSQL:
+
+| App | Port | Databases | Extra modules folder |
+|---|---|---|---|
+| Odoo 19 / Odoo 19 DEV (legacy, do not change) | 8069 / 8070 | `odoo*` / `odoo_dev*` | — |
+| `odoo20` | 8071 | `o20_*` | `/share/odoo20/addons` (read-only) |
+| `odoo20_dev` | 8072 | `o20dev`, `o20dev_*` | `/share/odoo20_dev/addons` (read-only) |
+
+The owner's `/share/odoo20_dev/addons` is a git clone of this repo (branch `20.0`),
+also mounted on his workstation at `/share` over SMB. Deploy a change to the test
+instance: `git -C /share/odoo20_dev/addons pull`, restart the `odoo20_dev` app, then
+Apps → module → Upgrade in Odoo (developer mode). Upgrade is required for new fields,
+views and access rights. Python-code modules cannot be uploaded through Odoo's web
+"Import Module".

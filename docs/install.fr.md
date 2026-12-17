@@ -6,7 +6,7 @@
 
 - **Odoo 20 Community.** Les modules ne s'installent pas sur Odoo 19 ou antérieur (ils utilisent le nouveau système de droits d'Odoo 20).
 - La base PostgreSQL utilisée par votre Odoo.
-- Modules : `smart_restaurant_base` (rôles) et `smart_restaurant_kds` (postes de cuisine). Point de Vente et Restaurant sont installés automatiquement comme dépendances.
+- Modules : `smart_restaurant_base` (rôles), `smart_restaurant_kds` (postes de cuisine) et `smart_restaurant_translate` (traduction automatique via LibreTranslate, optionnel). Point de Vente et Restaurant sont installés automatiquement comme dépendances.
 
 ## Quelle branche choisir
 
@@ -56,6 +56,15 @@ Odoo est accessible sur `http://localhost:8069`. Créez une base de données et 
 4. Sur **SmartRestaurant KDS**, cliquez sur **Activer**.
 
 L'import par Applications → Importer un module ne fonctionne pas : Odoo n'accepte ainsi que des modules sans code Python.
+
+## Traduction automatique (LibreTranslate)
+
+1. Installez le module **SmartRestaurant Auto Translate** (Applications).
+2. Paramètres → Langues : activez les langues souhaitées (par exemple le russe et le français).
+3. Point de Vente → Configuration → Paramètres → bloc **Automatic translation (LibreTranslate)** : activez-le, indiquez l'adresse du serveur, par exemple `http://192.168.20.99:5000` (pas `localhost` : Odoo tourne dans son propre conteneur), et la clé API si le serveur en demande une. Enregistrez puis cliquez sur **Test connection**.
+4. Pour les enregistrements existants, cliquez sur **Translate existing names** : les langues qui affichent encore le même texte que votre langue sont mises en file d'attente.
+
+Fonctionnement : à la création ou à la modification du nom d'un produit, d'une catégorie PdV ou d'un poste dans n'importe quelle langue, les autres langues actives sont traduites en arrière-plan en quelques secondes. Une traduction corrigée à la main (fenêtre Traduire ou formulaire dans cette langue) n'est plus jamais écrasée. Si vous videz une langue dans la fenêtre Traduire, elle redevient automatique. File d'attente et erreurs : Point de Vente → Configuration → **Translation Queue**.
 
 ## Vérification
 

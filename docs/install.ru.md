@@ -6,7 +6,7 @@
 
 - **Odoo 20 Community.** На Odoo 19 и ниже модули не установятся (используется новая система прав Odoo 20).
 - PostgreSQL, на котором работает ваш Odoo.
-- Модули: `smart_restaurant_base` (роли) и `smart_restaurant_kds` (кухонные станции). Point of Sale и Restaurant ставятся автоматически как зависимости.
+- Модули: `smart_restaurant_base` (роли), `smart_restaurant_kds` (кухонные станции) и `smart_restaurant_translate` (автоперевод через LibreTranslate, по желанию). Point of Sale и Restaurant ставятся автоматически как зависимости.
 
 ## Какую ветку брать
 
@@ -56,6 +56,15 @@ Odoo откроется на `http://localhost:8069`. Создайте базу 
 4. У **SmartRestaurant KDS** нажмите **Activate**.
 
 Загрузить модули через Apps → Import Module не получится: Odoo принимает так только модули без Python-кода.
+
+## Автоперевод (LibreTranslate)
+
+1. Установите модуль **SmartRestaurant Auto Translate** (Apps).
+2. Settings → Languages: активируйте нужные языки (например, русский и французский).
+3. Point of Sale → Configuration → Settings → блок **Automatic translation (LibreTranslate)**: включите, укажите адрес сервера, например `http://192.168.20.99:5000` (не `localhost`: Odoo работает в своём контейнере), и API-ключ, если сервер его требует. Сохраните и нажмите **Test connection**.
+4. Для уже созданных записей нажмите **Translate existing names**: в очередь попадут языки, где пока стоит тот же текст, что и на вашем языке.
+
+Как работает: при создании или изменении названия товара, категории POS или станции на любом языке остальные активные языки переводятся в фоне за несколько секунд. Перевод, исправленный вручную (окно Translate или форма на этом языке), больше не перезаписывается. Если очистить язык в окне Translate, он снова станет автоматическим. Очередь и ошибки: Point of Sale → Configuration → **Translation Queue**.
 
 ## Проверка
 

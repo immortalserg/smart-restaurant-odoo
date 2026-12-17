@@ -14,7 +14,7 @@ Successor of [immortalserg/SmartRestaurant](https://github.com/immortalserg/Smar
 | `smart_restaurant_base` | skeleton | Security groups (cashier, cook, manager), later the setup wizard |
 | `smart_restaurant_kds` | skeleton | Kitchen stations; tickets, real-time KDS UI and pickup display planned |
 | `smart_restaurant_catalog` | planned | Dish/ingredient import-export, recipes as kit BoMs, bulk photos, modifiers |
-| `smart_restaurant_translate` | planned | LibreTranslate queue writing native Odoo field translations |
+| `smart_restaurant_translate` | working | Automatic translation of product, POS category and station names through LibreTranslate; manual translations are kept |
 | `smart_restaurant_pos` | planned | POS and self-order kiosk UI extensions |
 
 See [docs/roadmap.md](docs/roadmap.md).
@@ -37,8 +37,8 @@ docker compose up -d
 Run the module tests:
 
 ```sh
-docker compose run --rm odoo odoo -d sr_test -i smart_restaurant_base,smart_restaurant_kds \
-  --test-tags /smart_restaurant_base,/smart_restaurant_kds --stop-after-init \
+docker compose run --rm odoo odoo -d sr_test -i smart_restaurant_translate \
+  --test-tags /smart_restaurant_base,/smart_restaurant_kds,/smart_restaurant_translate --stop-after-init \
   --db_host db --db_user odoo --db_password odoo
 ```
 

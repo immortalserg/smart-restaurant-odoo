@@ -38,8 +38,18 @@ Decisions already made — do not reopen without the user asking:
   rule, list/form views, menu Point of Sale → Configuration → Kitchen Stations.
   `_accepts(product, pos_config)` routes by POS category including parent categories
   and by point of sale; empty filters mean "everything".
-- 8 tests (roles, routing, uniqueness, access), green locally on Odoo 20.0 source and
-  in GitHub Actions (`odoo:20` image).
+- `smart_restaurant_translate` (on `develop`): mixin `sr.auto.translate.mixin` with
+  `_sr_translate_fields`, applied to `pos.category`, `product.template`, `sr.kds.station`
+  (`name`). A write in language L marks L manual and queues `sr.translate.job` for every
+  other installed non-manual language; `_update_field_translations` (Translate dialog)
+  marks/unmarks `sr.translate.manual`; `web_override_translations` re-sources. Cron
+  `ir_cron_sr_translate` (triggered on enqueue) calls LibreTranslate `/languages` and
+  `/translate`, cancels stale jobs, retries 5 times. Settings in POS settings
+  (`smart_restaurant_translate.enabled|url|api_key|timeout`), "Translate existing names"
+  button, menu POS → Configuration → Translation Queue. To translate a new model, add it
+  in `models/translated_models.py` and to `TRANSLATED_MODELS`.
+- 19 module tests (roles, routing, uniqueness, access, translation rules with mocked
+  LibreTranslate), green locally on Odoo 20.0 source and in GitHub Actions (`odoo:20`).
 - Installed by the owner on the Home Assistant test instance.
 
 ## Next step
@@ -68,6 +78,11 @@ cancellations are marked on the existing ticket.
 - Views: `<list>` (not `<tree>`). Demo data is off by default.
 - Manifest version format: `20.0.x.y.z`. pylint-odoo wants `README.rst` per module and
   no redundant `installable: True`.
+- System parameters: typed API `get_bool/get_int/get_str` and `set_bool/set_int/set_str`
+  on `ir.config_parameter` (`get_param`/`set_param` no longer exist).
+- A record created in language L (L ≠ en_US) stores the same text for `en_US` and L;
+  other languages fall back to `en_US`. The web Translate dialog saves through
+  `_update_field_translations` (route `/web/translations/save_translation_for_field`).
 - Product POS categories: `product.template.pos_categ_ids` (many2many `pos.category`,
   hierarchical via `parent_id`).
 
@@ -132,7 +147,8 @@ python3 -m venv ../venv && ../venv/bin/pip install psycopg2-binary -r ../odoo/re
 # (drop psycopg2 and python-ldap from requirements if they fail to build)
 ../venv/bin/python ../odoo/odoo-bin -d sr_test --db_host <host> --db_user <user> \
   --addons-path=../odoo/addons,../odoo/odoo/addons,. \
-  -i smart_restaurant_kds --test-tags /smart_restaurant_base,/smart_restaurant_kds \
+  -i smart_restaurant_translate \
+  --test-tags /smart_restaurant_base,/smart_restaurant_kds,/smart_restaurant_translate \
   --stop-after-init --log-level=test
 ```
 

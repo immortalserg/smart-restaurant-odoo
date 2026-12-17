@@ -34,7 +34,7 @@ jobs:
         run: |
           odoo -d sr_ci --db_host db --db_user odoo --db_password odoo \
             --addons-path="$GITHUB_WORKSPACE,/usr/lib/python3/dist-packages/odoo/addons" \
-            -i smart_restaurant_base,smart_restaurant_kds,smart_restaurant_translate \
-            --test-tags /smart_restaurant_base,/smart_restaurant_kds,/smart_restaurant_translate \
+            -i smart_restaurant_base,smart_restaurant_kds,smart_restaurant_translate,smart_restaurant_catalog \
+            --test-tags /smart_restaurant_base,/smart_restaurant_kds,/smart_restaurant_translate,/smart_restaurant_catalog \
             --stop-after-init --log-level=test 2>&1 | tee odoo.log
           ! grep -E "(ERROR|CRITICAL) sr_ci" odoo.log

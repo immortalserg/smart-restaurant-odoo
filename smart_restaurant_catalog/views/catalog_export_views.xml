@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_sr_catalog_export_form" model="ir.ui.view">
+        <field name="name">sr.catalog.export.form</field>
+        <field name="model">sr.catalog.export</field>
+        <field name="arch" type="xml">
+            <form string="Export catalog">
+                <p>The file can be edited and imported back: existing products are matched by
+                   Reference, otherwise by name.</p>
+                <group>
+                    <field name="file_format" widget="radio"/>
+                    <field name="include_ingredients"/>
+                    <field name="include_dishes"/>
+                </group>
+                <footer>
+                    <button name="action_export" type="object" string="Download" class="btn-primary"/>
+                    <button string="Close" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_sr_catalog_export" model="ir.actions.act_window">
+        <field name="name">Export catalog</field>
+        <field name="res_model">sr.catalog.export</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

@@ -6,7 +6,7 @@
 
 - **Odoo 20 Community.** Les modules ne s'installent pas sur Odoo 19 ou antérieur (ils utilisent le nouveau système de droits d'Odoo 20).
 - La base PostgreSQL utilisée par votre Odoo.
-- Modules : `smart_restaurant_base` (rôles), `smart_restaurant_kds` (postes de cuisine) et `smart_restaurant_translate` (traduction automatique via LibreTranslate, optionnel). Point de Vente et Restaurant sont installés automatiquement comme dépendances.
+- Modules : `smart_restaurant_base` (rôles), `smart_restaurant_kds` (postes de cuisine) `smart_restaurant_translate` (traduction automatique via LibreTranslate, optionnel) et `smart_restaurant_catalog` (ingrédients, recettes, import/export, photos ; installe le module Fabrication). Point de Vente et Restaurant sont installés automatiquement comme dépendances.
 
 ## Quelle branche choisir
 
@@ -65,6 +65,16 @@ L'import par Applications → Importer un module ne fonctionne pas : Odoo n'acce
 4. Pour les enregistrements existants, cliquez sur **Translate existing names** : les langues qui affichent encore le même texte que votre langue sont mises en file d'attente.
 
 Fonctionnement : à la création ou à la modification du nom d'un produit, d'une catégorie PdV ou d'un poste dans n'importe quelle langue, les autres langues actives sont traduites en arrière-plan en quelques secondes. Une traduction corrigée à la main (fenêtre Traduire ou formulaire dans cette langue) n'est plus jamais écrasée. Si vous videz une langue dans la fenêtre Traduire, elle redevient automatique. File d'attente et erreurs : SmartRestaurant → Configuration → **Translation Queue**.
+
+## Catalogue : ingrédients, recettes, import et photos
+
+Installez **SmartRestaurant Catalog**. Dans SmartRestaurant → **Catalog** :
+
+- **Ingredients** — ingrédients (produits stockés, non vendus au PdV). Chaque fiche produit a la case **Ingredient**.
+- **Recipes** — recettes (nomenclatures de type « Kit ») : la vente d'un plat consomme ses ingrédients. Une ligne peut être **Removable** (le client peut la retirer). Les suppléments payants sont dans l'onglet **Paid extras** du plat.
+- **Export** — Excel (feuilles Ingredients, Dishes, Recipes) ou JSON ; c'est aussi le modèle d'import.
+- **Import** — Excel/JSON avec aperçu « New / Changed / Unchanged / Error », cases « Apply », puis **Apply**. Les produits existants sont reconnus par la Référence, sinon par le nom. Unités : kg, g, L, ml, Units. Les en-têtes peuvent être en français (Nom, Catégorie, Prix, Plat, Ingrédient, Quantité, Type). Type de ligne : required / removable / extra (obligatoire / retirable / supplément). Un plat sans lignes de recette dans le fichier garde sa recette.
+- **Upload Photos** — choisissez beaucoup de photos ou un ZIP, nommées comme les produits (`Burger.jpg`, `cheese_burger.png` ou la Référence), dans n'importe quelle langue active ; majuscules, espaces, « _ » et « - » sans importance. **Match** montre ce qui correspond, ce qui est proche (à confirmer) et ce qui manque (à choisir à la main). **Save photos** enregistre.
 
 ## Vérification
 

@@ -54,7 +54,16 @@ Decisions already made — do not reopen without the user asking:
   the source text is pinned to its language before queueing, "Translate existing names"
   button, menu SmartRestaurant → Configuration → Translation Queue. To translate a new model, add it
   in `models/translated_models.py` and to `TRANSLATED_MODELS`.
-- 25 module tests (roles, routing, uniqueness, access, translation rules with mocked
+- `smart_restaurant_catalog` (on `develop`, depends on `mrp`): `product.template.sr_is_ingredient`,
+  recipes = kit BoM (`mrp.bom` type `phantom`) with `mrp.bom.line.sr_removable`, paid extras in
+  `sr.dish.extra`. Pure file format in `models/catalog_format.py` (schema
+  `smartrestaurant.catalog.v1`, JSON + XLSX sheets Ingredients/Dishes/Recipes, ru/fr header
+  aliases, legacy ingredient export accepted). Wizards: `sr.catalog.import` (preview rows
+  create/update/unchanged/error, apply per row in savepoints; match by Reference, else by name
+  in user lang or en_US; unit aliases кг/г/л/мл/шт), `sr.catalog.export`, `sr.catalog.photo.upload`
+  (files or ZIP, match by file name against names in all active languages or Reference,
+  difflib suggestions, duplicates, manual choice). Menus under SmartRestaurant → Catalog.
+- 47 module tests (roles, routing, uniqueness, access, translation rules with mocked
   LibreTranslate), green locally on Odoo 20.0 source and in GitHub Actions (`odoo:20`).
 - Installed by the owner on the Home Assistant test instance.
 
@@ -90,6 +99,11 @@ cancellations are marked on the existing ticket.
 - A record created in language L (L ≠ en_US) stores the same text for `en_US` and L;
   other languages fall back to `en_US`. The web Translate dialog saves through
   `_update_field_translations` (route `/web/translations/save_translation_for_field`).
+- Binary fields hold `odoo.tools.BinaryValue` (raw bytes via `.content`), not base64. Write a
+  base64 `str` or `BinaryBytes(data, filename=...)`; plain `bytes` raise TypeError.
+  `ir.attachment` has `raw` only (no `datas`).
+- `mrp.bom` and `mrp.bom.line` use `uom_id` (not `product_uom_id`). UoMs have no categories:
+  `relative_uom_id` tree, compatibility via `uom._has_common_reference(other)`.
 - Product POS categories: `product.template.pos_categ_ids` (many2many `pos.category`,
   hierarchical via `parent_id`).
 
@@ -154,8 +168,8 @@ python3 -m venv ../venv && ../venv/bin/pip install psycopg2-binary -r ../odoo/re
 # (drop psycopg2 and python-ldap from requirements if they fail to build)
 ../venv/bin/python ../odoo/odoo-bin -d sr_test --db_host <host> --db_user <user> \
   --addons-path=../odoo/addons,../odoo/odoo/addons,. \
-  -i smart_restaurant_translate \
-  --test-tags /smart_restaurant_base,/smart_restaurant_kds,/smart_restaurant_translate \
+  -i smart_restaurant_translate,smart_restaurant_catalog \
+  --test-tags /smart_restaurant_base,/smart_restaurant_kds,/smart_restaurant_translate,/smart_restaurant_catalog \
   --stop-after-init --log-level=test
 ```
 

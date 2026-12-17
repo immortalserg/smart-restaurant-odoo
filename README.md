@@ -1,0 +1,53 @@
+# SmartRestaurant for Odoo
+
+Free, MIT-licensed restaurant modules for **Odoo 20 Community**: simplified setup,
+an own kitchen display system (KDS), catalog tooling and automatic translations.
+
+Successor of [immortalserg/SmartRestaurant](https://github.com/immortalserg/SmartRestaurant)
+(ERPNext/URY frontend). Its requirements are kept in
+[docs/legacy-erpnext-requirements.md](docs/legacy-erpnext-requirements.md).
+
+## Modules
+
+| Module | Status | Purpose |
+|---|---|---|
+| `smart_restaurant_base` | skeleton | Security groups (cashier, cook, manager), later the setup wizard |
+| `smart_restaurant_kds` | skeleton | Kitchen stations; tickets, real-time KDS UI and pickup display planned |
+| `smart_restaurant_catalog` | planned | Dish/ingredient import-export, recipes as kit BoMs, bulk photos, modifiers |
+| `smart_restaurant_translate` | planned | LibreTranslate queue writing native Odoo field translations |
+| `smart_restaurant_pos` | planned | POS and self-order kiosk UI extensions |
+
+See [docs/roadmap.md](docs/roadmap.md).
+
+## Branches
+
+One branch per Odoo major version (`20.0`, later `21.0`), OCA style.
+
+## Development
+
+```sh
+docker compose up -d
+# open http://localhost:8069, create a database, install "SmartRestaurant KDS"
+```
+
+Run the module tests:
+
+```sh
+docker compose run --rm odoo odoo -d sr_test -i smart_restaurant_base,smart_restaurant_kds \
+  --test-tags /smart_restaurant_base,/smart_restaurant_kds --stop-after-init \
+  --db_host db --db_user odoo --db_password odoo
+```
+
+Code style is checked with `pre-commit` (ruff, pylint-odoo).
+
+## Contribution rules
+
+- Extend Odoo through inheritance, `patch()` and `t-inherit` only. Do not copy
+  files from Odoo (LGPL-3) or OCA (AGPL-3) into this repository: copied code keeps
+  its original license and cannot be relicensed as MIT.
+- Never rename native records; translations are presentation only.
+- Every model change ships with tests.
+
+## License
+
+MIT, see [LICENSE](LICENSE). Odoo itself is LGPL-3.

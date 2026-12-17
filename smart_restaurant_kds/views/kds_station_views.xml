@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_sr_kds_station_list" model="ir.ui.view">
+        <field name="name">sr.kds.station.list</field>
+        <field name="model">sr.kds.station</field>
+        <field name="arch" type="xml">
+            <list string="Kitchen Stations">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="pos_config_ids" widget="many2many_tags"/>
+                <field name="pos_category_ids" widget="many2many_tags"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_sr_kds_station_form" model="ir.ui.view">
+        <field name="name">sr.kds.station.form</field>
+        <field name="model">sr.kds.station</field>
+        <field name="arch" type="xml">
+            <form string="Kitchen Station">
+                <sheet>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="active" invisible="1"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                        <group>
+                            <field name="pos_config_ids" widget="many2many_tags"/>
+                            <field name="pos_category_ids" widget="many2many_tags"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_sr_kds_station" model="ir.actions.act_window">
+        <field name="name">Kitchen Stations</field>
+        <field name="res_model">sr.kds.station</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create a kitchen station</p>
+            <p>Stations such as kitchen, bar or grill receive the order lines they prepare.</p>
+        </field>
+    </record>
+
+    <menuitem id="menu_sr_kds_station"
+              name="Kitchen Stations"
+              parent="point_of_sale.menu_point_config_product"
+              action="action_sr_kds_station"
+              groups="point_of_sale.group_pos_manager"
+              sequence="40"/>
+</odoo>

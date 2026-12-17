@@ -1,0 +1,40 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: pre-commit/action@v3.0.1
+
+  test:
+    runs-on: ubuntu-latest
+    services:
+      db:
+        image: postgres:16
+        env:
+          POSTGRES_USER: odoo
+          POSTGRES_PASSWORD: odoo
+          POSTGRES_DB: postgres
+        options: >-
+          --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    container:
+      image: odoo:20
+      options: --user root
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install modules and run tests
+        run: |
+          odoo -d sr_ci --db_host db --db_user odoo --db_password odoo \
+            --addons-path="$GITHUB_WORKSPACE,/usr/lib/python3/dist-packages/odoo/addons" \
+            -i smart_restaurant_base,smart_restaurant_kds \
+            --test-tags /smart_restaurant_base,/smart_restaurant_kds \
+            --stop-after-init --log-level=test 2>&1 | tee odoo.log
+          ! grep -E "(ERROR|CRITICAL) sr_ci" odoo.log

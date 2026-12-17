@@ -1,0 +1,18 @@
+[MASTER]
+load-plugins=pylint_odoo
+score=n
+
+[ODOOLINT]
+valid-odoo-versions=20.0
+manifest-required-authors=immortalserg
+manifest-required-keys=license
+license-allowed=Other OSI approved licence
+
+[MESSAGES CONTROL]
+disable=all
+enable=odoolint,
+    pointless-statement,
+    unused-import,
+    unused-variable,
+    dangerous-default-value,
+    print-used

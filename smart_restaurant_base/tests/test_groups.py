@@ -31,3 +31,15 @@ class TestRestaurantGroups(TransactionCase):
             "point_of_sale.group_pos_manager",
         ):
             self.assertTrue(manager.has_group(xmlid), xmlid)
+
+    def test_app_menu_visible_to_managers_only(self):
+        root = self.env.ref("smart_restaurant_base.menu_sr_root")
+        Menu = self.env["ir.ui.menu"]
+        manager = self._user("sr_menu_manager", "smart_restaurant_base.group_manager")
+        cashier = self._user("sr_menu_cashier", "smart_restaurant_base.group_cashier")
+        self.assertIn(root.id, Menu.with_user(manager)._visible_menu_ids())
+        self.assertNotIn(root.id, Menu.with_user(cashier)._visible_menu_ids())
+
+    def test_settings_section_renders(self):
+        arch = self.env["res.config.settings"].get_views([(False, "form")])["views"]["form"]["arch"]
+        self.assertIn('name="smart_restaurant_base"', arch)

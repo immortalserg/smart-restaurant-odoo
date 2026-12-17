@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- "SmartRestaurant" section in Settings; other SmartRestaurant modules add blocks to it. -->
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.smart.restaurant</field>
+        <field name="model">res.config.settings</field>
+        <field name="priority" eval="60"/>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app data-string="SmartRestaurant" string="SmartRestaurant" name="smart_restaurant_base"
+                     groups="base.group_system">
+                    <block title="Restaurant" id="sr_general_section">
+                        <setting id="sr_roles" string="Users and roles"
+                                 help="Give each employee a SmartRestaurant role: Cook, Cashier or Manager. Manager includes Point of Sale administration.">
+                            <button name="%(base.action_res_users)d" type="action"
+                                    string="Users and roles" class="btn-link" icon="oi-arrow-right"/>
+                        </setting>
+                        <setting id="sr_pos_settings" string="Point of Sale"
+                                 help="Restaurant mode, floors and tables, payment methods, taxes and printers.">
+                            <button name="%(point_of_sale.action_pos_configuration)d" type="action"
+                                    string="Point of Sale settings" class="btn-link" icon="oi-arrow-right"/>
+                        </setting>
+                        <setting id="sr_languages" string="Languages"
+                                 help="Languages used for menus, receipts and automatic translation.">
+                            <button name="%(base.res_lang_act_window)d" type="action"
+                                    string="Languages" class="btn-link" icon="oi-arrow-right"/>
+                        </setting>
+                    </block>
+                </app>
+            </xpath>
+        </field>
+    </record>
+</odoo>

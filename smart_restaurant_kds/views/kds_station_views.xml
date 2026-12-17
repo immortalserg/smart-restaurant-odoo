@@ -47,6 +47,12 @@
         </field>
     </record>
 
+    <menuitem id="menu_sr_app_kds_station"
+              name="Kitchen Stations"
+              parent="smart_restaurant_base.menu_sr_kitchen"
+              action="action_sr_kds_station"
+              sequence="10"/>
+
     <menuitem id="menu_sr_kds_station"
               name="Kitchen Stations"
               parent="point_of_sale.menu_point_config_product"

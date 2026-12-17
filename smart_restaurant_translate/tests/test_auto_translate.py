@@ -249,3 +249,8 @@ class TestAutoTranslate(TransactionCase):
             self._names(station), {"en_US": "Kitchen", "ru_RU": "Кухня", "fr_FR": "Cuisine"}
         )
         self.assertNotIn("cancelled", jobs.mapped("state"))
+
+    def test_settings_block_in_smart_restaurant_section(self):
+        arch = self.env["res.config.settings"].get_views([(False, "form")])["views"]["form"]["arch"]
+        section = arch[arch.index('name="smart_restaurant_base"') :]
+        self.assertIn("sr_translate_url", section)

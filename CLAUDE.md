@@ -29,7 +29,11 @@ Decisions already made — do not reopen without the user asking:
 
 ## Current state (2026-12-17)
 
-- `smart_restaurant_base`: security privilege "SmartRestaurant" with groups Cook,
+- `smart_restaurant_base` (application): app menu **SmartRestaurant** (`menu_sr_root`, managers only)
+  with Kitchen / Catalog / Configuration (`menu_sr_kitchen`, `menu_sr_catalog`,
+  `menu_sr_config`), own icon, and a Settings section `<app name="smart_restaurant_base">`
+  (view `smart_restaurant_base.res_config_settings_view_form`); other modules add their
+  menus and settings blocks there. Security privilege "SmartRestaurant" with groups Cook,
   Cashier, Manager. Cook implies only `base.group_user` (no POS/sales access);
   Cashier implies `point_of_sale.group_pos_user`; Manager implies Cook, Cashier and
   `point_of_sale.group_pos_manager`. A combined cashier/cook gets both groups.
@@ -44,11 +48,13 @@ Decisions already made — do not reopen without the user asking:
   other installed non-manual language; `_update_field_translations` (Translate dialog)
   marks/unmarks `sr.translate.manual`; `web_override_translations` re-sources. Cron
   `ir_cron_sr_translate` (triggered on enqueue) calls LibreTranslate `/languages` and
-  `/translate`, cancels stale jobs, retries 5 times. Settings in POS settings
-  (`smart_restaurant_translate.enabled|url|api_key|timeout`), "Translate existing names"
-  button, menu POS → Configuration → Translation Queue. To translate a new model, add it
+  `/translate`, cancels stale jobs, retries 5 times. Settings block in the SmartRestaurant settings section
+  (`smart_restaurant_translate.enabled|url|api_key|timeout|no_detect|detect_confidence`);
+  language detection via `/detect` re-sources a job when the text is in another language;
+  the source text is pinned to its language before queueing, "Translate existing names"
+  button, menu SmartRestaurant → Configuration → Translation Queue. To translate a new model, add it
   in `models/translated_models.py` and to `TRANSLATED_MODELS`.
-- 19 module tests (roles, routing, uniqueness, access, translation rules with mocked
+- 25 module tests (roles, routing, uniqueness, access, translation rules with mocked
   LibreTranslate), green locally on Odoo 20.0 source and in GitHub Actions (`odoo:20`).
 - Installed by the owner on the Home Assistant test instance.
 
@@ -75,7 +81,8 @@ cancellations are marked on the existing ticket.
 - Groups: `res.groups.privilege` (with `category_id`), groups use `privilege_id`.
   Users: `group_ids` (not `groups_id`). Groups have `user_ids`.
 - SQL constraints: `_name_x = models.Constraint("unique (...)", "message")`.
-- Views: `<list>` (not `<tree>`). Demo data is off by default.
+- Views: `<list>` (not `<tree>`). Demo data is off by default. `ir.actions.act_window.target`
+  has no `inline` value any more (settings actions use the default target).
 - Manifest version format: `20.0.x.y.z`. pylint-odoo wants `README.rst` per module and
   no redundant `installable: True`.
 - System parameters: typed API `get_bool/get_int/get_str` and `set_bool/set_int/set_str`

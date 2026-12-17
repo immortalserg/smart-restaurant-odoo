@@ -61,14 +61,15 @@ L'import par Applications → Importer un module ne fonctionne pas : Odoo n'acce
 
 1. Installez le module **SmartRestaurant Auto Translate** (Applications).
 2. Paramètres → Langues : activez les langues souhaitées (par exemple le russe et le français).
-3. Point de Vente → Configuration → Paramètres → bloc **Automatic translation (LibreTranslate)** : activez-le, indiquez l'adresse du serveur, par exemple `http://192.168.20.99:5000` (pas `localhost` : Odoo tourne dans son propre conteneur), et la clé API si le serveur en demande une. Enregistrez puis cliquez sur **Test connection**.
+3. **SmartRestaurant** (menu des applications) → Configuration → **Settings** → bloc **Automatic translation (LibreTranslate)** : activez-le, indiquez l'adresse du serveur, par exemple `http://192.168.20.99:5000` (pas `localhost` : Odoo tourne dans son propre conteneur), et la clé API si le serveur en demande une. Enregistrez puis cliquez sur **Test connection**.
 4. Pour les enregistrements existants, cliquez sur **Translate existing names** : les langues qui affichent encore le même texte que votre langue sont mises en file d'attente.
 
-Fonctionnement : à la création ou à la modification du nom d'un produit, d'une catégorie PdV ou d'un poste dans n'importe quelle langue, les autres langues actives sont traduites en arrière-plan en quelques secondes. Une traduction corrigée à la main (fenêtre Traduire ou formulaire dans cette langue) n'est plus jamais écrasée. Si vous videz une langue dans la fenêtre Traduire, elle redevient automatique. File d'attente et erreurs : Point de Vente → Configuration → **Translation Queue**.
+Fonctionnement : à la création ou à la modification du nom d'un produit, d'une catégorie PdV ou d'un poste dans n'importe quelle langue, les autres langues actives sont traduites en arrière-plan en quelques secondes. Une traduction corrigée à la main (fenêtre Traduire ou formulaire dans cette langue) n'est plus jamais écrasée. Si vous videz une langue dans la fenêtre Traduire, elle redevient automatique. File d'attente et erreurs : SmartRestaurant → Configuration → **Translation Queue**.
 
 ## Vérification
 
-- Point de Vente → Configuration → **Kitchen Stations** : créez un poste et choisissez ses catégories PdV.
+- Le menu des applications contient **SmartRestaurant** (visible par les managers) : Kitchen → **Kitchen Stations**, Catalog (produits, catégories PdV), Configuration (paramètres, points de vente, utilisateurs et rôles, langues, file de traduction).
+- SmartRestaurant → Kitchen → **Kitchen Stations** : créez un poste et choisissez ses catégories PdV.
 - Paramètres → Utilisateurs → un utilisateur → section **SmartRestaurant** : rôles Cook, Cashier, Manager.
 
 ## Mise à jour

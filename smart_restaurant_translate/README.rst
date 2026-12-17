@@ -5,7 +5,7 @@ SmartRestaurant Auto Translate
 Automatic translation of product, POS category and kitchen station names through a
 LibreTranslate server.
 
-Configuration: Point of Sale > Configuration > Settings > Automatic translation
+Configuration: SmartRestaurant > Configuration > Settings > Automatic translation
 (LibreTranslate): enable it, set the server URL (and API key if the server needs one),
 then use "Test connection".
 
@@ -19,5 +19,5 @@ Rules:
 * "Translate existing names" queues records created before the module, for languages
   that still show the same text as the user's language.
 
-The queue is visible in Point of Sale > Configuration > Translation Queue, where failed
+The queue is visible in SmartRestaurant > Configuration > Translation Queue, where failed
 jobs can be retried. Jobs are retried up to 5 times when the server is unavailable.

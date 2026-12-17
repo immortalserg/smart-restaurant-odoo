@@ -99,6 +99,12 @@
         </field>
     </record>
 
+    <menuitem id="menu_sr_app_translate_job"
+              name="Translation Queue"
+              parent="smart_restaurant_base.menu_sr_config"
+              action="action_sr_translate_job"
+              sequence="50"/>
+
     <menuitem id="menu_sr_translate_job"
               name="Translation Queue"
               parent="point_of_sale.menu_point_config_product"

@@ -23,6 +23,10 @@ See [docs/roadmap.md](docs/roadmap.md).
 
 One branch per Odoo major version (`20.0`, later `21.0`), OCA style.
 
+## Installation
+
+Step-by-step guides: [Русский](docs/install.ru.md) · [Français](docs/install.fr.md)
+
 ## Development
 
 ```sh

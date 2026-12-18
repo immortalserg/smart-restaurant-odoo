@@ -113,12 +113,3 @@ class PosConfig(models.Model):
         if vals.get("sr_mode"):
             vals = {"show_product_images": True, "show_category_images": True, **vals}
         return super().write(vals)
-
-
-class ResConfigSettings(models.TransientModel):
-    _inherit = "res.config.settings"
-
-    pos_sr_mode = fields.Boolean(related="pos_config_id.sr_mode", readonly=False)
-    pos_sr_language_ids = fields.Many2many(
-        related="pos_config_id.sr_language_ids", readonly=False
-    )

@@ -14,4 +14,10 @@ ingredient names in every language. They are updated automatically when recipes,
 extras or ingredient names change; Settings → SmartRestaurant → Point of Sale has a
 "Rebuild modifiers" button. Other attributes of a dish are not touched.
 
+**SmartRestaurant mode** (Point of Sale settings → PoS Interface): big photo tiles and
+language flags in the top bar. A tap on a flag shows dish, category and modifier names
+in that language at once, without reloading; the choice is kept per device. Order
+lines, receipts and kitchen tickets stay in the cashier's language. The flags offer the
+languages chosen in the settings (all active languages when empty).
+
 License: MIT.

@@ -90,10 +90,20 @@ Decisions already made — do not reopen without the user asking:
   `ptav.price_extra`), synced by overrides of `mrp.bom`, `mrp.bom.line`, `sr.dish.extra` and on
   ingredient/attribute rename; other attributes untouched; "Rebuild modifiers" in settings and
   post-init hook. Odoo 20 quirk: `update_field_translations` on a record that only has en_US
-  also overwrites en_US, so always pass en_US too. Next: stage B "SmartRestaurant mode" of the
-  POS (big photo tiles, language flags switching dish/category/modifier names client-side via
-  `_load_pos_data_fields`), stage C kitchen button with the KDS.
-- 78 module tests (roles, routing, uniqueness, access, translation rules with mocked
+  also overwrites en_US, so always pass en_US too. Stage B done: `pos.config.sr_mode` +
+  `sr_language_ids` (settings in POS → PoS Interface; turning the mode on sets
+  `show_product_images`/`show_category_images`). Mixin `sr.name.i18n.mixin`: computed Text
+  `sr_name_i18n` (JSON {lang: name}, en_US always) on product.template, pos.category,
+  product.attribute, product.template.attribute.value (from `product_attribute_value_id`),
+  added to `_load_pos_data_fields` when the mode is on. JS `static/src/sr_language.js`:
+  flags (component in the Navbar `status-buttons`, `res.lang.flag_image_url`) set `name`/
+  `display_name` of the loaded records (cart and popup follow reactively), choice in
+  localStorage; `PosOrderline.setFullProductName` and `PosOrder.dataMaker` run with the
+  cashier-language names (`withBaseNames`) so stored lines, receipts and kitchen data stay in
+  the cashier's language; `body.o_sr_mode` CSS for bigger tiles. Verified end to end in
+  headless Chrome (order saved in English while the screen was Arabic). Next: stage C
+  kitchen button with the KDS.
+- 82 module tests (roles, routing, uniqueness, access, translation rules with mocked
   LibreTranslate), green locally on Odoo 20.0 source and in GitHub Actions (`odoo:20`).
 - Installed by the owner on the Home Assistant test instance.
 

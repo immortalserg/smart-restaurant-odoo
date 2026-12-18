@@ -1,0 +1,45 @@
+// SmartRestaurant mode of the POS: big touch-friendly photo tiles.
+body.o_sr_mode {
+    .product-list {
+        grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    }
+
+    .product-list .product .product-name {
+        font-size: 1.05rem;
+        font-weight: 600;
+    }
+
+    .product-list .product .product-name.no-image {
+        min-height: 4.5rem;
+    }
+
+    .category-list .category-button,
+    .category-list button {
+        min-height: 3.5rem;
+        font-size: 1.05rem;
+    }
+
+    .product-name,
+    .attribute-line,
+    .attribute_name {
+        unicode-bidi: plaintext;
+    }
+}
+
+.o_sr_flags {
+    .o_sr_flag {
+        min-width: 2.6rem;
+        height: 2.4rem;
+
+        img {
+            width: 1.8rem;
+            height: 1.3rem;
+            object-fit: cover;
+            border-radius: 2px;
+        }
+
+        &.active {
+            box-shadow: 0 0 0 2px var(--bs-primary, #714b67);
+        }
+    }
+}

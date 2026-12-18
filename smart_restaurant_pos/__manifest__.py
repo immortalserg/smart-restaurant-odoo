@@ -1,9 +1,9 @@
 {
     "name": "SmartRestaurant POS",
-    "version": "20.0.0.1.0",
+    "version": "20.0.0.2.0",
     "category": "Sales/Point of Sale",
-    "summary": "Dish modifiers in the POS built from recipes: Without (removable ingredients) "
-    "and Extras (paid extras)",
+    "summary": "Dish modifiers from recipes (Without / Extras) and a SmartRestaurant mode of "
+    "the POS: big photo tiles and language flags",
     "author": "immortalserg",
     "website": "https://github.com/immortalserg/smart-restaurant-odoo",
     "license": "Other OSI approved licence",
@@ -11,6 +11,12 @@
     "data": [
         "data/product_attribute_data.xml",
         "views/res_config_settings_views.xml",
+        "views/pos_config_views.xml",
     ],
+    "assets": {
+        "point_of_sale._assets_pos": [
+            "smart_restaurant_pos/static/src/**/*",
+        ],
+    },
     "post_init_hook": "_post_init_hook",
 }

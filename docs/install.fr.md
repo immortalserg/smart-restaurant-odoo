@@ -76,6 +76,17 @@ Installez **SmartRestaurant Catalog**. Dans SmartRestaurant → **Catalog** :
 - **Import** — Excel/JSON avec aperçu « New / Changed / Unchanged / Error », cases « Apply », puis **Apply**. Les produits existants sont reconnus par la Référence, sinon par le nom. Unités : kg, g, L, ml, Units. Les en-têtes peuvent être en français (Nom, Catégorie, Prix, Plat, Ingrédient, Quantité, Type). Type de ligne : required / removable / extra (obligatoire / retirable / supplément). Un plat sans lignes de recette dans le fichier garde sa recette.
 - **Upload Photos** — choisissez beaucoup de photos ou un ZIP, nommées comme les produits (`Burger.jpg`, `cheese_burger.png` ou la Référence), dans n'importe quelle langue active ; majuscules, espaces, « _ » et « - » sans importance. **Match** montre ce qui correspond, ce qui est proche (à confirmer) et ce qui manque (à choisir à la main). **Save photos** enregistre.
 
+## Écran menu pour les clients
+
+Installez **SmartRestaurant Menu Board**. Dans SmartRestaurant → Configuration → Settings → bloc **Menu screens** se trouvent le lien de l'écran et le jeton d'accès.
+
+- **Fully Kiosk / navigateur sur la TV :** utilisez le lien comme page de démarrage.
+- **Home Assistant :** carte **Webpage** (iframe) avec ce lien. Si HA est en https et Odoo en http, le navigateur bloque le cadre ; ouvrez alors l'écran directement dans Fully Kiosk.
+- Paramètres : `langs=fr_FR,de_DE,en_US` (langues à tour de rôle), `rotate=20` (secondes par langue), `categories=1,2` (ces catégories PdV et leurs sous-catégories), `columns=3`, `theme=light`, `photos=0`, `descriptions=0`, `title=Nom`.
+- Le menu se met à jour seul (toutes les minutes), un long menu défile lentement. Prix TTC.
+- **API pour vos cartes HA :** `/smartrestaurant/api/menu?token=…&lang=fr_FR` (JSON) et `/smartrestaurant/api/image/<id>/512?token=…` (photo 128/256/512/1024/1920).
+- Le jeton ne donne accès qu'au menu. **New token** en crée un nouveau (les anciens liens cessent de fonctionner). **Menu without token** : uniquement sur un réseau local de confiance.
+
 ## Vérification
 
 - Le menu des applications contient **SmartRestaurant** (visible par les managers) : Kitchen → **Kitchen Stations**, Catalog (produits, catégories PdV), Configuration (paramètres, points de vente, utilisateurs et rôles, langues, file de traduction).

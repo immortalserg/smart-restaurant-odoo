@@ -71,6 +71,7 @@ class TestPhotoUpload(TransactionCase):
         self.assertEqual(lines["cola-zero.jpg"].product_tmpl_id, self.cola)
         self.assertEqual(lines["Cheese_burger (1).jpg"].product_tmpl_id, self.cheese_burger)
         self.assertEqual(lines["ING-1.png"].product_tmpl_id, self.beef)
+        self.assertEqual(lines["ING-1.png"].status, "matched")
         self.assertEqual(lines["Burgr.jpg"].status, "suggested")
         self.assertFalse(lines["Burgr.jpg"].to_apply)
         self.assertEqual(lines["unknown.jpg"].status, "unmatched")

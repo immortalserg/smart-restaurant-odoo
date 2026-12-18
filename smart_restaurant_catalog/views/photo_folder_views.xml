@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_sr_photo_file_list" model="ir.ui.view">
+        <field name="name">sr.photo.file.list</field>
+        <field name="model">sr.photo.file</field>
+        <field name="arch" type="xml">
+            <list string="Photo folder" editable="bottom" create="false"
+                  decoration-danger="state in ('unmatched', 'ambiguous', 'invalid', 'duplicate')"
+                  decoration-warning="state == 'suggested'"
+                  decoration-muted="state == 'synced'">
+                <header>
+                    <button name="action_sync_now" type="object" string="Sync now"
+                            class="btn-primary" display="always"/>
+                    <button name="action_resync_all" type="object" string="Save all again"
+                            display="always"
+                            confirm="All pictures of the folder will be saved again. Continue?"/>
+                </header>
+                <field name="image_128" widget="image" options="{'size': [48, 48]}" readonly="1"/>
+                <field name="path"/>
+                <field name="target"/>
+                <field name="product_tmpl_id" options="{'no_create': True}"
+                       invisible="target == 'category'"/>
+                <field name="pos_category_id" options="{'no_create': True}"
+                       invisible="target != 'category'"/>
+                <field name="state" widget="badge"
+                       decoration-success="state == 'synced'"
+                       decoration-warning="state == 'suggested'"
+                       decoration-danger="state in ('unmatched', 'ambiguous', 'invalid', 'duplicate')"/>
+                <field name="note"/>
+                <field name="manual" optional="hide"/>
+                <field name="synced_on" optional="show"/>
+                <button name="action_confirm" type="object" string="Confirm" icon="fa-check"
+                        invisible="state == 'synced' or (not product_tmpl_id and not pos_category_id)"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_sr_photo_file_search" model="ir.ui.view">
+        <field name="name">sr.photo.file.search</field>
+        <field name="model">sr.photo.file</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="path"/>
+                <field name="product_tmpl_id"/>
+                <field name="pos_category_id"/>
+                <filter name="attention" string="Needs attention" domain="[('state', '!=', 'synced')]"/>
+                <filter name="synced" string="Saved" domain="[('state', '=', 'synced')]"/>
+                <separator/>
+                <filter name="group_target" string="For" context="{'group_by': 'target'}"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_sr_photo_file" model="ir.actions.act_window">
+        <field name="name">Photo folder</field>
+        <field name="res_model">sr.photo.file</field>
+        <field name="view_mode">list</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Put pictures into the photo folder, then press Sync now</p>
+            <p>Default folder: <code>/share/smartrestaurant/photos</code> with subfolders
+               <code>dishes</code>, <code>ingredients</code> and <code>categories</code>.
+               In Home Assistant it is reachable over Samba as <code>\\homeassistant\share</code>.
+               Name each file like the dish, ingredient or category (any active language)
+               or its Reference.</p>
+        </field>
+    </record>
+
+    <record id="res_config_settings_view_form_sr_photos" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.sr.photos</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="smart_restaurant_base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//app[@name='smart_restaurant_base']" position="inside">
+                <block title="Photos" id="sr_photos_section">
+                    <setting id="sr_photo_folder" string="Photo folder on the server"
+                             help="Subfolders dishes, ingredients and categories; files are matched by name. Odoo keeps its own copy of each picture.">
+                        <field name="sr_photo_folder" placeholder="/share/smartrestaurant/photos"/>
+                        <div class="mt8">
+                            <button name="action_sr_photo_sync" type="object" string="Sync now"
+                                    class="btn-link" icon="oi-arrow-right"/>
+                            <button name="action_sr_photo_files" type="object" string="Files and matches"
+                                    class="btn-link" icon="oi-arrow-right"/>
+                        </div>
+                    </setting>
+                    <setting id="sr_photo_auto_sync" string="Sync automatically"
+                             help="New and changed pictures in the folder are saved without pressing a button.">
+                        <field name="sr_photo_auto_sync"/>
+                        <div invisible="not sr_photo_auto_sync" class="mt8">
+                            <label for="sr_photo_sync_interval" class="me-2"/>
+                            <field name="sr_photo_sync_interval" class="oe_inline"/>
+                        </div>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>

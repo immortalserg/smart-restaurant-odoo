@@ -25,4 +25,9 @@
               parent="smart_restaurant_base.menu_sr_catalog"
               action="action_sr_catalog_photo_upload"
               sequence="50"/>
+    <menuitem id="menu_sr_photo_folder"
+              name="Photo Folder"
+              parent="smart_restaurant_base.menu_sr_catalog"
+              action="action_sr_photo_file"
+              sequence="55"/>
 </odoo>

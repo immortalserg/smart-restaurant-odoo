@@ -45,6 +45,25 @@ def menu_products(env, category_ids=None):
     return Template.search(domain)
 
 
+def menu_categories(products):
+    """POS categories of the products, with all their parents."""
+    categories = products.pos_categ_ids
+    for category in products.pos_categ_ids:
+        parent = category.parent_id
+        while parent:
+            categories |= parent
+            parent = parent.parent_id
+    return categories
+
+
+def is_menu_category(env, category_id):
+    return category_id in menu_categories(menu_products(env)).ids
+
+
+def _version(record):
+    return int(record.write_date.timestamp()) if record.write_date else 0
+
+
 def is_menu_product(env, product_id):
     return bool(menu_products(env).filtered(lambda p: p.id == product_id))
 
@@ -64,21 +83,17 @@ def menu_data(env, lang, category_ids=None, token=None, image_size=512):
     products = menu_products(env, category_ids).with_context(lang=lang)
     company = env.company.sudo()
     currency = company.currency_id
-    categories = products.pos_categ_ids
-    for category in categories:
-        categories |= category.parent_id
-        parent = category.parent_id
-        while parent:
-            categories |= parent
-            parent = parent.parent_id
+    categories = menu_categories(products)
     suffix = f"&token={token}" if token else ""
     dishes = []
     for product in products.sorted(lambda p: (p.pos_categ_ids[:1].sequence, p.name or "")):
         price = _price_with_tax(product)
         image = None
         if product.image_128:
-            version = int(product.write_date.timestamp()) if product.write_date else 0
-            image = f"/smartrestaurant/api/image/{product.id}/{image_size}?v={version}{suffix}"
+            image = (
+                f"/smartrestaurant/api/image/{product.id}/{image_size}"
+                f"?v={_version(product)}{suffix}"
+            )
         dishes.append(
             {
                 "id": product.id,
@@ -100,6 +115,12 @@ def menu_data(env, lang, category_ids=None, token=None, image_size=512):
                 "name": category.with_context(lang=lang).name,
                 "parent_id": category.parent_id.id or None,
                 "sequence": category.sequence,
+                "image": (
+                    f"/smartrestaurant/api/category-image/{category.id}"
+                    f"?v={_version(category)}{suffix}"
+                )
+                if category.sudo().image_128
+                else None,
             }
             for category in categories.sorted(lambda c: (c.sequence, c.id))
         ],

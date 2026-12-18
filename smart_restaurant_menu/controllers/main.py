@@ -4,7 +4,7 @@ from pathlib import Path
 from odoo import http
 from odoo.http import request
 
-from ..models.menu import IMAGE_SIZES, is_menu_product, menu_data, token_ok
+from ..models.menu import IMAGE_SIZES, is_menu_category, is_menu_product, menu_data, token_ok
 
 BOARD_HTML = Path(__file__).resolve().parents[1] / "static" / "src" / "menu_board.html"
 CORS = {"Access-Control-Allow-Origin": "*", "Cache-Control": "no-store"}
@@ -61,11 +61,32 @@ class MenuBoard(http.Controller):
         product = request.env["product.template"].sudo().browse(product_id)
         if not product.image_128:
             return request.not_found()
-        stream = request.env["ir.binary"]._get_image_stream_from(product, f"image_{size}")
+        return self._image_response(product, f"image_{size}")
+
+    def _image_response(self, record, field):
+        stream = request.env["ir.binary"]._get_image_stream_from(record, field)
         stream.max_age = 86400
         response = stream.get_response()
         response.headers["Access-Control-Allow-Origin"] = "*"
         return response
+
+    @http.route(
+        "/smartrestaurant/api/category-image/<int:category_id>",
+        type="http",
+        auth="public",
+        methods=["GET"],
+        readonly=True,
+        save_session=False,
+    )
+    def api_category_image(self, category_id, token=None, **_kw):
+        if not token_ok(request.env, token):
+            return self._deny()
+        if not is_menu_category(request.env, category_id):
+            return request.not_found()
+        category = request.env["pos.category"].sudo().browse(category_id)
+        if not category.image_128:
+            return request.not_found()
+        return self._image_response(category, "image_512")
 
     @http.route(
         "/smartrestaurant/menu-board",

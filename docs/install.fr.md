@@ -75,6 +75,7 @@ Installez **SmartRestaurant Catalog**. Dans SmartRestaurant → **Catalog** :
 - **Export** — Excel (feuilles Ingredients, Dishes, Recipes) ou JSON ; c'est aussi le modèle d'import.
 - **Import** — Excel/JSON avec aperçu « New / Changed / Unchanged / Error », cases « Apply », puis **Apply**. Les produits existants sont reconnus par la Référence, sinon par le nom. Unités : kg, g, L, ml, Units. Les en-têtes peuvent être en français (Nom, Catégorie, Prix, Plat, Ingrédient, Quantité, Type). Type de ligne : required / removable / extra (obligatoire / retirable / supplément). Un plat sans lignes de recette dans le fichier garde sa recette.
 - **Upload Photos** — choisissez beaucoup de photos ou un ZIP, nommées comme les produits (`Burger.jpg`, `cheese_burger.png` ou la Référence), dans n'importe quelle langue active ; majuscules, espaces, « _ » et « - » sans importance. **Match** montre ce qui correspond, ce qui est proche (à confirmer) et ce qui manque (à choisir à la main). **Save photos** enregistre.
+- **Photos par dossier (Samba) :** le plus pratique pour un grand menu. Copiez les photos dans `\\homeassistant\share\smartrestaurant\photos\` (dans HA `/share/smartrestaurant/photos`, chemin modifiable dans Paramètres SmartRestaurant → Photos) : plats dans `dishes`, ingrédients dans `ingredients`, images des catégories PdV dans `categories` (`rolls-to-go.jpg`, `BBQ Platter.png`). Les noms de fichiers suivent les mêmes règles que ci-dessus. Puis SmartRestaurant → Catalog → **Photo Folder** → **Sync now**, ou activez **Sync automatically** dans les paramètres (toutes les N minutes, les fichiers nouveaux ou modifiés sont pris). La liste montre ce qui est enregistré, ce qui est proche (bouton **Confirm**) et ce qui manque : choisissez le plat à la main puis **Confirm**, le choix est mémorisé. Odoo garde sa propre copie de chaque image : les fichiers du dossier peuvent être modifiés ou supprimés. L'application SmartRestaurant de HA crée ce dossier et lance la synchronisation au démarrage. L'assistant **Upload Photos** peut aussi lire le dossier (source « Photo folder on the server »).
 
 ## Écran menu pour les clients
 
@@ -84,7 +85,8 @@ Installez **SmartRestaurant Menu Board**. Dans SmartRestaurant → Configuration
 - **Home Assistant :** carte **Webpage** (iframe) avec ce lien. Si HA est en https et Odoo en http, le navigateur bloque le cadre ; ouvrez alors l'écran directement dans Fully Kiosk.
 - Paramètres : `langs=fr_FR,de_DE,en_US` (langues à tour de rôle), `rotate=20` (secondes par langue), `categories=1,2` (ces catégories PdV et leurs sous-catégories), `columns=3`, `theme=light`, `photos=0`, `descriptions=0`, `title=Nom`.
 - Le menu se met à jour seul (toutes les minutes), un long menu défile lentement. Prix TTC.
-- **API pour vos cartes HA :** `/smartrestaurant/api/menu?token=…&lang=fr_FR` (JSON) et `/smartrestaurant/api/image/<id>/512?token=…` (photo 128/256/512/1024/1920).
+- **API pour vos cartes HA :** `/smartrestaurant/api/menu?token=…&lang=fr_FR` (JSON) et `/smartrestaurant/api/image/<id>/512?token=…` (photo 128/256/512/1024/1920), images des catégories `/smartrestaurant/api/category-image/<id>?token=…`.
+- Si une catégorie PdV a une image, l'écran menu l'affiche en bannière au-dessus de la section.
 - Le jeton ne donne accès qu'au menu. **New token** en crée un nouveau (les anciens liens cessent de fonctionner). **Menu without token** : uniquement sur un réseau local de confiance.
 
 ## Vérification

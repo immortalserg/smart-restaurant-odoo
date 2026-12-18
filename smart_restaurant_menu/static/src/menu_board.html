@@ -26,6 +26,13 @@
   #content { transition: opacity 0.6s ease; }
   #content.fade { opacity: 0; }
   h2 { margin: 1.1em 0 0.6em; font-size: 1.5em; color: var(--accent); }
+  .banner { position: relative; height: 16vh; min-height: 4.5em; margin: 1.1em 0 0.7em;
+            border-radius: 0.6em; overflow: hidden; background: var(--card); }
+  .banner img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .banner h2 { position: absolute; left: 0; right: 0; bottom: 0; margin: 0;
+               padding: 1.2em 0.7em 0.45em; color: #fff;
+               background: linear-gradient(transparent, rgba(0, 0, 0, 0.72));
+               text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6); }
   .grid { display: grid; grid-template-columns: repeat(var(--cols), minmax(var(--min), 1fr)); gap: 1em; }
   .card { background: var(--card); border-radius: 0.8em; overflow: hidden; display: flex; flex-direction: column; }
   .card img, .card .noimg { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; background: #000; }
@@ -131,12 +138,25 @@
     for (const dish of menu.dishes) {
       const cat = topCategory(menu, dish.categories[0]);
       const key = cat ? cat.id : 0;
-      if (!sections.has(key)) sections.set(key, { title: cat ? cat.name : "", seq: cat ? cat.sequence : 9999, dishes: [] });
+      if (!sections.has(key)) sections.set(key, { title: cat ? cat.name : "", image: cat ? cat.image : null, seq: cat ? cat.sequence : 9999, dishes: [] });
       sections.get(key).dishes.push(dish);
     }
     const ordered = [...sections.values()].sort((a, b) => a.seq - b.seq);
     for (const section of ordered) {
-      if (ordered.length > 1 && section.title) content.append(make("h2", "", section.title));
+      if (ordered.length > 1 && section.title) {
+        const heading = make("h2", "", section.title);
+        if (cfg.photos && section.image) {
+          const banner = make("div", "banner");
+          const img = make("img");
+          img.src = section.image;
+          img.alt = "";
+          img.onerror = () => banner.replaceWith(heading);
+          banner.append(img, make("h2", "", section.title));
+          content.append(banner);
+        } else {
+          content.append(heading);
+        }
+      }
       const grid = make("div", "grid");
       for (const dish of section.dishes) {
         const card = make("div", "card");

@@ -7,14 +7,23 @@
             <form string="Upload photos">
                 <field name="state" invisible="1"/>
                 <div invisible="state != 'upload'">
-                    <p>Name each file like the product (for example <code>Cheeseburger.jpg</code>
+                    <p>Name each file like the dish, ingredient or POS category (for example <code>Cheeseburger.jpg</code>
                        or the product Reference). Names in any active language work; case,
                        spaces, "_" and "-" do not matter. A ZIP archive is unpacked.</p>
                     <group>
-                        <field name="attachment_ids" widget="many2many_binary" string="Photos or ZIP"/>
-                        <field name="target" widget="radio"/>
+                        <field name="source" widget="radio"/>
+                        <field name="attachment_ids" widget="many2many_binary" string="Photos or ZIP"
+                               invisible="source != 'upload'"/>
+                        <field name="target" widget="radio" invisible="source != 'upload'"/>
+                        <field name="folder" invisible="source != 'folder'" string="Folder"/>
                         <field name="only_missing"/>
                     </group>
+                    <p class="text-muted" invisible="source != 'folder'">
+                        Subfolders <code>dishes</code>, <code>ingredients</code> and
+                        <code>categories</code> say what the pictures are for. The folder is set in
+                        SmartRestaurant settings; in Home Assistant copy the files over Samba to
+                        <code>share/smartrestaurant/photos</code>.
+                    </p>
                 </div>
                 <div invisible="state == 'upload'">
                     <div class="alert alert-info" role="status" invisible="not summary">
@@ -28,7 +37,11 @@
                             <field name="to_apply"/>
                             <field name="image" widget="image" options="{'size': [64, 64]}" readonly="1"/>
                             <field name="filename" readonly="1"/>
-                            <field name="product_tmpl_id" options="{'no_create': True}"/>
+                            <field name="line_target" readonly="1" optional="show"/>
+                            <field name="product_tmpl_id" options="{'no_create': True}"
+                                   invisible="line_target == 'category'"/>
+                            <field name="pos_category_id" options="{'no_create': True}"
+                                   invisible="line_target != 'category'"/>
                             <field name="status" readonly="1" widget="badge"
                                    decoration-success="status in ('matched', 'manual')"
                                    decoration-warning="status == 'suggested'"

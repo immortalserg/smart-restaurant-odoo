@@ -1,6 +1,6 @@
 {
     "name": "SmartRestaurant Catalog",
-    "version": "20.0.0.1.0",
+    "version": "20.0.0.2.0",
     "category": "Sales/Point of Sale",
     "summary": "Ingredients, dishes and recipes: import/export (XLSX, JSON) and bulk photos",
     "author": "immortalserg",
@@ -10,10 +10,12 @@
     "external_dependencies": {"python": ["openpyxl", "xlsxwriter"]},
     "data": [
         "security/ir.access.csv",
+        "data/ir_cron.xml",
         "views/product_views.xml",
         "views/catalog_import_views.xml",
         "views/catalog_export_views.xml",
         "views/photo_upload_views.xml",
+        "views/photo_folder_views.xml",
         "views/menus.xml",
     ],
 }

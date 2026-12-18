@@ -24,7 +24,8 @@ class TestMenuApi(HttpCase):
         params.set_str(PARAM_TOKEN, "test-token")
         params.set_bool(PARAM_PUBLIC, False)
         Category = cls.env["pos.category"]
-        cls.food = Category.create({"name": "Food", "sequence": 1})
+        cls.food = Category.create({"name": "Food", "sequence": 1, "image_512": png()})
+        cls.unused = Category.create({"name": "Unused", "image_512": png()})
         cls.burgers = Category.create({"name": "Burgers", "parent_id": cls.food.id})
         cls.drinks = Category.create({"name": "Drinks", "sequence": 2})
         cls.drinks.update_field_translations("name", {"fr_FR": "Boissons"})
@@ -117,6 +118,22 @@ class TestMenuApi(HttpCase):
         for product, size in ((self.cola, 128), (self.hidden, 128), (self.burger, 300)):
             url = f"/smartrestaurant/api/image/{product.id}/{size}?token=test-token"
             self.assertEqual(self._get(url).status_code, 404, (product.name, size))
+
+    def test_category_image(self):
+        categories = {category["id"]: category for category in self._menu()["categories"]}
+        self.assertIn(
+            f"/smartrestaurant/api/category-image/{self.food.id}?",
+            categories[self.food.id]["image"],
+        )
+        self.assertIsNone(categories[self.drinks.id]["image"])
+        url = f"/smartrestaurant/api/category-image/{self.food.id}"
+        response = self._get(f"{url}?token=test-token")
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.headers["Content-Type"], "image/png")
+        self.assertEqual(self._get(f"{url}?token=wrong").status_code, 403)
+        for category in (self.unused, self.drinks):
+            url = f"/smartrestaurant/api/category-image/{category.id}?token=test-token"
+            self.assertEqual(self._get(url).status_code, 404)
 
     def test_public_mode(self):
         self.env["ir.config_parameter"].sudo().set_bool(PARAM_PUBLIC, True)

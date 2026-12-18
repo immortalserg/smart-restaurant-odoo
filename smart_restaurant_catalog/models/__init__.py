@@ -1,1 +1,1 @@
-from . import product
+from . import photo_folder, product, res_config_settings

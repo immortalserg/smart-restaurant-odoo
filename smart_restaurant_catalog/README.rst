@@ -13,6 +13,11 @@ Ingredients, dishes and recipes for SmartRestaurant.
   л, мл, шт).
 * **Upload Photos**: many images or a ZIP; files are matched to products by name in
   any active language or by Reference, with suggestions for similar names and manual
-  choice before saving.
+  choice before saving. Pictures of POS categories are supported too.
+* **Photo Folder**: pictures put into a server folder (default
+  ``/share/smartrestaurant/photos`` with ``dishes``, ``ingredients``, ``categories``;
+  in Home Assistant reachable over Samba) are saved by "Sync now" or automatically
+  every N minutes. New and changed files only; a list shows what was saved and what
+  needs a manual choice, which is remembered.
 
 Menu: SmartRestaurant > Catalog.

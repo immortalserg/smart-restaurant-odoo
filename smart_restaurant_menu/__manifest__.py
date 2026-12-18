@@ -1,6 +1,6 @@
 {
     "name": "SmartRestaurant Menu Board",
-    "version": "20.0.0.1.0",
+    "version": "20.0.0.1.1",
     "category": "Sales/Point of Sale",
     "summary": "Menu screens for guests and a menu API (JSON, photos) for Home Assistant",
     "author": "immortalserg",

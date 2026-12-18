@@ -15,6 +15,7 @@ Successor of [immortalserg/SmartRestaurant](https://github.com/immortalserg/Smar
 | `smart_restaurant_kds` | skeleton | Kitchen stations; tickets, real-time KDS UI and pickup display planned |
 | `smart_restaurant_catalog` | working | Ingredients, recipes as kit BoMs (removable lines, paid extras), XLSX/JSON import-export with preview, bulk photo upload with matching |
 | `smart_restaurant_translate` | working | Automatic translation of product, POS category and station names through LibreTranslate; manual translations are kept |
+| `smart_restaurant_pos` | working | Dish modifiers in the POS from recipes: "Without …" (removable ingredients) and "+ …" (paid extras), on receipts, kitchen tickets and the kiosk |
 | `smart_restaurant_menu` | working | Guest menu screen (photos, prices, rotating languages, auto-scroll) and menu API (JSON, photos) with a token, for Fully Kiosk and Home Assistant |
 | `smart_restaurant_pos` | planned | POS and self-order kiosk UI extensions |
 
@@ -38,8 +39,8 @@ docker compose up -d
 Run the module tests:
 
 ```sh
-docker compose run --rm odoo odoo -d sr_test -i smart_restaurant_translate,smart_restaurant_catalog,smart_restaurant_menu \
-  --test-tags /smart_restaurant_base,/smart_restaurant_kds,/smart_restaurant_translate,/smart_restaurant_catalog,/smart_restaurant_menu \
+docker compose run --rm odoo odoo -d sr_test -i smart_restaurant_translate,smart_restaurant_catalog,smart_restaurant_menu,smart_restaurant_pos \
+  --test-tags /smart_restaurant_base,/smart_restaurant_kds,/smart_restaurant_translate,/smart_restaurant_catalog,/smart_restaurant_menu,/smart_restaurant_pos \
   --stop-after-init \
   --db_host db --db_user odoo --db_password odoo
 ```

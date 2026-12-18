@@ -77,6 +77,14 @@ Installez **SmartRestaurant Catalog**. Dans SmartRestaurant → **Catalog** :
 - **Upload Photos** — choisissez beaucoup de photos ou un ZIP, nommées comme les produits (`Burger.jpg`, `cheese_burger.png` ou la Référence), dans n'importe quelle langue active ; majuscules, espaces, « _ » et « - » sans importance. **Match** montre ce qui correspond, ce qui est proche (à confirmer) et ce qui manque (à choisir à la main). **Save photos** enregistre.
 - **Photos par dossier (Samba) :** le plus pratique pour un grand menu. Copiez les photos dans `\\homeassistant\share\smartrestaurant\photos\` (dans HA `/share/smartrestaurant/photos`, chemin modifiable dans Paramètres SmartRestaurant → Photos) : plats dans `dishes`, ingrédients dans `ingredients`, images des catégories PdV dans `categories` (`rolls-to-go.jpg`, `BBQ Platter.png`). Les noms de fichiers suivent les mêmes règles que ci-dessus. Puis SmartRestaurant → Catalog → **Photo Folder** → **Sync now**, ou activez **Sync automatically** dans les paramètres (toutes les N minutes, les fichiers nouveaux ou modifiés sont pris). La liste montre ce qui est enregistré, ce qui est proche (bouton **Confirm**) et ce qui manque : choisissez le plat à la main puis **Confirm**, le choix est mémorisé. Odoo garde sa propre copie de chaque image : les fichiers du dossier peuvent être modifiés ou supprimés. L'application SmartRestaurant de HA crée ce dossier et lance la synchronisation au démarrage. L'assistant **Upload Photos** peut aussi lire le dossier (source « Photo folder on the server »).
 
+## Modificateurs à la caisse (module SmartRestaurant POS)
+
+Installez **SmartRestaurant POS** (Apps ou option `modules` de l'application SmartRestaurant dans HA). Le module construit les modificateurs des plats à partir des recettes :
+- les ingrédients de la recette cochés **Removable** deviennent des cases « Without … » (« Sans … ») ;
+- les suppléments payants du plat (onglet Paid extras) deviennent des cases « + … » avec leur prix.
+
+À la caisse, choisir un tel plat ouvre une fenêtre avec ces cases, le prix est recalculé, le choix apparaît sur la ligne de commande, le ticket, en cuisine et sur la borne de commande. Les modificateurs se mettent à jour seuls quand la recette, les suppléments ou le nom d'un ingrédient changent ; les noms sont traduits avec les ingrédients. Bouton **Rebuild modifiers** : Paramètres → SmartRestaurant → Point of Sale. Les autres attributs des plats (taille, piquant) ne sont pas modifiés. Rouvrez la caisse pour voir les changements.
+
 ## Écran menu pour les clients
 
 Installez **SmartRestaurant Menu Board**. Dans SmartRestaurant → Configuration → Settings → bloc **Menu screens** se trouvent le lien de l'écran et le jeton d'accès.

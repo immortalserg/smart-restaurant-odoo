@@ -20,14 +20,12 @@ class ResConfigSettings(models.TransientModel):
         cron = self._sr_photo_cron()
         values.update(
             sr_photo_auto_sync=cron.active,
-            sr_photo_sync_interval=cron.interval_number
-            if cron.interval_type == "minutes"
-            else 10,
+            sr_photo_sync_interval=cron.interval_number if cron.interval_type == "minutes" else 10,
         )
         return values
 
     def set_values(self):
-        super().set_values()
+        result = super().set_values()
         cron = self._sr_photo_cron()
         interval = max(1, self.sr_photo_sync_interval or 10)
         if (cron.active, cron.interval_number, cron.interval_type) != (
@@ -42,6 +40,7 @@ class ResConfigSettings(models.TransientModel):
                     "interval_type": "minutes",
                 }
             )
+        return result
 
     def action_sr_photo_sync(self):
         self.ensure_one()

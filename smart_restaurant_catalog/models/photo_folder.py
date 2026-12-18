@@ -202,9 +202,7 @@ class PhotoFile(models.Model):
         except OSError as error:
             return self._store(record, relative, target, state="invalid", note=str(error))
         file_vals = {"size": stat.st_size, "mtime": stat.st_mtime}
-        unchanged_file = (
-            record and record.size == stat.st_size and record.mtime == stat.st_mtime
-        )
+        unchanged_file = record and record.size == stat.st_size and record.mtime == stat.st_mtime
         if (
             record
             and record.state == "synced"

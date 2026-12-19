@@ -1,0 +1,150 @@
+# Translation of smart_restaurant_base
+msgid ""
+msgstr ""
+"Project-Id-Version: smart_restaurant_base 20.0\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#. module: smart_restaurant_base
+#: model:ir.ui.menu,name:smart_restaurant_base.menu_sr_dashboard
+msgid "Dashboard"
+msgstr "Panel"
+
+#. module: smart_restaurant_base
+#. odoo-python
+#: code:addons/smart_restaurant_base/models/dashboard.py:0
+msgid "Point of Sale"
+msgstr "Punto de venta"
+
+#. module: smart_restaurant_base
+#. odoo-python
+#: code:addons/smart_restaurant_base/models/dashboard.py:0
+#: model:ir.ui.menu,name:smart_restaurant_base.menu_sr_kitchen
+msgid "Kitchen"
+msgstr "Cocina"
+
+#. module: smart_restaurant_base
+#. odoo-python
+#: code:addons/smart_restaurant_base/models/dashboard.py:0
+msgid "Screens"
+msgstr "Pantallas"
+
+#. module: smart_restaurant_base
+#. odoo-python
+#: code:addons/smart_restaurant_base/models/dashboard.py:0
+#: model:ir.ui.menu,name:smart_restaurant_base.menu_sr_catalog
+msgid "Catalog"
+msgstr "Catálogo"
+
+#. module: smart_restaurant_base
+#. odoo-python
+#: code:addons/smart_restaurant_base/models/dashboard.py:0
+#: model:ir.ui.menu,name:smart_restaurant_base.menu_sr_config
+msgid "Configuration"
+msgstr "Configuración"
+
+#. module: smart_restaurant_base
+#. odoo-python
+#: code:addons/smart_restaurant_base/models/dashboard.py:0
+msgid "Register open"
+msgstr "Caja abierta"
+
+#. module: smart_restaurant_base
+#. odoo-python
+#: code:addons/smart_restaurant_base/models/dashboard.py:0
+msgid "Register closed"
+msgstr "Caja cerrada"
+
+#. module: smart_restaurant_base
+#. odoo-python
+#: code:addons/smart_restaurant_base/models/dashboard.py:0
+msgid "Point of Sale dashboard"
+msgstr "Panel del TPV"
+
+#. module: smart_restaurant_base
+#. odoo-python
+#: code:addons/smart_restaurant_base/models/dashboard.py:0
+msgid "Open and close registers, sessions"
+msgstr "Abrir y cerrar cajas, sesiones"
+
+#. module: smart_restaurant_base
+#. odoo-python
+#: code:addons/smart_restaurant_base/models/dashboard.py:0
+msgid "Orders"
+msgstr "Pedidos"
+
+#. module: smart_restaurant_base
+#. odoo-python
+#: code:addons/smart_restaurant_base/models/dashboard.py:0
+msgid "Orders of the points of sale"
+msgstr "Pedidos de los puntos de venta"
+
+#. module: smart_restaurant_base
+#. odoo-python
+#: code:addons/smart_restaurant_base/models/dashboard.py:0
+#: model:ir.ui.menu,name:smart_restaurant_base.menu_sr_products
+msgid "Products"
+msgstr "Productos"
+
+#. module: smart_restaurant_base
+#. odoo-python
+#: code:addons/smart_restaurant_base/models/dashboard.py:0
+msgid "Dishes and drinks sold in the POS"
+msgstr "Platos y bebidas vendidos en el TPV"
+
+#. module: smart_restaurant_base
+#. odoo-python
+#: code:addons/smart_restaurant_base/models/dashboard.py:0
+msgid "POS categories"
+msgstr "Categorías del TPV"
+
+#. module: smart_restaurant_base
+#. odoo-python
+#: code:addons/smart_restaurant_base/models/dashboard.py:0
+#: model:ir.ui.menu,name:smart_restaurant_base.menu_sr_settings
+msgid "Settings"
+msgstr "Ajustes"
+
+#. module: smart_restaurant_base
+#. odoo-python
+#: code:addons/smart_restaurant_base/models/dashboard.py:0
+msgid "SmartRestaurant settings"
+msgstr "Ajustes de SmartRestaurant"
+
+#. module: smart_restaurant_base
+#. odoo-python
+#: code:addons/smart_restaurant_base/models/dashboard.py:0
+#: model:ir.ui.menu,name:smart_restaurant_base.menu_sr_points_of_sale
+msgid "Points of Sale"
+msgstr "Puntos de venta"
+
+#. module: smart_restaurant_base
+#. odoo-python
+#: code:addons/smart_restaurant_base/models/dashboard.py:0
+msgid "Users and roles"
+msgstr "Usuarios y roles"
+
+#. module: smart_restaurant_base
+#. odoo-python
+#: code:addons/smart_restaurant_base/models/dashboard.py:0
+msgid "Cooks, cashiers, managers"
+msgstr "Cocineros, cajeros, encargados"
+
+#. module: smart_restaurant_base
+#. odoo-python
+#: code:addons/smart_restaurant_base/models/dashboard.py:0
+#: model:ir.ui.menu,name:smart_restaurant_base.menu_sr_languages
+msgid "Languages"
+msgstr "Idiomas"
+
+#. module: smart_restaurant_base
+#: model:ir.ui.menu,name:smart_restaurant_base.menu_sr_pos_categories
+msgid "POS Categories"
+msgstr "Categorías del TPV"
+
+#. module: smart_restaurant_base
+#: model:ir.ui.menu,name:smart_restaurant_base.menu_sr_users
+msgid "Users and Roles"
+msgstr "Usuarios y roles"

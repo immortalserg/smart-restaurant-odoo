@@ -1,0 +1,3 @@
+id,name,model_id,group_id/id,operation,domain
+access_sr_translate_job_manager,sr.translate.job.manager,sr.translate.job,point_of_sale.group_pos_manager,crud,
+access_sr_translate_manual_manager,sr.translate.manual.manager,sr.translate.manual,point_of_sale.group_pos_manager,crud,

@@ -1,0 +1,193 @@
+# Translation of SmartRestaurant KDS
+msgid ""
+msgstr ""
+"Project-Id-Version: smart_restaurant_kds 20.0\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#. module: smart_restaurant_kds
+#. odoo-python
+#: code:addons/smart_restaurant_kds/controllers/main.py:0
+msgid "Kitchen"
+msgstr "Cocina"
+
+#. module: smart_restaurant_kds
+#. odoo-python
+#: code:addons/smart_restaurant_kds/controllers/main.py:0
+msgid "All stations"
+msgstr "Todas las estaciones"
+
+#. module: smart_restaurant_kds
+#. odoo-python
+#: code:addons/smart_restaurant_kds/controllers/main.py:0
+msgid "New"
+msgstr "Nuevos"
+
+#. module: smart_restaurant_kds
+#. odoo-javascript
+#. odoo-python
+#: code:addons/smart_restaurant_kds/controllers/main.py:0
+#: code:addons/smart_restaurant_kds/static/src/pos/kitchen_status.js:0
+msgid "Preparing"
+msgstr "En preparación"
+
+#. module: smart_restaurant_kds
+#. odoo-javascript
+#. odoo-python
+#: code:addons/smart_restaurant_kds/controllers/main.py:0
+#: code:addons/smart_restaurant_kds/static/src/pos/kitchen_status.js:0
+msgid "Ready"
+msgstr "Listo"
+
+#. module: smart_restaurant_kds
+#. odoo-python
+#: code:addons/smart_restaurant_kds/controllers/main.py:0
+msgid "Start"
+msgstr "Empezar"
+
+#. module: smart_restaurant_kds
+#. odoo-javascript
+#. odoo-python
+#: code:addons/smart_restaurant_kds/controllers/main.py:0
+#: code:addons/smart_restaurant_kds/static/src/pos/kitchen_status.js:0
+msgid "Handed over"
+msgstr "Entregado"
+
+#. module: smart_restaurant_kds
+#. odoo-python
+#: code:addons/smart_restaurant_kds/controllers/main.py:0
+msgid "Table"
+msgstr "Mesa"
+
+#. module: smart_restaurant_kds
+#. odoo-python
+#: code:addons/smart_restaurant_kds/controllers/main.py:0
+msgid "cancelled"
+msgstr "cancelado"
+
+#. module: smart_restaurant_kds
+#. odoo-python
+#: code:addons/smart_restaurant_kds/controllers/main.py:0
+msgid "No orders"
+msgstr "Sin pedidos"
+
+#. module: smart_restaurant_kds
+#. odoo-python
+#: code:addons/smart_restaurant_kds/controllers/main.py:0
+msgid "No connection to Odoo"
+msgstr "Sin conexión con Odoo"
+
+#. module: smart_restaurant_kds
+#. odoo-python
+#: code:addons/smart_restaurant_kds/controllers/main.py:0
+msgid "Back"
+msgstr "Atrás"
+
+#. module: smart_restaurant_kds
+#. odoo-javascript
+#: code:addons/smart_restaurant_kds/static/src/pos/kitchen_status.js:0
+msgid "In the kitchen"
+msgstr "En cocina"
+
+#. module: smart_restaurant_kds
+#. odoo-javascript
+#: code:addons/smart_restaurant_kds/static/src/pos/kitchen_status.js:0
+msgid "table %s"
+msgstr "mesa %s"
+
+#. module: smart_restaurant_kds
+#. odoo-javascript
+#: code:addons/smart_restaurant_kds/static/src/pos/kitchen_status.js:0
+msgid "Order %(number)s is ready — %(where)s"
+msgstr "Pedido %(number)s listo — %(where)s"
+
+#. module: smart_restaurant_kds
+#. odoo-javascript
+#: code:addons/smart_restaurant_kds/static/src/pos/kitchen_status.js:0
+msgid "Order %(number)s is ready"
+msgstr "Pedido %(number)s listo"
+
+#. module: smart_restaurant_kds
+#. odoo-python
+#: code:addons/smart_restaurant_kds/models/dashboard.py:0
+msgid "Kitchen screen: all stations"
+msgstr "Pantalla de cocina: todas las estaciones"
+
+#. module: smart_restaurant_kds
+#. odoo-python
+#: code:addons/smart_restaurant_kds/models/dashboard.py:0
+msgid "Every ticket on one screen"
+msgstr "Todos los tickets en una pantalla"
+
+#. module: smart_restaurant_kds
+#. odoo-python
+#: code:addons/smart_restaurant_kds/models/dashboard.py:0
+#, python-format
+msgid "Kitchen screen: %s"
+msgstr "Pantalla de cocina: %s"
+
+#. module: smart_restaurant_kds
+#. odoo-python
+#: code:addons/smart_restaurant_kds/models/dashboard.py:0
+msgid "Opens in a new window, for a kitchen tablet"
+msgstr "Se abre en una ventana nueva, para una tableta de cocina"
+
+#. module: smart_restaurant_kds
+#. odoo-python
+#: code:addons/smart_restaurant_kds/models/dashboard.py:0
+msgid "Kitchen tickets"
+msgstr "Tickets de cocina"
+
+#. module: smart_restaurant_kds
+#. odoo-python
+#: code:addons/smart_restaurant_kds/models/dashboard.py:0
+msgid "History and states of the tickets"
+msgstr "Historial y estados de los tickets"
+
+#. module: smart_restaurant_kds
+#. odoo-python
+#: code:addons/smart_restaurant_kds/models/dashboard.py:0
+msgid "Kitchen stations"
+msgstr "Estaciones de cocina"
+
+#. module: smart_restaurant_kds
+#. odoo-python
+#: code:addons/smart_restaurant_kds/models/dashboard.py:0
+msgid "Which categories go to which screen"
+msgstr "Qué categorías van a qué pantalla"
+
+#. module: smart_restaurant_kds
+#. odoo-python
+#: code:addons/smart_restaurant_kds/models/dashboard.py:0
+msgid "New in the kitchen"
+msgstr "Nuevos en cocina"
+
+#. module: smart_restaurant_kds
+#. odoo-python
+#: code:addons/smart_restaurant_kds/models/dashboard.py:0
+msgid "Ready to hand over"
+msgstr "Listos para entregar"
+
+#. module: smart_restaurant_kds
+#. odoo-python
+#: code:addons/smart_restaurant_kds/models/dashboard.py:0
+msgid "Waiting over 15 min"
+msgstr "Esperando más de 15 min"
+
+#. module: smart_restaurant_kds
+#: model:ir.ui.menu,name:smart_restaurant_kds.menu_sr_app_kds_station
+#: model:ir.ui.menu,name:smart_restaurant_kds.menu_sr_kds_station
+msgid "Kitchen Stations"
+msgstr "Estaciones de cocina"
+
+#. module: smart_restaurant_kds
+#: model:ir.ui.menu,name:smart_restaurant_kds.menu_sr_kds_screen
+msgid "Kitchen Screen"
+msgstr "Pantalla de cocina"
+
+#. module: smart_restaurant_kds
+#: model:ir.ui.menu,name:smart_restaurant_kds.menu_sr_kds_ticket
+msgid "Kitchen Tickets"
+msgstr "Tickets de cocina"

@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Menu</title>
+<link rel="icon" href="data:,">
+<style>
+  :root {
+    --bg: #111214; --card: #1c1d21; --text: #f4f4f5; --muted: #a1a1aa; --accent: #f2722b;
+    --cols: auto-fill; --min: 300px; --font: clamp(16px, calc(0.75vw + 0.55vh), 30px);
+  }
+  body.light { --bg: #f6f5f2; --card: #ffffff; --text: #18181b; --muted: #52525b; --accent: #d1492e; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text);
+    font: var(--font)/1.3 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  body { overflow: hidden; cursor: none; }
+  header { display: flex; align-items: baseline; justify-content: space-between;
+    padding: 1.2em 1.6em 0.6em; }
+  header h1 { margin: 0; font-size: 2.2em; letter-spacing: 0.01em; }
+  header .meta { display: flex; gap: 1em; align-items: center; color: var(--muted); font-size: 1.1em; }
+  .lang { color: var(--accent); font-weight: 700; text-transform: uppercase; }
+  .dot { width: 0.6em; height: 0.6em; border-radius: 50%; background: #ef4444; display: none; }
+  .dot.on { display: inline-block; }
+  #scroller { height: calc(100% - 5em); overflow: hidden; padding: 0 1.6em 1.6em; }
+  #content { transition: opacity 0.6s ease; }
+  #content.fade { opacity: 0; }
+  h2 { margin: 1.1em 0 0.6em; font-size: 1.5em; color: var(--accent); }
+  .banner { position: relative; height: 16vh; min-height: 4.5em; margin: 1.1em 0 0.7em;
+            border-radius: 0.6em; overflow: hidden; background: var(--card); }
+  .banner img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .banner h2 { position: absolute; left: 0; right: 0; bottom: 0; margin: 0;
+               padding: 1.2em 0.7em 0.45em; color: #fff;
+               background: linear-gradient(transparent, rgba(0, 0, 0, 0.72));
+               text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6); }
+  .grid { display: grid; grid-template-columns: repeat(var(--cols), minmax(var(--min), 1fr)); gap: 1em; }
+  .card { background: var(--card); border-radius: 0.8em; overflow: hidden; display: flex; flex-direction: column; }
+  .card img, .card .noimg { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; background: #000; }
+  .card .noimg { display: flex; align-items: center; justify-content: center; font-size: 4em; font-weight: 700;
+    color: var(--accent); background: linear-gradient(135deg, rgba(242,114,43,.18), rgba(242,114,43,.05)); }
+  .card .body { padding: 0.8em 1em 1em; display: flex; flex-direction: column; gap: 0.35em; flex: 1; }
+  .row { display: flex; justify-content: space-between; gap: 0.8em; align-items: baseline; }
+  .name { font-weight: 650; font-size: 1.2em; }
+  .price { font-weight: 700; color: var(--accent); font-size: 1.25em; white-space: nowrap; }
+  .desc { color: var(--muted); font-size: 0.95em; }
+  .empty, .error { padding: 3em 1.6em; color: var(--muted); font-size: 1.4em; }
+</style>
+</head>
+<body>
+<header>
+  <h1 id="title"></h1>
+  <div class="meta"><span class="dot" id="offline" title="offline"></span><span class="lang" id="lang"></span><span id="clock"></span></div>
+</header>
+<div id="scroller"><div id="content"></div></div>
+<script>
+(function () {
+  "use strict";
+  const q = new URLSearchParams(location.search);
+  const num = (name, fallback, min, max) => {
+    const v = parseInt(q.get(name), 10);
+    return Number.isFinite(v) ? Math.min(Math.max(v, min), max) : fallback;
+  };
+  const cfg = {
+    token: q.get("token") || "",
+    langs: (q.get("langs") || q.get("lang") || "").split(",").map(s => s.trim()).filter(Boolean),
+    categories: q.get("categories") || "",
+    rotate: num("rotate", 20, 5, 3600),
+    refresh: num("refresh", 60, 10, 86400),
+    columns: num("columns", 0, 0, 12),
+    size: q.get("size") || "512",
+    title: q.get("title") || "",
+    photos: q.get("photos") !== "0",
+    descriptions: q.get("descriptions") !== "0",
+  };
+  if (!cfg.langs.length) cfg.langs = [""];
+  if (q.get("theme") === "light") document.body.classList.add("light");
+  if (cfg.columns) document.documentElement.style.setProperty("--cols", String(cfg.columns));
+  if (cfg.columns) document.documentElement.style.setProperty("--min", "0px");
+
+  const menus = {};
+  let current = 0;
+  const el = id => document.getElementById(id);
+  const make = (tag, cls, text) => {
+    const node = document.createElement(tag);
+    if (cls) node.className = cls;
+    if (text !== undefined) node.textContent = text;
+    return node;
+  };
+
+  async function load(lang) {
+    const params = new URLSearchParams({ size: cfg.size });
+    if (lang) params.set("lang", lang);
+    if (cfg.categories) params.set("categories", cfg.categories);
+    if (cfg.token) params.set("token", cfg.token);
+    const response = await fetch("/smartrestaurant/api/menu?" + params, { cache: "no-store" });
+    if (!response.ok) throw new Error("HTTP " + response.status);
+    return response.json();
+  }
+
+  let shown = "";
+  async function refresh() {
+    let failed = false;
+    await Promise.all(cfg.langs.map(async lang => {
+      try { menus[lang] = await load(lang); } catch (e) { failed = true; }
+    }));
+    el("offline").classList.toggle("on", failed);
+    // Redraw only when the visible menu changed, so scrolling is not interrupted.
+    const visible = JSON.stringify(menus[cfg.langs[current % cfg.langs.length]] || null);
+    if (visible !== shown) render();
+    clock();
+  }
+
+  function topCategory(menu, id) {
+    const byId = Object.fromEntries(menu.categories.map(c => [c.id, c]));
+    let cat = byId[id];
+    while (cat && cat.parent_id && byId[cat.parent_id]) cat = byId[cat.parent_id];
+    return cat;
+  }
+
+  function render() {
+    const lang = cfg.langs[current % cfg.langs.length];
+    const menu = menus[lang];
+    const content = el("content");
+    shown = JSON.stringify(menu || null);
+    content.replaceChildren();
+    if (!menu) {
+      content.append(make("div", "error", "Menu is not available"));
+      return;
+    }
+    el("title").textContent = cfg.title || menu.company;
+    el("lang").textContent = cfg.langs.length > 1 ? (menu.lang || "").split("_")[0] : "";
+    document.documentElement.lang = (menu.lang || "en").split("_")[0];
+    if (!menu.dishes.length) {
+      content.append(make("div", "empty", "—"));
+      return;
+    }
+    const sections = new Map();
+    for (const dish of menu.dishes) {
+      const cat = topCategory(menu, dish.categories[0]);
+      const key = cat ? cat.id : 0;
+      if (!sections.has(key)) sections.set(key, { title: cat ? cat.name : "", image: cat ? cat.image : null, seq: cat ? cat.sequence : 9999, dishes: [] });
+      sections.get(key).dishes.push(dish);
+    }
+    const ordered = [...sections.values()].sort((a, b) => a.seq - b.seq);
+    for (const section of ordered) {
+      if (ordered.length > 1 && section.title) {
+        const heading = make("h2", "", section.title);
+        if (cfg.photos && section.image) {
+          const banner = make("div", "banner");
+          const img = make("img");
+          img.src = section.image;
+          img.alt = "";
+          img.onerror = () => banner.replaceWith(heading);
+          banner.append(img, make("h2", "", section.title));
+          content.append(banner);
+        } else {
+          content.append(heading);
+        }
+      }
+      const grid = make("div", "grid");
+      for (const dish of section.dishes) {
+        const card = make("div", "card");
+        if (cfg.photos) {
+          const letter = make("div", "noimg", (dish.name || "?").trim().charAt(0).toUpperCase());
+          if (dish.image) {
+            const img = make("img");
+            img.src = dish.image;
+            img.alt = "";
+            img.onerror = () => img.replaceWith(letter);
+            card.append(img);
+          } else {
+            card.append(letter);
+          }
+        }
+        const body = make("div", "body");
+        const row = make("div", "row");
+        row.append(make("div", "name", dish.name), make("div", "price", dish.price_text));
+        body.append(row);
+        if (cfg.descriptions && dish.description) body.append(make("div", "desc", dish.description));
+        card.append(body);
+        grid.append(card);
+      }
+      content.append(grid);
+    }
+    scrollTop = 0;
+    pause = HOLD;
+    el("scroller").scrollTop = 0;
+  }
+
+  function rotate() {
+    if (cfg.langs.length < 2) return;
+    const content = el("content");
+    content.classList.add("fade");
+    setTimeout(() => { current += 1; render(); clock(); content.classList.remove("fade"); }, 600);
+  }
+
+  // Slow auto-scroll when the menu is taller than the screen.
+  const HOLD = 360;  // frames (~6 s) to stay at the top and at the bottom
+  let scrollTop = 0, pause = HOLD;
+  function scroll() {
+    const box = el("scroller");
+    const max = box.scrollHeight - box.clientHeight;
+    if (max > 4) {
+      if (pause > 0) { pause -= 1; }
+      else if (scrollTop >= max) { scrollTop = 0; pause = HOLD; }
+      else { scrollTop += 0.6; if (scrollTop >= max) pause = HOLD; }
+      box.scrollTop = scrollTop;
+    }
+    requestAnimationFrame(scroll);
+  }
+
+  function clock() {
+    const menu = menus[cfg.langs[current % cfg.langs.length]];
+    const locale = ((menu && menu.lang) || navigator.language || "en").replace("_", "-");
+    el("clock").textContent = new Date().toLocaleTimeString(locale, { hour: "2-digit", minute: "2-digit" });
+  }
+
+  refresh();
+  clock();
+  setInterval(refresh, cfg.refresh * 1000);
+  setInterval(rotate, cfg.rotate * 1000);
+  setInterval(clock, 15000);
+  requestAnimationFrame(scroll);
+})();
+</script>
+</body>
+</html>

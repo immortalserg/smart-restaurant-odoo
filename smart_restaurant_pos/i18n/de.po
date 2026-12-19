@@ -1,0 +1,48 @@
+# Translation of SmartRestaurant POS
+msgid ""
+msgstr ""
+"Project-Id-Version: smart_restaurant_pos 20.0\n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#. module: smart_restaurant_pos
+#: model:product.attribute,name:smart_restaurant_pos.attribute_without
+msgid "Without"
+msgstr "Ohne"
+
+#. module: smart_restaurant_pos
+#: model:product.attribute,name:smart_restaurant_pos.attribute_extras
+msgid "Extras"
+msgstr "Extras"
+
+#. module: smart_restaurant_pos
+#. odoo-javascript
+#: code:addons/smart_restaurant_pos/static/src/sr_change.xml:0
+msgid "Received"
+msgstr "Erhalten"
+
+#. module: smart_restaurant_pos
+#. odoo-javascript
+#: code:addons/smart_restaurant_pos/static/src/sr_change.xml:0
+msgid "Change"
+msgstr "Rückgeld"
+
+#. module: smart_restaurant_pos
+#. odoo-javascript
+#: code:addons/smart_restaurant_pos/static/src/sr_layout.xml:0
+msgid "Numpad"
+msgstr "Ziffernblock"
+
+#. module: smart_restaurant_pos
+#. odoo-javascript
+#: code:addons/smart_restaurant_pos/static/src/sr_layout.xml:0
+msgid "Hide numpad"
+msgstr "Ziffernblock ausblenden"
+
+#. module: smart_restaurant_pos
+#. odoo-javascript
+#: code:addons/smart_restaurant_pos/static/src/language_flags.xml:0
+msgid "Language"
+msgstr "Sprache"

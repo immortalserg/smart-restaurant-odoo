@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- Filled automatically from recipes: removable ingredients -->
+    <record id="attribute_without" model="product.attribute">
+        <field name="name">Without</field>
+        <field name="display_type">multi</field>
+        <field name="create_variant">no_variant</field>
+        <field name="sequence">900</field>
+    </record>
+    <!-- Filled automatically from the paid extras of dishes -->
+    <record id="attribute_extras" model="product.attribute">
+        <field name="name">Extras</field>
+        <field name="display_type">multi</field>
+        <field name="create_variant">no_variant</field>
+        <field name="sequence">901</field>
+    </record>
+</odoo>

@@ -1,0 +1,90 @@
+# Translation of smart_restaurant_catalog
+msgid ""
+msgstr ""
+"Project-Id-Version: smart_restaurant_catalog 20.0\n"
+"Language: az\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#. module: smart_restaurant_catalog
+#. odoo-python
+#: code:addons/smart_restaurant_catalog/models/dashboard.py:0
+#: model:ir.ui.menu,name:smart_restaurant_catalog.menu_sr_ingredients
+msgid "Ingredients"
+msgstr "İnqrediyentlər"
+
+#. module: smart_restaurant_catalog
+#. odoo-python
+#: code:addons/smart_restaurant_catalog/models/dashboard.py:0
+#: model:ir.ui.menu,name:smart_restaurant_catalog.menu_sr_recipes
+msgid "Recipes"
+msgstr "Reseptlər"
+
+#. module: smart_restaurant_catalog
+#. odoo-python
+#: code:addons/smart_restaurant_catalog/models/dashboard.py:0
+msgid "Ingredients of each dish, removable ones"
+msgstr "Hər yeməyin tərkibi, çıxarıla bilənlər"
+
+#. module: smart_restaurant_catalog
+#. odoo-python
+#: code:addons/smart_restaurant_catalog/models/dashboard.py:0
+msgid "Import catalog"
+msgstr "Kataloqu idxal et"
+
+#. module: smart_restaurant_catalog
+#. odoo-python
+#: code:addons/smart_restaurant_catalog/models/dashboard.py:0
+msgid "XLSX or JSON: ingredients, dishes, recipes"
+msgstr "XLSX və ya JSON: inqrediyentlər, yeməklər, reseptlər"
+
+#. module: smart_restaurant_catalog
+#. odoo-python
+#: code:addons/smart_restaurant_catalog/models/dashboard.py:0
+msgid "Export catalog"
+msgstr "Kataloqu ixrac et"
+
+#. module: smart_restaurant_catalog
+#. odoo-python
+#: code:addons/smart_restaurant_catalog/models/dashboard.py:0
+msgid "Upload photos"
+msgstr "Foto yüklə"
+
+#. module: smart_restaurant_catalog
+#. odoo-python
+#: code:addons/smart_restaurant_catalog/models/dashboard.py:0
+msgid "Files or ZIP, matched by name"
+msgstr "Fayllar və ya ZIP, ada görə uyğunlaşdırılır"
+
+#. module: smart_restaurant_catalog
+#. odoo-python
+#: code:addons/smart_restaurant_catalog/models/dashboard.py:0
+msgid "Photo folder"
+msgstr "Foto qovluğu"
+
+#. module: smart_restaurant_catalog
+#. odoo-python
+#: code:addons/smart_restaurant_catalog/models/dashboard.py:0
+msgid "Pictures from the shared folder"
+msgstr "Paylaşılan qovluqdakı şəkillər"
+
+#. module: smart_restaurant_catalog
+#: model:ir.ui.menu,name:smart_restaurant_catalog.menu_sr_catalog_import
+msgid "Import"
+msgstr "İdxal"
+
+#. module: smart_restaurant_catalog
+#: model:ir.ui.menu,name:smart_restaurant_catalog.menu_sr_catalog_export
+msgid "Export"
+msgstr "İxrac"
+
+#. module: smart_restaurant_catalog
+#: model:ir.ui.menu,name:smart_restaurant_catalog.menu_sr_catalog_photos
+msgid "Upload Photos"
+msgstr "Foto yüklə"
+
+#. module: smart_restaurant_catalog
+#: model:ir.ui.menu,name:smart_restaurant_catalog.menu_sr_photo_folder
+msgid "Photo Folder"
+msgstr "Foto qovluğu"

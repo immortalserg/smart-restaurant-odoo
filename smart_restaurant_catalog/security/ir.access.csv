@@ -1,0 +1,9 @@
+id,name,model_id,group_id/id,operation,domain
+access_sr_dish_extra_user,sr.dish.extra.user,sr.dish.extra,base.group_user,r,
+access_sr_dish_extra_manager,sr.dish.extra.manager,sr.dish.extra,point_of_sale.group_pos_manager,crud,
+access_sr_catalog_import_manager,sr.catalog.import.manager,sr.catalog.import,point_of_sale.group_pos_manager,crud,
+access_sr_catalog_import_line_manager,sr.catalog.import.line.manager,sr.catalog.import.line,point_of_sale.group_pos_manager,crud,
+access_sr_catalog_export_manager,sr.catalog.export.manager,sr.catalog.export,point_of_sale.group_pos_manager,crud,
+access_sr_catalog_photo_upload_manager,sr.catalog.photo.upload.manager,sr.catalog.photo.upload,point_of_sale.group_pos_manager,crud,
+access_sr_catalog_photo_line_manager,sr.catalog.photo.line.manager,sr.catalog.photo.line,point_of_sale.group_pos_manager,crud,
+access_sr_photo_file_manager,sr.photo.file.manager,sr.photo.file,point_of_sale.group_pos_manager,crud,

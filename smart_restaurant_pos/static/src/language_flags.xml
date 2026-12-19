@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+    <t t-name="smart_restaurant_pos.LanguageFlag">
+        <img t-if="lang.flag_image_url" t-att-src="lang.flag_image_url" alt="" draggable="false" class="o_sr_flag_img"/>
+        <span t-else="" class="o_sr_flag_code fw-bold small" t-out="this.label(lang)"/>
+    </t>
+
+    <t t-name="smart_restaurant_pos.LanguageSelect">
+        <div class="o_sr_lang me-2">
+            <Dropdown>
+                <button type="button" class="o_sr_lang_toggle btn btn-light border d-flex align-items-center gap-2"
+                        t-att-title="this.current?.name" aria-label="Language">
+                    <t t-set="lang" t-value="this.current"/>
+                    <t t-call="smart_restaurant_pos.LanguageFlag"/>
+                    <span class="o_sr_lang_name d-none d-lg-inline" t-out="this.current?.name"/>
+                    <i class="oi" data-icon="arrow_drop_down" aria-hidden="true"/>
+                </button>
+                <t t-set-slot="content">
+                    <t t-foreach="this.languages" t-as="lang" t-key="lang.id">
+                        <DropdownItem onSelected="() => this.select(lang)">
+                            <div class="o_sr_lang_item d-flex align-items-center gap-2 py-1"
+                                 t-att-class="{'fw-bold': lang.code === this.pos.srLang}">
+                                <t t-call="smart_restaurant_pos.LanguageFlag"/>
+                                <span t-out="lang.name"/>
+                                <i t-if="lang.code === this.pos.srLang" class="oi ms-auto" data-icon="check" aria-hidden="true"/>
+                            </div>
+                        </DropdownItem>
+                    </t>
+                </t>
+            </Dropdown>
+        </div>
+    </t>
+
+    <t t-name="smart_restaurant_pos.Navbar" t-inherit="point_of_sale.Navbar" t-inherit-mode="extension">
+        <xpath expr="//div[hasclass('status-buttons')]" position="inside">
+            <SrLanguageSelect t-if="this.srShowLanguages"/>
+        </xpath>
+    </t>
+</templates>

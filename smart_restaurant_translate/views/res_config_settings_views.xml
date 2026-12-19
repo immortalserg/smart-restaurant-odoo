@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_sr_translate" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.sr.translate</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="smart_restaurant_base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//app[@name='smart_restaurant_base']" position="inside">
+                <block title="Automatic translation (LibreTranslate)" id="sr_translate_section">
+                    <setting id="sr_translate" string="Translate names automatically"
+                             help="Product, POS category and kitchen station names are translated into all active languages when created or changed. Translations edited by hand are kept.">
+                        <field name="sr_translate_enabled"/>
+                        <div class="content-group mt16" invisible="not sr_translate_enabled">
+                            <div class="row">
+                                <label for="sr_translate_url" class="col-lg-3 o_light_label"/>
+                                <field name="sr_translate_url" placeholder="http://192.168.1.10:5000"/>
+                            </div>
+                            <div class="row">
+                                <label for="sr_translate_api_key" class="col-lg-3 o_light_label"/>
+                                <field name="sr_translate_api_key" password="True"/>
+                            </div>
+                            <div class="row">
+                                <label for="sr_translate_detect_confidence" class="col-lg-3 o_light_label"/>
+                                <field name="sr_translate_detect_confidence" readonly="sr_translate_no_detect"/>
+                            </div>
+                            <div class="row">
+                                <label for="sr_translate_no_detect" class="col-lg-3 o_light_label"/>
+                                <field name="sr_translate_no_detect"/>
+                            </div>
+                            <div class="row">
+                                <label for="sr_translate_timeout" class="col-lg-3 o_light_label"/>
+                                <field name="sr_translate_timeout"/>
+                            </div>
+                            <div class="mt8">
+                                <button name="action_sr_translate_test" type="object"
+                                        string="Test connection" class="btn-link" icon="oi-arrow-right"/>
+                            </div>
+                            <div>
+                                <button name="action_sr_translate_existing" type="object"
+                                        string="Translate existing names" class="btn-link" icon="oi-arrow-right"/>
+                            </div>
+                            <div>
+                                <button name="%(smart_restaurant_translate.action_sr_translate_job)d" type="action"
+                                        string="Translation queue" class="btn-link" icon="oi-arrow-right"/>
+                            </div>
+                        </div>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,90 @@
+# Translation of smart_restaurant_catalog
+msgid ""
+msgstr ""
+"Project-Id-Version: smart_restaurant_catalog 20.0\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#. module: smart_restaurant_catalog
+#. odoo-python
+#: code:addons/smart_restaurant_catalog/models/dashboard.py:0
+#: model:ir.ui.menu,name:smart_restaurant_catalog.menu_sr_ingredients
+msgid "Ingredients"
+msgstr "المكونات"
+
+#. module: smart_restaurant_catalog
+#. odoo-python
+#: code:addons/smart_restaurant_catalog/models/dashboard.py:0
+#: model:ir.ui.menu,name:smart_restaurant_catalog.menu_sr_recipes
+msgid "Recipes"
+msgstr "الوصفات"
+
+#. module: smart_restaurant_catalog
+#. odoo-python
+#: code:addons/smart_restaurant_catalog/models/dashboard.py:0
+msgid "Ingredients of each dish, removable ones"
+msgstr "مكونات كل طبق، والقابلة للإزالة"
+
+#. module: smart_restaurant_catalog
+#. odoo-python
+#: code:addons/smart_restaurant_catalog/models/dashboard.py:0
+msgid "Import catalog"
+msgstr "استيراد الكتالوج"
+
+#. module: smart_restaurant_catalog
+#. odoo-python
+#: code:addons/smart_restaurant_catalog/models/dashboard.py:0
+msgid "XLSX or JSON: ingredients, dishes, recipes"
+msgstr "XLSX أو JSON: المكونات، الأطباق، الوصفات"
+
+#. module: smart_restaurant_catalog
+#. odoo-python
+#: code:addons/smart_restaurant_catalog/models/dashboard.py:0
+msgid "Export catalog"
+msgstr "تصدير الكتالوج"
+
+#. module: smart_restaurant_catalog
+#. odoo-python
+#: code:addons/smart_restaurant_catalog/models/dashboard.py:0
+msgid "Upload photos"
+msgstr "رفع الصور"
+
+#. module: smart_restaurant_catalog
+#. odoo-python
+#: code:addons/smart_restaurant_catalog/models/dashboard.py:0
+msgid "Files or ZIP, matched by name"
+msgstr "ملفات أو ZIP، تُطابق بالاسم"
+
+#. module: smart_restaurant_catalog
+#. odoo-python
+#: code:addons/smart_restaurant_catalog/models/dashboard.py:0
+msgid "Photo folder"
+msgstr "مجلد الصور"
+
+#. module: smart_restaurant_catalog
+#. odoo-python
+#: code:addons/smart_restaurant_catalog/models/dashboard.py:0
+msgid "Pictures from the shared folder"
+msgstr "صور من المجلد المشترك"
+
+#. module: smart_restaurant_catalog
+#: model:ir.ui.menu,name:smart_restaurant_catalog.menu_sr_catalog_import
+msgid "Import"
+msgstr "استيراد"
+
+#. module: smart_restaurant_catalog
+#: model:ir.ui.menu,name:smart_restaurant_catalog.menu_sr_catalog_export
+msgid "Export"
+msgstr "تصدير"
+
+#. module: smart_restaurant_catalog
+#: model:ir.ui.menu,name:smart_restaurant_catalog.menu_sr_catalog_photos
+msgid "Upload Photos"
+msgstr "رفع الصور"
+
+#. module: smart_restaurant_catalog
+#: model:ir.ui.menu,name:smart_restaurant_catalog.menu_sr_photo_folder
+msgid "Photo Folder"
+msgstr "مجلد الصور"

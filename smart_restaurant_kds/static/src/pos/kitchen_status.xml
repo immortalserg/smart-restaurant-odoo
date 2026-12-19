@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+    <t t-name="smart_restaurant_kds.KitchenStatus">
+        <div t-if="this.tickets.length" class="o_sr_kitchen_status d-flex flex-column gap-1 p-2 border-bottom">
+            <div t-foreach="this.tickets" t-as="ticket" t-key="ticket.id"
+                 class="o_sr_ks_row d-flex align-items-center gap-2 rounded px-2 py-1"
+                 t-attf-class="o_sr_ks_{{ ticket.state }}">
+                <i class="oi oi-fw" data-icon="restaurant" aria-hidden="true"/>
+                <span class="fw-bold" t-out="this.pos.srKdsLabel(ticket.state)"/>
+                <span class="text-muted small" t-out="ticket.station"/>
+                <button t-if="ticket.state === 'ready'" type="button"
+                        class="btn btn-sm btn-success ms-auto o_sr_hand_over"
+                        t-on-click="() => this.handOver(ticket)">Handed over</button>
+            </div>
+        </div>
+    </t>
+
+    <t t-name="smart_restaurant_kds.ProductScreen" t-inherit="point_of_sale.ProductScreen" t-inherit-mode="extension">
+        <xpath expr="//OrderSummary" position="before">
+            <SrKitchenStatus/>
+        </xpath>
+    </t>
+
+    <t t-name="smart_restaurant_kds.floor_screen_element" t-inherit="pos_restaurant.floor_screen_element" t-inherit-mode="extension">
+        <xpath expr="//div[hasclass('o_fp_table_number')]" position="after">
+            <t t-set="srKdsState" t-value="this.pos.srKdsTableState?.(table)"/>
+            <div t-if="srKdsState"
+                 class="o_sr_table_kds position-absolute top-0 start-0 z-2 m-1 px-1 rounded-2 fw-bold"
+                 t-attf-class="o_sr_ks_{{ srKdsState }}"
+                 t-out="this.pos.srKdsLabel(srKdsState)"/>
+        </xpath>
+    </t>
+</templates>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- Triggered immediately when jobs are queued; the interval is only a fallback. -->
+    <record id="ir_cron_sr_translate" model="ir.cron">
+        <field name="name">SmartRestaurant: process translation queue</field>
+        <field name="model_id" ref="smart_restaurant_translate.model_sr_translate_job"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_process_queue()</field>
+        <field name="interval_number">10</field>
+        <field name="interval_type">minutes</field>
+        <field name="active" eval="True"/>
+    </record>
+</odoo>

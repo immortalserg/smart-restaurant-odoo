@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+    <t t-name="smart_restaurant_base.Dashboard">
+        <div class="o_sr_dashboard o_action h-100 overflow-auto">
+            <t t-set="data" t-value="this.state.data"/>
+            <div class="container-fluid py-3 px-4" t-if="data">
+                <div class="d-flex align-items-baseline gap-3 mb-3">
+                    <h1 class="h3 m-0">SmartRestaurant</h1>
+                    <span class="text-muted" t-out="data.company"/>
+                </div>
+                <div t-if="data.kpis.length" class="o_sr_kpis d-flex flex-wrap gap-3 mb-4">
+                    <div t-foreach="data.kpis" t-as="kpi" t-key="kpi_index"
+                         class="o_sr_kpi card px-3 py-2" t-attf-class="o_sr_kpi_{{ kpi.state or 'neutral' }}">
+                        <div class="o_sr_kpi_value" t-out="kpi.value"/>
+                        <div class="o_sr_kpi_label text-muted" t-out="kpi.label"/>
+                    </div>
+                </div>
+                <section t-foreach="data.sections" t-as="section" t-key="section.key" class="mb-4">
+                    <h2 class="h5 d-flex align-items-center gap-2 mb-2">
+                        <i class="oi oi-fw text-muted" t-att-data-icon="section.icon" aria-hidden="true"/>
+                        <span t-out="section.title"/>
+                    </h2>
+                    <div class="o_sr_tiles">
+                        <button t-foreach="section.items" t-as="item" t-key="item_index"
+                                type="button" class="o_sr_tile btn text-start"
+                                t-on-click="() => this.open(item)">
+                            <i class="oi oi-fw o_sr_tile_icon" t-att-data-icon="item.icon" aria-hidden="true"/>
+                            <span class="o_sr_tile_text">
+                                <span class="o_sr_tile_label" t-out="item.label"/>
+                                <span t-if="item.description" class="o_sr_tile_desc" t-out="item.description"/>
+                            </span>
+                            <i t-if="item.type === 'url' and item.target === 'new'"
+                               class="oi o_sr_tile_ext" data-icon="open_in_new" aria-hidden="true"/>
+                        </button>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </t>
+</templates>

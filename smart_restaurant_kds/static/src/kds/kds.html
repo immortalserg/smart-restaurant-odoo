@@ -1,0 +1,279 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kitchen</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='7' fill='%232563eb'/%3E%3C/svg%3E">
+<style>
+  :root { --bg:#f4f5f7; --card:#fff; --ink:#18202a; --muted:#6b7280; --line:#e3e5e8;
+          --new:#2563eb; --prep:#d97706; --ready:#15803d; --late:#dc2626; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink);
+               font: 16px/1.35 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  header { display: flex; align-items: center; gap: 12px; padding: 10px 16px; background: #fff;
+           border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 2; }
+  header h1 { font-size: 1.3rem; margin: 0; }
+  header select { font: inherit; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; }
+  #clock { margin-left: auto; font-variant-numeric: tabular-nums; font-weight: 600; }
+  #offline { display: none; color: #fff; background: var(--late); padding: 4px 10px; border-radius: 8px; }
+  main { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; padding: 12px;
+         min-height: calc(100% - 60px); }
+  .col { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+  .col h2 { margin: 0; font-size: 1rem; text-transform: uppercase; letter-spacing: .04em;
+            display: flex; align-items: center; gap: 8px; color: var(--muted); }
+  .col h2 b:not(:empty) { color: #fff; background: var(--muted); border-radius: 999px;
+            padding: 0 8px; font-size: .85rem; line-height: 1.5; }
+  .col[data-state=new] h2 b { background: var(--new); }
+  .col[data-state=preparing] h2 b { background: var(--prep); }
+  .col[data-state=ready] h2 b { background: var(--ready); }
+  .col[data-state=new] h2 { color: var(--new); }
+  .col[data-state=preparing] h2 { color: var(--prep); }
+  .col[data-state=ready] h2 { color: var(--ready); }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+          box-shadow: 0 1px 2px rgba(16,24,40,.06); overflow: hidden; }
+  .card.fresh { animation: pop .8s ease-out; }
+  @keyframes pop { from { box-shadow: 0 0 0 6px rgba(37,99,235,.45); } }
+  .head { display: flex; align-items: baseline; gap: 10px; padding: 10px 12px;
+          border-bottom: 1px solid var(--line); }
+  .num { font-size: 1.6rem; font-weight: 800; }
+  .where { color: var(--muted); flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis;
+           white-space: nowrap; }
+  .age { font-variant-numeric: tabular-nums; font-weight: 700; }
+  .age.warn { color: var(--prep); } .age.late { color: var(--late); }
+  ul { list-style: none; margin: 0; padding: 6px 12px; }
+  li { padding: 6px 0; border-bottom: 1px dashed var(--line); }
+  li:last-child { border-bottom: 0; }
+  .qty { font-weight: 800; margin-right: 6px; }
+  .dish { font-weight: 600; font-size: 1.05rem; }
+  .mods { display: block; color: #b45309; font-size: .95rem; margin-left: 1.6em; }
+  .note { display: block; color: var(--muted); font-style: italic; margin-left: 1.6em; }
+  li.cancel .dish, li.cancel .mods { text-decoration: line-through; color: var(--late); }
+  .cancelled { color: var(--late); font-weight: 700; margin-left: 1.6em; display: block; }
+  .actions { display: flex; gap: 8px; padding: 10px 12px; }
+  .actions button { font: inherit; font-weight: 700; border: 0; border-radius: 10px; padding: 14px;
+                    cursor: pointer; color: #fff; flex: 1; }
+  .actions .back { flex: 0 0 auto; background: #e5e7eb; color: var(--ink); }
+  .card[data-state=new] .go { background: var(--new); }
+  .card[data-state=preparing] .go { background: var(--prep); }
+  .card[data-state=ready] .go { background: var(--ready); }
+  .empty { color: var(--muted); text-align: center; padding: 24px 0; }
+  @media (max-width: 800px) { main { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <h1 id="title"></h1>
+  <select id="station"></select>
+  <span id="offline"></span>
+  <span id="clock"></span>
+</header>
+<main>
+  <section class="col" data-state="new"><h2><span></span><b></b></h2></section>
+  <section class="col" data-state="preparing"><h2><span></span><b></b></h2></section>
+  <section class="col" data-state="ready"><h2><span></span><b></b></h2></section>
+</main>
+<script>
+/*BOOT*/
+(() => {
+  const boot = window.SR_KDS || { labels: {}, stations: [], lang: "en-US" };
+  const L = boot.labels;
+  const el = (tag, cls, text) => {
+    const node = document.createElement(tag);
+    if (cls) node.className = cls;
+    if (text !== undefined && text !== null) node.textContent = text;
+    return node;
+  };
+  const params = new URLSearchParams(location.search);
+  const stationSelect = document.getElementById("station");
+  document.title = L.title || "Kitchen";
+  document.getElementById("title").textContent = L.title || "Kitchen";
+  document.getElementById("offline").textContent = L.offline || "Offline";
+  stationSelect.append(new Option(L.all || "All", ""));
+  for (const st of boot.stations) stationSelect.append(new Option(st.name, st.id));
+  let station = params.get("station") || localStorage.getItem("sr_kds_station") || "";
+  if (![...stationSelect.options].some((o) => o.value === String(station))) station = "";
+  stationSelect.value = station;
+  stationSelect.addEventListener("change", () => {
+    station = stationSelect.value;
+    localStorage.setItem("sr_kds_station", station);
+    refresh(true);
+  });
+  for (const col of document.querySelectorAll(".col")) {
+    col.querySelector("h2 span").textContent = L[col.dataset.state] || col.dataset.state;
+  }
+
+  let skew = 0, lastJson = "", known = new Set(), first = true, audio = null;
+  const beep = () => {
+    try {
+      audio = audio || new (window.AudioContext || window.webkitAudioContext)();
+      const osc = audio.createOscillator(), gain = audio.createGain();
+      osc.frequency.value = 880; gain.gain.value = 0.15;
+      osc.connect(gain).connect(audio.destination);
+      osc.start(); osc.stop(audio.currentTime + 0.25);
+    } catch (e) { /* no sound */ }
+  };
+  document.addEventListener("click", () => { if (!audio) beep(); }, { once: true });
+
+  async function rpc(url, params) {
+    const res = await fetch(url, {
+      method: "POST", credentials: "same-origin",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ jsonrpc: "2.0", method: "call", params }),
+    });
+    if (res.status === 401 || res.redirected) { location.reload(); return null; }
+    const data = await res.json();
+    if (data.error) throw new Error(data.error.message || "error");
+    return data.result;
+  }
+  const parseUtc = (s) => new Date(s.replace(" ", "T") + "Z").getTime();
+  const fmtAge = (ms) => {
+    const s = Math.max(0, Math.floor(ms / 1000));
+    return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+  };
+  const splitName = (name) => {
+    const m = /^(.*?)\s*\((.*)\)\s*$/.exec(name || "");
+    return m ? [m[1], m[2]] : [name || "", ""];
+  };
+  const fmtQty = (q) => (Number.isInteger(q) ? String(q) : String(+q.toFixed(2)));
+
+  function card(t) {
+    const node = el("article", "card");
+    node.dataset.state = t.state;
+    if (!first && !known.has(t.id)) node.classList.add("fresh");
+    const head = el("div", "head");
+    head.append(el("span", "num", t.number || "#" + t.id));
+    const where = [t.table && `${L.table || "Table"} ${t.table}`, t.preset, t.customer]
+      .filter(Boolean).join(" · ");
+    head.append(el("span", "where", where));
+    const age = el("span", "age");
+    age.dataset.created = t.created;
+    age.dataset.state = t.state;
+    head.append(age);
+    node.append(head);
+    const ul = el("ul");
+    for (const line of t.lines) {
+      const li = el("li");
+      const left = line.qty - line.cancelled;
+      if (left <= 0) li.classList.add("cancel");
+      const [dish, mods] = splitName(line.name);
+      li.append(el("span", "qty", fmtQty(left > 0 ? left : line.qty) + "×"), el("span", "dish", dish));
+      if (mods) li.append(el("span", "mods", mods));
+      if (line.note) li.append(el("span", "note", line.note));
+      if (line.cancelled > 0) {
+        li.append(el("span", "cancelled", `−${fmtQty(line.cancelled)} ${L.cancelled || "cancelled"}`));
+      }
+      ul.append(li);
+    }
+    node.append(ul);
+    const actions = el("div", "actions");
+    if (t.state !== "new") {
+      const back = el("button", "back", "↶");
+      back.title = L.back || "Back";
+      back.onclick = () => act(t.id, t.state === "ready" ? "preparing" : "new");
+      actions.append(back);
+    }
+    const goLabel = { new: L.start, preparing: L.done, ready: L.handed }[t.state];
+    const go = el("button", "go", goLabel || "→");
+    go.onclick = () => act(t.id, null);
+    actions.append(go);
+    node.append(actions);
+    return node;
+  }
+
+  function render(data) {
+    skew = Date.now() - parseUtc(data.now);
+    const byState = { new: [], preparing: [], ready: [] };
+    for (const t of data.tickets) if (byState[t.state]) byState[t.state].push(t);
+    let arrived = false;
+    for (const col of document.querySelectorAll(".col")) {
+      const list = byState[col.dataset.state];
+      col.querySelector("h2 b").textContent = list.length || "";
+      for (const node of col.querySelectorAll(".card, .empty")) node.remove();
+      if (!list.length) col.append(el("div", "empty", L.empty || "—"));
+      for (const t of list) {
+        if (!first && !known.has(t.id)) arrived = true;
+        col.append(card(t));
+      }
+    }
+    known = new Set(data.tickets.map((t) => t.id));
+    if (arrived) beep();
+    first = false;
+    tick();
+  }
+
+  function tick() {
+    const now = Date.now() - skew;
+    for (const age of document.querySelectorAll(".age")) {
+      const ms = now - parseUtc(age.dataset.created);
+      age.textContent = fmtAge(ms);
+      const active = age.dataset.state !== "ready";
+      age.classList.toggle("warn", active && ms > 10 * 60000 && ms <= 20 * 60000);
+      age.classList.toggle("late", active && ms > 20 * 60000);
+    }
+    document.getElementById("clock").textContent = new Date().toLocaleTimeString(boot.lang, {
+      hour: "2-digit", minute: "2-digit",
+    });
+  }
+
+  async function refresh(force) {
+    try {
+      const data = await rpc("/smartrestaurant/kds/data", { station_id: station || null });
+      if (!data) return;
+      document.getElementById("offline").style.display = "none";
+      const json = JSON.stringify(data.tickets);
+      if (force || json !== lastJson) {
+        lastJson = json;
+        render(data);
+      } else {
+        skew = Date.now() - parseUtc(data.now);
+      }
+    } catch (e) {
+      document.getElementById("offline").style.display = "inline";
+    }
+  }
+
+  async function act(id, state) {
+    try {
+      await rpc("/smartrestaurant/kds/state", { ticket_id: id, state });
+    } catch (e) {
+      document.getElementById("offline").style.display = "inline";
+    }
+    refresh(true);
+  }
+
+  // Real time: Odoo's websocket bus on the kitchen channel; polling as a fallback.
+  let live = false;
+  function connectBus() {
+    if (!boot.bus || !window.WebSocket) return;
+    const proto = location.protocol === "https:" ? "wss:" : "ws:";
+    let ws;
+    try {
+      ws = new WebSocket(`${proto}//${location.host}/websocket?version=${encodeURIComponent(boot.bus.version)}`);
+    } catch (e) { return; }
+    ws.onopen = () => {
+      ws.send(JSON.stringify({ event_name: "subscribe", data: { channels: [boot.bus.channel], last: boot.bus.last || 0, check_outdated: false } }));
+      live = true;
+      refresh(true);
+    };
+    ws.onmessage = (event) => {
+      try {
+        const notifications = JSON.parse(event.data);
+        if (Array.isArray(notifications) && notifications.some((n) => n.message && n.message.type === "sr_kds_update")) {
+          refresh();
+        }
+      } catch (e) { /* not for us */ }
+    };
+    ws.onclose = () => { live = false; setTimeout(connectBus, 5000); };
+    ws.onerror = () => { try { ws.close(); } catch (e) { /* closed */ } };
+  }
+  let polls = 0;
+  refresh(true);
+  connectBus();
+  // every 3 s without the bus, every 30 s with it (timers, missed messages)
+  setInterval(() => { polls += 1; if (!live || polls % 10 === 0) refresh(); }, 3000);
+  setInterval(tick, 1000);
+})();
+</script>
+</body>
+</html>

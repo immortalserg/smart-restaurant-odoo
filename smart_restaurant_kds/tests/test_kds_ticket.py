@@ -1,4 +1,5 @@
 import json
+from unittest.mock import patch
 
 from odoo.exceptions import AccessError
 from odoo.tests import TransactionCase, tagged
@@ -161,3 +162,21 @@ class TestKdsTicket(TransactionCase):
         self.order._sr_kds_send_paid()
         tickets = self.env["sr.kds.ticket"].search([("pos_order_id", "=", self.order.id)])
         self.assertEqual(tickets, sent)
+
+    def test_notifications_and_pos_status(self):
+        Bus = type(self.env["bus.bus"])
+        with patch.object(Bus, "_sendone", autospec=True) as sendone:
+            tickets = self._send()
+        token = self.env["sr.kds.ticket"]._sr_bus_token()
+        sent = [(call.args[1], call.args[2]) for call in sendone.call_args_list]
+        self.assertIn((token, "sr_kds_update"), sent, "kitchen screens are told")
+        pos_type = f"{self.config.access_token}-SR_KDS"
+        self.assertIn((self.config.access_token, pos_type), sent, "the POS is told")
+        status = self.env["sr.kds.ticket"].sr_pos_status(self.config.id)
+        self.assertEqual({row["id"] for row in status}, set(tickets.ids))
+        self.assertEqual(status[0]["order_id"], self.order.id)
+        kitchen = tickets.filtered(lambda t: t.station_id == self.kitchen)
+        kitchen.with_user(self.cook).action_set_state("done")
+        status = self.env["sr.kds.ticket"].sr_pos_status(self.config.id)
+        done = [row for row in status if row["id"] == kitchen.id]
+        self.assertEqual(done[0]["state"], "done", "kept a moment so the POS sees it")

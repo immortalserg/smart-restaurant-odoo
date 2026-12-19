@@ -93,6 +93,7 @@ Module **SmartRestaurant KDS** (installez-le s'il manque). Une station « Kitche
 - Sur une caisse restaurant (Is a Bar/Restaurant), le bouton **Send** envoie les nouveaux plats en cuisine (un complément de commande = une nouvelle carte). Une commande payée sans Send (à emporter) part en cuisine au paiement.
 - Écran cuisine : SmartRestaurant → Kitchen → **Kitchen Screen** (ou `/smartrestaurant/kds` ; sur une tablette, connectez-vous en cuisinier). Colonnes « Nouvelles → En préparation → Prêt » : boutons « Commencer », « Prêt », « Remis », ↶ pour revenir. Temps depuis l'envoi, orange après 10 min, rouge après 20 ; son à chaque nouvelle commande. Choix de la station en haut.
 - Historique : SmartRestaurant → Kitchen → **Kitchen Tickets** (qui et quand a commencé, préparé, remis).
+- La caisse et la cuisine se mettent à jour instantanément. À la caisse : notification « Commande … prête — table … » avec un son ; au-dessus du panier, l'état de chaque envoi (« En cuisine », « En préparation », « Prêt ») et le bouton **Handed over** (« Remis ») ; sur le plan de salle, une étiquette d'état sur la table.
 
 ## Écran menu pour les clients
 

@@ -242,8 +242,36 @@
     refresh(true);
   }
 
+  // Real time: Odoo's websocket bus on the kitchen channel; polling as a fallback.
+  let live = false;
+  function connectBus() {
+    if (!boot.bus || !window.WebSocket) return;
+    const proto = location.protocol === "https:" ? "wss:" : "ws:";
+    let ws;
+    try {
+      ws = new WebSocket(`${proto}//${location.host}/websocket?version=${encodeURIComponent(boot.bus.version)}`);
+    } catch (e) { return; }
+    ws.onopen = () => {
+      ws.send(JSON.stringify({ event_name: "subscribe", data: { channels: [boot.bus.channel], last: boot.bus.last || 0, check_outdated: false } }));
+      live = true;
+      refresh(true);
+    };
+    ws.onmessage = (event) => {
+      try {
+        const notifications = JSON.parse(event.data);
+        if (Array.isArray(notifications) && notifications.some((n) => n.message && n.message.type === "sr_kds_update")) {
+          refresh();
+        }
+      } catch (e) { /* not for us */ }
+    };
+    ws.onclose = () => { live = false; setTimeout(connectBus, 5000); };
+    ws.onerror = () => { try { ws.close(); } catch (e) { /* closed */ } };
+  }
+  let polls = 0;
   refresh(true);
-  setInterval(refresh, 3000);
+  connectBus();
+  // every 3 s without the bus, every 30 s with it (timers, missed messages)
+  setInterval(() => { polls += 1; if (!live || polls % 10 === 0) refresh(); }, 3000);
   setInterval(tick, 1000);
 })();
 </script>

@@ -26,14 +26,18 @@ msgid "New"
 msgstr "Nouvelles"
 
 #. module: smart_restaurant_kds
+#. odoo-javascript
 #. odoo-python
 #: code:addons/smart_restaurant_kds/controllers/main.py:0
+#: code:addons/smart_restaurant_kds/static/src/pos/kitchen_status.js:0
 msgid "Preparing"
 msgstr "En préparation"
 
 #. module: smart_restaurant_kds
+#. odoo-javascript
 #. odoo-python
 #: code:addons/smart_restaurant_kds/controllers/main.py:0
+#: code:addons/smart_restaurant_kds/static/src/pos/kitchen_status.js:0
 msgid "Ready"
 msgstr "Prêt"
 
@@ -44,8 +48,10 @@ msgid "Start"
 msgstr "Commencer"
 
 #. module: smart_restaurant_kds
+#. odoo-javascript
 #. odoo-python
 #: code:addons/smart_restaurant_kds/controllers/main.py:0
+#: code:addons/smart_restaurant_kds/static/src/pos/kitchen_status.js:0
 msgid "Handed over"
 msgstr "Remis"
 
@@ -78,3 +84,27 @@ msgstr "Pas de connexion à Odoo"
 #: code:addons/smart_restaurant_kds/controllers/main.py:0
 msgid "Back"
 msgstr "Retour"
+
+#. module: smart_restaurant_kds
+#. odoo-javascript
+#: code:addons/smart_restaurant_kds/static/src/pos/kitchen_status.js:0
+msgid "In the kitchen"
+msgstr "En cuisine"
+
+#. module: smart_restaurant_kds
+#. odoo-javascript
+#: code:addons/smart_restaurant_kds/static/src/pos/kitchen_status.js:0
+msgid "table %s"
+msgstr "table %s"
+
+#. module: smart_restaurant_kds
+#. odoo-javascript
+#: code:addons/smart_restaurant_kds/static/src/pos/kitchen_status.js:0
+msgid "Order %(number)s is ready — %(where)s"
+msgstr "Commande %(number)s prête — %(where)s"
+
+#. module: smart_restaurant_kds
+#. odoo-javascript
+#: code:addons/smart_restaurant_kds/static/src/pos/kitchen_status.js:0
+msgid "Order %(number)s is ready"
+msgstr "Commande %(number)s prête"

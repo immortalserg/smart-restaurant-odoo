@@ -1,0 +1,39 @@
+.o_sr_kitchen_status {
+    .o_sr_ks_row {
+        font-size: 1rem;
+    }
+}
+
+.o_sr_ks_new {
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+
+.o_sr_ks_preparing {
+    background: #fef3c7;
+    color: #b45309;
+}
+
+.o_sr_ks_ready {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.o_sr_table_kds {
+    font-size: 0.75rem;
+    line-height: 1.4;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+
+    &.o_sr_ks_ready {
+        animation: o_sr_blink 1s ease-in-out infinite alternate;
+    }
+}
+
+@keyframes o_sr_blink {
+    from {
+        opacity: 1;
+    }
+    to {
+        opacity: 0.45;
+    }
+}

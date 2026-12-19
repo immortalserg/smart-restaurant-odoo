@@ -3,6 +3,7 @@ from datetime import timedelta
 from pathlib import Path
 
 from odoo import fields, http
+from odoo.addons.bus.websocket import WebsocketConnectionHandler
 from odoo.http import request
 
 from ..models.kds_ticket import KITCHEN_GROUPS
@@ -42,6 +43,11 @@ class KitchenDisplay(http.Controller):
         stations = request.env["sr.kds.station"].search([])
         boot = {
             "labels": self._labels(),
+            "bus": {
+                "channel": request.env["sr.kds.ticket"]._sr_bus_token(),
+                "version": WebsocketConnectionHandler._VERSION,
+                "last": request.env["bus.bus"].sudo()._bus_last_id(),
+            },
             "stations": [{"id": st.id, "name": st.name} for st in stations],
             "lang": (request.env.user.lang or "en_US").replace("_", "-"),
         }

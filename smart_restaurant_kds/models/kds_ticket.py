@@ -8,6 +8,8 @@ least one of its products. Quantities taken back later are written to
 """
 
 import json
+import uuid
+from datetime import timedelta
 
 from odoo import api, fields, models
 from odoo.exceptions import AccessError, UserError
@@ -22,6 +24,9 @@ KITCHEN_GROUPS = (
     "smart_restaurant_base.group_cook",
     "point_of_sale.group_pos_user",
 )
+BUS_TOKEN_PARAM = "smart_restaurant_kds.bus_token"
+POS_NOTIFICATION = "SR_KDS"
+KITCHEN_NOTIFICATION = "sr_kds_update"
 NEXT_STATE = {"new": "preparing", "preparing": "ready", "ready": "done"}
 
 
@@ -83,6 +88,7 @@ class KdsTicket(models.Model):
                 vals[f"{state}_date"] = now
                 vals[f"{state}_uid"] = self.env.uid
             ticket.sudo().write(vals)
+        self._sr_notify()
         return True
 
     def action_next(self):
@@ -90,6 +96,59 @@ class KdsTicket(models.Model):
             if ticket.state in NEXT_STATE:
                 ticket.action_set_state(NEXT_STATE[ticket.state])
         return True
+
+    # -- real time ----------------------------------------------------------------
+
+    @api.model
+    def _sr_bus_token(self):
+        """Secret bus channel of the kitchen screens (like the access token of a POS)."""
+        params = self.env["ir.config_parameter"].sudo()
+        token = params.get_str(BUS_TOKEN_PARAM)
+        if not token:
+            token = uuid.uuid4().hex
+            params.set_str(BUS_TOKEN_PARAM, token)
+        return token
+
+    def _sr_pos_data(self):
+        self.ensure_one()
+        return {
+            "id": self.id,
+            "order_id": self.pos_order_id.id,
+            "order_uuid": self.pos_order_id.uuid,
+            "table_id": self.pos_order_id["table_id"].id
+            if "table_id" in self.pos_order_id._fields
+            else False,
+            "number": self.number,
+            "station": self.station_id.name,
+            "state": self.state,
+            "created": fields.Datetime.to_string(self.create_date),
+            "ready": fields.Datetime.to_string(self.ready_date) if self.ready_date else None,
+        }
+
+    def _sr_notify(self):
+        """Tell the POS of each order and the kitchen screens that tickets changed."""
+        if not self:
+            return
+        self.env["bus.bus"]._sendone(self._sr_bus_token(), KITCHEN_NOTIFICATION, {})
+        for config in self.config_id:
+            tickets = self.filtered(lambda t, cfg=config: t.config_id == cfg)
+            config._notify(POS_NOTIFICATION, [ticket._sr_pos_data() for ticket in tickets])
+
+    @api.model
+    def sr_pos_status(self, config_id):
+        """Kitchen tickets of the open orders of a POS, for its status badges."""
+        since = fields.Datetime.now() - timedelta(hours=12)
+        tickets = self.search(
+            [
+                ("config_id", "=", int(config_id)),
+                ("create_date", ">=", since),
+                "|",
+                ("state", "!=", "done"),
+                ("done_date", ">=", fields.Datetime.now() - timedelta(minutes=2)),
+            ],
+            limit=500,
+        )
+        return [ticket._sr_pos_data() for ticket in tickets]
 
     def _sr_kds_data(self):
         """Data of these tickets for the kitchen screen."""
@@ -147,6 +206,7 @@ class KdsTicket(models.Model):
                     )
                 ticket.line_ids = [(0, 0, {"prep_line_id": line.id}) for line in accepted]
                 tickets |= ticket
+        tickets._sr_notify()
         return tickets
 
 
@@ -202,6 +262,14 @@ class PosPrepLine(models.Model):
         lines = super().create(vals_list)
         self.env["sr.kds.ticket"]._sr_create_from_prep_lines(lines)
         return lines
+
+    def write(self, vals):
+        result = super().write(vals)
+        if "cancelled" in vals or "quantity" in vals:
+            self.env["sr.kds.ticket.line"].sudo().search(
+                [("prep_line_id", "in", self.ids)]
+            ).ticket_id._sr_notify()
+        return result
 
 
 class PosOrder(models.Model):

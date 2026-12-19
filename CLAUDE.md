@@ -138,15 +138,27 @@ Decisions already made — do not reopen without the user asking:
   `smart_restaurant_catalog` sets the "Product Unit" precision to at least 3 digits: with 2,
   grams of kg ingredients round to 0 and `pos_stock` refuses to save the order ("Conversion
   Error ... zero quantity").
-- 93 module tests (roles, routing, uniqueness, access, translation rules with mocked
+- KDS stage 2 (`smart_restaurant_kds` 20.0.0.3.0): real time over Odoo's bus.
+  `sr.kds.ticket._sr_notify()` (on ticket create, state change, prep line cancelled/quantity
+  write) sends `config._notify("SR_KDS", [ticket data])` (POS channel = config access token)
+  and `bus.bus._sendone(<kitchen token>, "sr_kds_update", {})`; kitchen token in param
+  `smart_restaurant_kds.bus_token`, given to `/smartrestaurant/kds` in the boot data with
+  the websocket version and last bus id. The page opens `/websocket?version=…` itself and
+  subscribes with `{channels, last, check_outdated: false}` (Odoo 20 requires
+  `check_outdated`); polling every 3 s only while the socket is down, else every 30 s. POS
+  (`static/src/pos/kitchen_status.js/.xml`): `sr.kds.ticket.sr_pos_status(config_id)` at start
+  (12 h, open + done < 2 min), `data.connectWebSocket("SR_KDS")`, toast + "new-message" sound
+  when a ticket becomes ready, status rows above the cart (`SrKitchenStatus` before
+  `OrderSummary`; no `static props` — Owl 3 refuses them), "Handed over" button calling
+  `action_set_state(…, "done")`, text badge on floor tables (`pos_restaurant.floor_screen_element`).
+- 94 module tests (roles, routing, uniqueness, access, translation rules with mocked
   LibreTranslate), green locally on Odoo 20.0 source and in GitHub Actions (`odoo:20`).
 - Installed by the owner on the Home Assistant test instance.
 
 ## Next step
 
-KDS after the owner's test of stage 1: real-time via `bus.bus` instead of polling, kitchen
-status in the POS (badge per order/table), "Kitchen" button in the POS for cashier = cook,
-pickup display for guests, low-privilege device user for tablets / Fully Kiosk, dish names
+KDS after the owner's test of stage 2: "Kitchen" button in the POS for cashier = cook,
+status in the Orders list, pickup display for guests, low-privilege device user for tablets / Fully Kiosk, dish names
 in the cook's language, then the simplified order flow (dine in / takeaway choice, Send /
 Pay).
 

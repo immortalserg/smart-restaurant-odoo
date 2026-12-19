@@ -1,1 +1,1 @@
-from . import menu, res_config_settings
+from . import dashboard, menu, res_config_settings

@@ -57,6 +57,18 @@ Odoo est accessible sur `http://localhost:8069`. Créez une base de données et 
 
 L'import par Applications → Importer un module ne fonctionne pas : Odoo n'accepte ainsi que des modules sans code Python.
 
+## Tableau de bord SmartRestaurant
+
+L'application **SmartRestaurant** s'ouvre sur un tableau de bord. Il montre les compteurs de la cuisine (nouveaux, en préparation, prêts à servir, en attente depuis plus de 15 minutes) et des boutons regroupés par section : Point de vente, Cuisine, Écrans, Catalogue, Configuration. Les boutons suivent les droits de l'utilisateur :
+
+- **Cuisinier** : les écrans cuisine (un par poste et « tous les postes ») et les tickets cuisine.
+- **Caissier** : en plus, les caisses (le bouton ouvre la session comme « Ouvrir la caisse »), les commandes et l'écran menu pour les clients.
+- **Responsable** : tout, y compris le catalogue, les postes, la file de traduction, les points de vente et les utilisateurs. Les paramètres et les langues sont réservés à l'administrateur.
+
+Les écrans cuisine et l'écran menu s'ouvrent dans une nouvelle fenêtre. Le lien de cette fenêtre peut être ouvert sur une tablette. L'écran menu reprend toutes les langues installées et le jeton.
+
+Le tableau se met à jour toutes les 30 secondes. Les autres modules ajoutent leurs boutons par la méthode `sr.dashboard._sr_dashboard_sections()`.
+
 ## Traduction automatique (LibreTranslate)
 
 1. Installez le module **SmartRestaurant Auto Translate** (Applications).

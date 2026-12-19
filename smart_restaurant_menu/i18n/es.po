@@ -1,0 +1,20 @@
+# Translation of smart_restaurant_menu
+msgid ""
+msgstr ""
+"Project-Id-Version: smart_restaurant_menu 20.0\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#. module: smart_restaurant_menu
+#. odoo-python
+#: code:addons/smart_restaurant_menu/models/dashboard.py:0
+msgid "Menu screen"
+msgstr "Pantalla de menú"
+
+#. module: smart_restaurant_menu
+#. odoo-python
+#: code:addons/smart_restaurant_menu/models/dashboard.py:0
+msgid "Dishes and prices for the guests, all languages"
+msgstr "Platos y precios para los clientes, todos los idiomas"

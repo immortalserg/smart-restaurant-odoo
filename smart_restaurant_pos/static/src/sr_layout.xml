@@ -9,7 +9,7 @@
                 <button type="button" class="o_sr_numpad_toggle btn btn-link btn-sm text-muted"
                         t-att-class="{'active': this.pos.srShowNumpad}"
                         t-on-click="() => this.srToggleNumpad()" aria-label="Numpad">
-                    <i class="fa fa-calculator me-1" aria-hidden="true"/>
+                    <i class="oi me-1" data-icon="calculate" aria-hidden="true"/>
                     <t t-if="this.pos.srShowNumpad">Hide numpad</t>
                     <t t-else="">Numpad</t>
                 </button>

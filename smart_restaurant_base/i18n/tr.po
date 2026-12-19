@@ -1,0 +1,150 @@
+# Translation of smart_restaurant_base
+msgid ""
+msgstr ""
+"Project-Id-Version: smart_restaurant_base 20.0\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#. module: smart_restaurant_base
+#: model:ir.ui.menu,name:smart_restaurant_base.menu_sr_dashboard
+msgid "Dashboard"
+msgstr "Pano"
+
+#. module: smart_restaurant_base
+#. odoo-python
+#: code:addons/smart_restaurant_base/models/dashboard.py:0
+msgid "Point of Sale"
+msgstr "Satış noktası"
+
+#. module: smart_restaurant_base
+#. odoo-python
+#: code:addons/smart_restaurant_base/models/dashboard.py:0
+#: model:ir.ui.menu,name:smart_restaurant_base.menu_sr_kitchen
+msgid "Kitchen"
+msgstr "Mutfak"
+
+#. module: smart_restaurant_base
+#. odoo-python
+#: code:addons/smart_restaurant_base/models/dashboard.py:0
+msgid "Screens"
+msgstr "Ekranlar"
+
+#. module: smart_restaurant_base
+#. odoo-python
+#: code:addons/smart_restaurant_base/models/dashboard.py:0
+#: model:ir.ui.menu,name:smart_restaurant_base.menu_sr_catalog
+msgid "Catalog"
+msgstr "Katalog"
+
+#. module: smart_restaurant_base
+#. odoo-python
+#: code:addons/smart_restaurant_base/models/dashboard.py:0
+#: model:ir.ui.menu,name:smart_restaurant_base.menu_sr_config
+msgid "Configuration"
+msgstr "Yapılandırma"
+
+#. module: smart_restaurant_base
+#. odoo-python
+#: code:addons/smart_restaurant_base/models/dashboard.py:0
+msgid "Register open"
+msgstr "Kasa açık"
+
+#. module: smart_restaurant_base
+#. odoo-python
+#: code:addons/smart_restaurant_base/models/dashboard.py:0
+msgid "Register closed"
+msgstr "Kasa kapalı"
+
+#. module: smart_restaurant_base
+#. odoo-python
+#: code:addons/smart_restaurant_base/models/dashboard.py:0
+msgid "Point of Sale dashboard"
+msgstr "Satış noktası paneli"
+
+#. module: smart_restaurant_base
+#. odoo-python
+#: code:addons/smart_restaurant_base/models/dashboard.py:0
+msgid "Open and close registers, sessions"
+msgstr "Kasaları açma ve kapama, oturumlar"
+
+#. module: smart_restaurant_base
+#. odoo-python
+#: code:addons/smart_restaurant_base/models/dashboard.py:0
+msgid "Orders"
+msgstr "Siparişler"
+
+#. module: smart_restaurant_base
+#. odoo-python
+#: code:addons/smart_restaurant_base/models/dashboard.py:0
+msgid "Orders of the points of sale"
+msgstr "Satış noktası siparişleri"
+
+#. module: smart_restaurant_base
+#. odoo-python
+#: code:addons/smart_restaurant_base/models/dashboard.py:0
+#: model:ir.ui.menu,name:smart_restaurant_base.menu_sr_products
+msgid "Products"
+msgstr "Ürünler"
+
+#. module: smart_restaurant_base
+#. odoo-python
+#: code:addons/smart_restaurant_base/models/dashboard.py:0
+msgid "Dishes and drinks sold in the POS"
+msgstr "Kasada satılan yemek ve içecekler"
+
+#. module: smart_restaurant_base
+#. odoo-python
+#: code:addons/smart_restaurant_base/models/dashboard.py:0
+msgid "POS categories"
+msgstr "Kasa kategorileri"
+
+#. module: smart_restaurant_base
+#. odoo-python
+#: code:addons/smart_restaurant_base/models/dashboard.py:0
+#: model:ir.ui.menu,name:smart_restaurant_base.menu_sr_settings
+msgid "Settings"
+msgstr "Ayarlar"
+
+#. module: smart_restaurant_base
+#. odoo-python
+#: code:addons/smart_restaurant_base/models/dashboard.py:0
+msgid "SmartRestaurant settings"
+msgstr "SmartRestaurant ayarları"
+
+#. module: smart_restaurant_base
+#. odoo-python
+#: code:addons/smart_restaurant_base/models/dashboard.py:0
+#: model:ir.ui.menu,name:smart_restaurant_base.menu_sr_points_of_sale
+msgid "Points of Sale"
+msgstr "Satış noktaları"
+
+#. module: smart_restaurant_base
+#. odoo-python
+#: code:addons/smart_restaurant_base/models/dashboard.py:0
+msgid "Users and roles"
+msgstr "Kullanıcılar ve roller"
+
+#. module: smart_restaurant_base
+#. odoo-python
+#: code:addons/smart_restaurant_base/models/dashboard.py:0
+msgid "Cooks, cashiers, managers"
+msgstr "Aşçılar, kasiyerler, yöneticiler"
+
+#. module: smart_restaurant_base
+#. odoo-python
+#: code:addons/smart_restaurant_base/models/dashboard.py:0
+#: model:ir.ui.menu,name:smart_restaurant_base.menu_sr_languages
+msgid "Languages"
+msgstr "Diller"
+
+#. module: smart_restaurant_base
+#: model:ir.ui.menu,name:smart_restaurant_base.menu_sr_pos_categories
+msgid "POS Categories"
+msgstr "Kasa kategorileri"
+
+#. module: smart_restaurant_base
+#: model:ir.ui.menu,name:smart_restaurant_base.menu_sr_users
+msgid "Users and Roles"
+msgstr "Kullanıcılar ve roller"

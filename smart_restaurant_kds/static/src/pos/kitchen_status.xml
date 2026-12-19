@@ -5,7 +5,7 @@
             <div t-foreach="this.tickets" t-as="ticket" t-key="ticket.id"
                  class="o_sr_ks_row d-flex align-items-center gap-2 rounded px-2 py-1"
                  t-attf-class="o_sr_ks_{{ ticket.state }}">
-                <i class="fa fa-cutlery" aria-hidden="true"/>
+                <i class="oi oi-fw" data-icon="restaurant" aria-hidden="true"/>
                 <span class="fw-bold" t-out="this.pos.srKdsLabel(ticket.state)"/>
                 <span class="text-muted small" t-out="ticket.station"/>
                 <button t-if="ticket.state === 'ready'" type="button"

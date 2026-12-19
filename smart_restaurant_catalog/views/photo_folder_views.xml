@@ -29,7 +29,7 @@
                 <field name="note"/>
                 <field name="manual" optional="hide"/>
                 <field name="synced_on" optional="show"/>
-                <button name="action_confirm" type="object" string="Confirm" icon="fa-check"
+                <button name="action_confirm" type="object" string="Confirm" icon="check"
                         invisible="state == 'synced' or (not product_tmpl_id and not pos_category_id)"/>
             </list>
         </field>

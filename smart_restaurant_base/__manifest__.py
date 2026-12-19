@@ -1,6 +1,6 @@
 {
     "name": "SmartRestaurant Base",
-    "version": "20.0.0.1.0",
+    "version": "20.0.0.2.0",
     "category": "Sales/Point of Sale",
     "summary": "SmartRestaurant app: restaurant roles, menu and settings in one place",
     "author": "immortalserg",
@@ -12,5 +12,10 @@
         "views/menus.xml",
         "views/res_config_settings_views.xml",
     ],
+    "assets": {
+        "web.assets_backend": [
+            "smart_restaurant_base/static/src/dashboard/**/*",
+        ],
+    },
     "application": True,
 }

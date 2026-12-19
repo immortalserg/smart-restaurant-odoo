@@ -180,3 +180,28 @@ class TestKdsTicket(TransactionCase):
         status = self.env["sr.kds.ticket"].sr_pos_status(self.config.id)
         done = [row for row in status if row["id"] == kitchen.id]
         self.assertEqual(done[0]["state"], "done", "kept a moment so the POS sees it")
+
+
+@tagged("post_install", "-at_install")
+class TestKdsDashboard(TransactionCase):
+    def test_cook_gets_station_screens_and_counters(self):
+        self.env["sr.kds.station"].search([]).unlink()
+        grill = self.env["sr.kds.station"].create({"name": "SR Grill"})
+        self.env["sr.kds.station"].create({"name": "SR Bar"})
+        cook = self.env["res.users"].create(
+            {
+                "name": "sr_dash_kds_cook",
+                "login": "sr_dash_kds_cook",
+                "group_ids": [(6, 0, [self.env.ref("smart_restaurant_base.group_cook").id])],
+            }
+        )
+        data = self.env["sr.dashboard"].with_user(cook).get_dashboard()
+        sections = {s["key"]: s["items"] for s in data["sections"]}
+        urls = [i.get("url") for i in sections["kitchen"]]
+        self.assertIn(f"/smartrestaurant/kds?station={grill.id}", urls)
+        self.assertIn("/smartrestaurant/kds?station=all", urls)
+        labels = {i["label"] for i in sections["kitchen"]}
+        self.assertIn("Kitchen tickets", labels)
+        self.assertNotIn("Kitchen stations", labels)  # managers only
+        self.assertEqual(len(data["kpis"]), 4)
+        self.assertNotIn("screens", sections)  # the menu token is not for cooks

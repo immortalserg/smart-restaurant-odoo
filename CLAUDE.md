@@ -27,7 +27,7 @@ Decisions already made — do not reopen without the user asking:
 | `immortalserg/ha-apps` | Home Assistant apps that run Odoo; test environment (see below) |
 | `immortalserg/SmartRestaurant` | Legacy FastAPI frontend for ERPNext/URY. Reference only; its requirements are copied to `docs/legacy-erpnext-requirements.md` |
 
-## Current state (2026-12-18)
+## Current state (2026-12-19)
 
 - `smart_restaurant_base` (application): app menu **SmartRestaurant** (`menu_sr_root`, managers only)
   with Kitchen / Catalog / Configuration (`menu_sr_kitchen`, `menu_sr_catalog`,
@@ -37,6 +37,18 @@ Decisions already made — do not reopen without the user asking:
   Cashier, Manager. Cook implies only `base.group_user` (no POS/sales access);
   Cashier implies `point_of_sale.group_pos_user`; Manager implies Cook, Cashier and
   `point_of_sale.group_pos_manager`. A combined cashier/cook gets both groups.
+- Dashboard (`smart_restaurant_base` 20.0.0.2.0): `menu_sr_root` opens client action
+  `action_sr_dashboard` (tag `smart_restaurant_base.dashboard`, OWL `static/src/dashboard/`,
+  refresh every 30 s); the root menu is visible to Cook, Cashier, Manager and POS users,
+  Kitchen to cooks/POS users, Catalog and Configuration to POS managers. AbstractModel
+  `sr.dashboard.get_dashboard()` → kpis + sections (pos, kitchen, screens, catalog, config).
+  Modules override `_sr_dashboard_sections()` (helpers `_sr_action_item` checks action groups
+  and model read access, `_sr_url_item`, `_sr_method_item` e.g. `pos.config.open_ui`) and
+  `_sr_dashboard_kpis()`. kds: screen per station `/smartrestaurant/kds?station=<id>|all`,
+  tickets, stations (managers), 4 counters (12 h); menu: menu-board URL with all languages and
+  token (POS users only); catalog and translate: their actions (POS managers). Odoo 20 has no
+  Font Awesome: icons are `<i class="oi" data-icon="<material symbol name>"/>`, view buttons
+  `icon="check"`.
 - `smart_restaurant_kds`: model `sr.kds.station` (name, sequence, active, color,
   company, `pos_config_ids`, `pos_category_ids`), unique name per company, multi-company
   rule, list/form views, menu Point of Sale → Configuration → Kitchen Stations.
@@ -153,7 +165,7 @@ Decisions already made — do not reopen without the user asking:
   `action_set_state(…, "done")`, text badge on floor tables (`pos_restaurant.floor_screen_element`).
   Kitchen menu order: Kitchen Tickets first (the app opens its first menu; Kitchen Screen is
   an `act_url` opening a new window, so it must not be first).
-- 94 module tests (roles, routing, uniqueness, access, translation rules with mocked
+- 100 module tests (roles, routing, uniqueness, access, translation rules with mocked
   LibreTranslate), green locally on Odoo 20.0 source and in GitHub Actions (`odoo:20`).
 - Installed by the owner on the Home Assistant test instance.
 

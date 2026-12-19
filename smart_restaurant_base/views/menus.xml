@@ -1,16 +1,31 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
-    <!-- SmartRestaurant app: everything for running the restaurant in one place. -->
+    <!-- SmartRestaurant app: everything for running the restaurant in one place.
+         It opens the dashboard, whose buttons follow the rights of the user. -->
+    <record id="action_sr_dashboard" model="ir.actions.client">
+        <field name="name">SmartRestaurant</field>
+        <field name="tag">smart_restaurant_base.dashboard</field>
+    </record>
+
     <menuitem id="menu_sr_root"
               name="SmartRestaurant"
-              groups="point_of_sale.group_pos_manager"
+              action="action_sr_dashboard"
+              groups="group_cook,group_cashier,group_manager,point_of_sale.group_pos_user"
               web_icon="smart_restaurant_base,static/description/icon.png"
               sequence="49"/>
 
-    <!-- Kitchen: filled by smart_restaurant_kds. -->
-    <menuitem id="menu_sr_kitchen" name="Kitchen" parent="menu_sr_root" sequence="10"/>
+    <menuitem id="menu_sr_dashboard"
+              name="Dashboard"
+              parent="menu_sr_root"
+              action="action_sr_dashboard"
+              sequence="1"/>
 
-    <menuitem id="menu_sr_catalog" name="Catalog" parent="menu_sr_root" sequence="20"/>
+    <!-- Kitchen: filled by smart_restaurant_kds. -->
+    <menuitem id="menu_sr_kitchen" name="Kitchen" parent="menu_sr_root" sequence="10"
+              groups="group_cook,point_of_sale.group_pos_user"/>
+
+    <menuitem id="menu_sr_catalog" name="Catalog" parent="menu_sr_root" sequence="20"
+              groups="point_of_sale.group_pos_manager"/>
     <menuitem id="menu_sr_products"
               name="Products"
               parent="menu_sr_catalog"
@@ -22,7 +37,8 @@
               action="point_of_sale.product_pos_category_action"
               sequence="20"/>
 
-    <menuitem id="menu_sr_config" name="Configuration" parent="menu_sr_root" sequence="90"/>
+    <menuitem id="menu_sr_config" name="Configuration" parent="menu_sr_root" sequence="90"
+              groups="point_of_sale.group_pos_manager"/>
 
     <record id="action_sr_settings" model="ir.actions.act_window">
         <field name="name">Settings</field>

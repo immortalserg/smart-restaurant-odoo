@@ -37,7 +37,9 @@ class PosConfig(models.Model):
                 ids = []
             elif any(not station.pos_category_ids for station in stations):
                 if all_categories is None:
-                    all_categories = self.env["pos.category"].sudo().search([]).ids
+                    all_categories = (
+                        self.env["pos.category"].sudo().search([("id", "!=", False)]).ids
+                    )
                 ids = all_categories
             else:
                 ids = stations.pos_category_ids.ids

@@ -1,0 +1,80 @@
+# Translation of SmartRestaurant KDS
+msgid ""
+msgstr ""
+"Project-Id-Version: smart_restaurant_kds 20.0\n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#. module: smart_restaurant_kds
+#. odoo-python
+#: code:addons/smart_restaurant_kds/controllers/main.py:0
+msgid "Kitchen"
+msgstr "Küche"
+
+#. module: smart_restaurant_kds
+#. odoo-python
+#: code:addons/smart_restaurant_kds/controllers/main.py:0
+msgid "All stations"
+msgstr "Alle Stationen"
+
+#. module: smart_restaurant_kds
+#. odoo-python
+#: code:addons/smart_restaurant_kds/controllers/main.py:0
+msgid "New"
+msgstr "Neu"
+
+#. module: smart_restaurant_kds
+#. odoo-python
+#: code:addons/smart_restaurant_kds/controllers/main.py:0
+msgid "Preparing"
+msgstr "In Zubereitung"
+
+#. module: smart_restaurant_kds
+#. odoo-python
+#: code:addons/smart_restaurant_kds/controllers/main.py:0
+msgid "Ready"
+msgstr "Fertig"
+
+#. module: smart_restaurant_kds
+#. odoo-python
+#: code:addons/smart_restaurant_kds/controllers/main.py:0
+msgid "Start"
+msgstr "Starten"
+
+#. module: smart_restaurant_kds
+#. odoo-python
+#: code:addons/smart_restaurant_kds/controllers/main.py:0
+msgid "Handed over"
+msgstr "Ausgegeben"
+
+#. module: smart_restaurant_kds
+#. odoo-python
+#: code:addons/smart_restaurant_kds/controllers/main.py:0
+msgid "Table"
+msgstr "Tisch"
+
+#. module: smart_restaurant_kds
+#. odoo-python
+#: code:addons/smart_restaurant_kds/controllers/main.py:0
+msgid "cancelled"
+msgstr "storniert"
+
+#. module: smart_restaurant_kds
+#. odoo-python
+#: code:addons/smart_restaurant_kds/controllers/main.py:0
+msgid "No orders"
+msgstr "Keine Bestellungen"
+
+#. module: smart_restaurant_kds
+#. odoo-python
+#: code:addons/smart_restaurant_kds/controllers/main.py:0
+msgid "No connection to Odoo"
+msgstr "Keine Verbindung zu Odoo"
+
+#. module: smart_restaurant_kds
+#. odoo-python
+#: code:addons/smart_restaurant_kds/controllers/main.py:0
+msgid "Back"
+msgstr "Zurück"

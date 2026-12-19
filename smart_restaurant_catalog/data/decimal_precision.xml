@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- At install and at every upgrade: grams and millilitres must not round to zero -->
+    <function model="decimal.precision" name="_sr_ensure_unit_precision"/>
+</odoo>

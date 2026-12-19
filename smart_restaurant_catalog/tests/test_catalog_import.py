@@ -194,3 +194,18 @@ class TestCatalogImport(TransactionCase):
         self.assertEqual(wizard.line_ids.result, "done")
         bom = self.env["sr.catalog.import"]._kit_bom(self._product("Burger"))
         self.assertEqual(len(bom.bom_line_ids), 3)
+
+
+@tagged("post_install", "-at_install")
+class TestUnitPrecision(TransactionCase):
+    def test_grams_of_kg_ingredients_do_not_round_to_zero(self):
+        precision = self.env.ref("uom.decimal_product_uom")
+        precision.digits = 2
+        self.env["decimal.precision"]._sr_ensure_unit_precision()
+        self.assertEqual(precision.digits, 3)
+        kg = self.env.ref("uom.product_uom_kgm")
+        gram = self.env.ref("uom.product_uom_gram")
+        self.assertTrue(gram._compute_quantity(4, kg, rounding_method="HALF-UP"))
+        precision.digits = 5
+        self.env["decimal.precision"]._sr_ensure_unit_precision()
+        self.assertEqual(precision.digits, 5, "a finer precision is kept")

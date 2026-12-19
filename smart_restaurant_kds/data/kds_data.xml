@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- A first station for every dish, so the kitchen works right after install -->
+    <record id="station_kitchen" model="sr.kds.station">
+        <field name="name">Kitchen</field>
+        <field name="sequence">10</field>
+    </record>
+</odoo>

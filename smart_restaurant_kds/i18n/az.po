@@ -1,0 +1,80 @@
+# Translation of SmartRestaurant KDS
+msgid ""
+msgstr ""
+"Project-Id-Version: smart_restaurant_kds 20.0\n"
+"Language: az\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#. module: smart_restaurant_kds
+#. odoo-python
+#: code:addons/smart_restaurant_kds/controllers/main.py:0
+msgid "Kitchen"
+msgstr "Mətbəx"
+
+#. module: smart_restaurant_kds
+#. odoo-python
+#: code:addons/smart_restaurant_kds/controllers/main.py:0
+msgid "All stations"
+msgstr "Bütün stansiyalar"
+
+#. module: smart_restaurant_kds
+#. odoo-python
+#: code:addons/smart_restaurant_kds/controllers/main.py:0
+msgid "New"
+msgstr "Yeni"
+
+#. module: smart_restaurant_kds
+#. odoo-python
+#: code:addons/smart_restaurant_kds/controllers/main.py:0
+msgid "Preparing"
+msgstr "Hazırlanır"
+
+#. module: smart_restaurant_kds
+#. odoo-python
+#: code:addons/smart_restaurant_kds/controllers/main.py:0
+msgid "Ready"
+msgstr "Hazırdır"
+
+#. module: smart_restaurant_kds
+#. odoo-python
+#: code:addons/smart_restaurant_kds/controllers/main.py:0
+msgid "Start"
+msgstr "Başla"
+
+#. module: smart_restaurant_kds
+#. odoo-python
+#: code:addons/smart_restaurant_kds/controllers/main.py:0
+msgid "Handed over"
+msgstr "Təhvil verildi"
+
+#. module: smart_restaurant_kds
+#. odoo-python
+#: code:addons/smart_restaurant_kds/controllers/main.py:0
+msgid "Table"
+msgstr "Masa"
+
+#. module: smart_restaurant_kds
+#. odoo-python
+#: code:addons/smart_restaurant_kds/controllers/main.py:0
+msgid "cancelled"
+msgstr "ləğv edildi"
+
+#. module: smart_restaurant_kds
+#. odoo-python
+#: code:addons/smart_restaurant_kds/controllers/main.py:0
+msgid "No orders"
+msgstr "Sifariş yoxdur"
+
+#. module: smart_restaurant_kds
+#. odoo-python
+#: code:addons/smart_restaurant_kds/controllers/main.py:0
+msgid "No connection to Odoo"
+msgstr "Odoo ilə əlaqə yoxdur"
+
+#. module: smart_restaurant_kds
+#. odoo-python
+#: code:addons/smart_restaurant_kds/controllers/main.py:0
+msgid "Back"
+msgstr "Geri"

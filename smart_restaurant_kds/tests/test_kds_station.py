@@ -23,6 +23,7 @@ class TestKdsStation(TransactionCase):
         cls.pos_a = cls.env["pos.config"].create({"name": "SR POS A"})
         cls.pos_b = cls.env["pos.config"].create({"name": "SR POS B"})
         Station = cls.env["sr.kds.station"]
+        Station.with_context(active_test=False).search([]).unlink()
         cls.kitchen = Station.create(
             {"name": "Kitchen", "pos_category_ids": [(6, 0, cls.food.ids)]}
         )

@@ -87,6 +87,13 @@ Installez **SmartRestaurant POS** (Apps ou option `modules` de l'application Sma
 
 **Mode SmartRestaurant de la caisse :** Point de Vente → Configuration → Paramètres → bloc PoS Interface → **SmartRestaurant mode**, puis choisissez les langues des drapeaux (vide : toutes les langues actives). La caisse prend l'aspect de l'ancien SmartRestaurant : plats à gauche en cartes blanches avec photo et prix, panier à droite avec − / + sur chaque ligne, pavé numérique caché derrière le lien « Numpad ». La liste des langues (avec drapeaux) de la barre du haut change la langue du caissier et rechargent la caisse (2–3 secondes, le panier est conservé) : toute l'interface, les noms des plats, catégories, modificateurs et les tickets passent dans cette langue. Après le paiement, l'écran « Amount Paid » affiche aussi le montant reçu et la monnaie à rendre. Rouvrez la caisse avant de tester.
 
+## Cuisine (KDS)
+
+Module **SmartRestaurant KDS** (installez-le s'il manque). Une station « Kitchen » pour tous les plats est créée ; vos stations (grill, bar…) avec leurs catégories PdV : Point de Vente → Configuration → Kitchen Stations.
+- Sur une caisse restaurant (Is a Bar/Restaurant), le bouton **Send** envoie les nouveaux plats en cuisine (un complément de commande = une nouvelle carte). Une commande payée sans Send (à emporter) part en cuisine au paiement.
+- Écran cuisine : SmartRestaurant → Kitchen → **Kitchen Screen** (ou `/smartrestaurant/kds` ; sur une tablette, connectez-vous en cuisinier). Colonnes « Nouvelles → En préparation → Prêt » : boutons « Commencer », « Prêt », « Remis », ↶ pour revenir. Temps depuis l'envoi, orange après 10 min, rouge après 20 ; son à chaque nouvelle commande. Choix de la station en haut.
+- Historique : SmartRestaurant → Kitchen → **Kitchen Tickets** (qui et quand a commencé, préparé, remis).
+
 ## Écran menu pour les clients
 
 Installez **SmartRestaurant Menu Board**. Dans SmartRestaurant → Configuration → Settings → bloc **Menu screens** se trouvent le lien de l'écran et le jeton d'accès.

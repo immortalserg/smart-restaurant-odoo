@@ -1,6 +1,6 @@
 {
     "name": "SmartRestaurant Catalog",
-    "version": "20.0.0.2.0",
+    "version": "20.0.0.3.0",
     "category": "Sales/Point of Sale",
     "summary": "Ingredients, dishes and recipes: import/export (XLSX, JSON) and bulk photos",
     "author": "immortalserg",
@@ -11,6 +11,7 @@
     "data": [
         "security/ir.access.csv",
         "data/ir_cron.xml",
+        "data/decimal_precision.xml",
         "views/product_views.xml",
         "views/catalog_import_views.xml",
         "views/catalog_export_views.xml",

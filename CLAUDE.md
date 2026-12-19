@@ -117,22 +117,38 @@ Decisions already made — do not reopen without the user asking:
   (`#. odoo-javascript`). Verified end to end in
   headless Chrome (order saved in English while the screen was Arabic). Next: stage C
   kitchen button with the KDS.
-- 84 module tests (roles, routing, uniqueness, access, translation rules with mocked
+- KDS stage 1 (`smart_restaurant_kds` 20.0.0.2.0): Odoo 20 Community shows the restaurant
+  **Send** button and creates `pos.prep.order`/`pos.prep.line` only for "preparation
+  categories", which come from kitchen printers (`PosConfig.preparationCategories`); without a
+  printer nothing reaches the kitchen. `pos.config.sr_kds_category_ids_json` (computed from
+  active stations of the config's company; a station without categories = all categories)
+  is added to `preparationCategories` by `static/src/pos/preparation_categories.js`, so Send
+  appears. Default station "Kitchen" (noupdate data). `pos.prep.line.create` →
+  `sr.kds.ticket._sr_create_from_prep_lines`: one ticket per prep order and accepting
+  station, lines `sr.kds.ticket.line` (name = `pos.order.line.full_product_name`, notes from
+  JSON `note` + `customer_note`, `cancelled` related to the prep line). States new →
+  preparing → ready → done with date/uid; `action_set_state`/`action_next` allowed for Cook
+  and POS users (sudo write). Paid orders without Send: Odoo keeps the prep lines in the
+  browser (it re-syncs only after printing, and `sync_from_ui` ignores non-draft orders), so
+  `pos.order._process_saved_order` calls `pos.prep.order.update_last_order_change` (Odoo's
+  self-order path; adds only unsent quantities). Kitchen screen: `/smartrestaurant/kds`
+  (static `static/src/kds/kds.html`, vanilla JS, polls `/smartrestaurant/kds/data` every 3 s,
+  `/smartrestaurant/kds/state`, both `type="jsonrpc"`; labels translated server side in
+  `i18n/*.po`), menu SmartRestaurant → Kitchen → Kitchen Screen / Kitchen Tickets.
+  `smart_restaurant_catalog` sets the "Product Unit" precision to at least 3 digits: with 2,
+  grams of kg ingredients round to 0 and `pos_stock` refuses to save the order ("Conversion
+  Error ... zero quantity").
+- 93 module tests (roles, routing, uniqueness, access, translation rules with mocked
   LibreTranslate), green locally on Odoo 20.0 source and in GitHub Actions (`odoo:20`).
 - Installed by the owner on the Home Assistant test instance.
 
 ## Next step
 
-KDS MVP, see `docs/roadmap.md`. First research task: find in Odoo **20.0** source where
-the POS sends an order to the kitchen (preparation changes / kitchen printing path in
-`point_of_sale` and `pos_restaurant`) and hook ticket creation there — tickets must be
-created when the order is sent to the kitchen, not at payment, so prepayment and
-postpayment both work. Self-order kiosk orders must go the same way. Then:
-`sr.kds.ticket` / `sr.kds.ticket.line` with states accepted → preparing → ready →
-handed over, timestamps and user per transition; real-time via `bus.bus`; standalone
-OWL screen on its own route for tablets / Fully Kiosk with a low-privilege device user;
-pickup display. Add-on order (re-order at an open table) creates a new ticket;
-cancellations are marked on the existing ticket.
+KDS after the owner's test of stage 1: real-time via `bus.bus` instead of polling, kitchen
+status in the POS (badge per order/table), "Kitchen" button in the POS for cashier = cook,
+pickup display for guests, low-privilege device user for tablets / Fully Kiosk, dish names
+in the cook's language, then the simplified order flow (dine in / takeaway choice, Send /
+Pay).
 
 ## Odoo 20 specifics (verified against 20.0 source — differ from older docs and from 19)
 

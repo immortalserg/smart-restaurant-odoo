@@ -1,6 +1,6 @@
 {
     "name": "SmartRestaurant KDS",
-    "version": "20.0.0.1.0",
+    "version": "20.0.0.2.0",
     "category": "Sales/Point of Sale",
     "summary": "Kitchen display system for Odoo Point of Sale (Community)",
     "author": "immortalserg",
@@ -9,7 +9,14 @@
     "depends": ["smart_restaurant_base"],
     "data": [
         "security/ir.access.csv",
+        "data/kds_data.xml",
         "views/kds_station_views.xml",
+        "views/kds_ticket_views.xml",
     ],
+    "assets": {
+        "point_of_sale._assets_pos": [
+            "smart_restaurant_kds/static/src/pos/**/*",
+        ],
+    },
     "application": True,
 }

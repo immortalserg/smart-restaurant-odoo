@@ -1,5 +1,6 @@
 import json
 
+from odoo.exceptions import AccessError, UserError
 from odoo.tests import TransactionCase, tagged
 
 
@@ -80,3 +81,26 @@ class TestPosMode(TransactionCase):
         settings.execute()
         self.assertTrue(self.config.sr_mode)
         self.assertEqual(self.config.sr_language_ids, french)
+
+    def test_flag_changes_own_language_only(self):
+        user = self.env["res.users"].create(
+            {"name": "Cashier", "login": "sr_cashier", "lang": "en_US"}
+        )
+        user.with_user(user).sr_set_pos_language("fr_FR")
+        self.assertEqual(user.lang, "fr_FR")
+        other = self.env["res.users"].create({"name": "Other", "login": "sr_other"})
+        with self.assertRaises(AccessError):
+            other.with_user(user).sr_set_pos_language("fr_FR")
+        with self.assertRaises(UserError):
+            user.with_user(user).sr_set_pos_language("xx_XX")
+
+    def test_cached_records_sent_again_in_sr_mode(self):
+        Template = self.env["product.template"]
+        server_data = {"records": self.dish, "fields": [], "relations": {}}
+        stamp = int(self.dish.write_date.timestamp()) + 3600
+        local = {"records": {"product.template": {str(self.dish.id): stamp}}}
+        result = Template._read_pos_data_from_metadata(dict(server_data), local, self.config)
+        self.assertFalse(result["records"], "outside the mode the cache is trusted")
+        self.config.sr_mode = True
+        result = Template._read_pos_data_from_metadata(dict(server_data), local, self.config)
+        self.assertEqual([record["id"] for record in result["records"]], [self.dish.id])

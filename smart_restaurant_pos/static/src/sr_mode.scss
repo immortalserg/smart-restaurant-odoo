@@ -1,27 +1,92 @@
-// SmartRestaurant mode of the POS: big touch-friendly photo tiles.
+// SmartRestaurant mode of the POS, in the look of the old SmartRestaurant POS:
+// grey background, white rounded cards, dishes on the left and the cart on the right.
 body.o_sr_mode {
+    .product-screen.o_sr_layout {
+        flex-direction: row-reverse;
+        background: #f4f5f7;
+
+        .leftpane {
+            border-right: 0 !important;
+            border-left: 1px solid #e3e5e8;
+            background: #fff;
+        }
+
+        .rightpane {
+            background: #f4f5f7 !important;
+        }
+    }
+
     .product-list {
         grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+        gap: 12px;
     }
 
-    .product-list .product .product-name {
-        font-size: 1.05rem;
-        font-weight: 600;
+    .product-list .product {
+        background: #fff;
+        border: 1px solid #e3e5e8;
+        border-radius: 12px !important;
+        box-shadow: 0 1px 2px rgba(16, 24, 40, 0.06);
+        flex-direction: column;
+
+        .product-content {
+            flex-direction: column;
+            align-items: stretch;
+        }
+
+        .product-name {
+            font-size: 1.05rem;
+            font-weight: 600;
+        }
+
+        .product-name.no-image {
+            min-height: 4rem;
+        }
     }
 
-    .product-list .product .product-name.no-image {
-        min-height: 4.5rem;
+    .o_sr_tile_price {
+        font-size: 1rem;
+        font-weight: 700;
+        color: #2563eb;
+        padding-bottom: 0.15rem;
     }
 
-    .category-list .category-button,
-    .category-list button {
+    .category-list button,
+    .category-list .category-button {
         min-height: 3.5rem;
         font-size: 1.05rem;
+        border-radius: 10px;
+    }
+
+    // the numpad is hidden until the cashier opens it
+    .product-screen.o_sr_layout:not(.o_sr_numpad_open) .subpads .numpad {
+        display: none !important;
+    }
+
+    .product-screen.o_sr_layout .orderline {
+        font-size: 1.05rem;
+    }
+
+    .o_sr_qty {
+        .btn {
+            min-width: 2.6rem;
+            min-height: 2.4rem;
+            font-size: 1.3rem;
+            line-height: 1;
+            border-radius: 8px;
+        }
+
+        .o_sr_qty_value {
+            min-width: 1.5rem;
+            text-align: center;
+        }
+    }
+
+    .o_sr_numpad_toggle.active {
+        color: #2563eb !important;
     }
 
     .product-name,
-    .attribute-line,
-    .attribute_name {
+    .attribute-line {
         unicode-bidi: plaintext;
     }
 }
@@ -39,7 +104,7 @@ body.o_sr_mode {
         }
 
         &.active {
-            box-shadow: 0 0 0 2px var(--bs-primary, #714b67);
+            box-shadow: 0 0 0 2px #2563eb;
         }
     }
 }

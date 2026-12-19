@@ -9,6 +9,7 @@ kitchen tickets keep the cashier's language (see static/src/sr_language.js).
 import json
 
 from odoo import api, fields, models
+from odoo.exceptions import AccessError, UserError
 
 
 def names_by_lang(records, field_name):
@@ -19,6 +20,17 @@ def names_by_lang(records, field_name):
         for record in records.with_context(lang=lang):
             result[record.id][lang] = record[field_name] or ""
     return result
+
+
+def without_cache(model_name, local_data, config):
+    """The POS keeps records in its local cache and reloads only those changed since.
+    Names depend on the language and on sr_name_i18n, which do not change
+    write_date, so in SmartRestaurant mode these models are always sent in full."""
+    if config.sr_mode and local_data.get("records", {}).get(model_name):
+        records = dict(local_data["records"])
+        records.pop(model_name)
+        return {**local_data, "records": records}
+    return local_data
 
 
 class SrNameI18nMixin(models.AbstractModel):
@@ -53,6 +65,20 @@ class ProductTemplate(models.Model):
     def _load_pos_data_fields(self, config):
         return self._sr_with_i18n(super()._load_pos_data_fields(config), config)
 
+    @api.model
+    def _read_pos_data_from_metadata(self, server_data, local_data, config_id):
+        local_data = without_cache(self._name, local_data, config_id)
+        return super()._read_pos_data_from_metadata(server_data, local_data, config_id)
+
+
+class ProductProduct(models.Model):
+    _inherit = "product.product"
+
+    @api.model
+    def _read_pos_data_from_metadata(self, server_data, local_data, config_id):
+        local_data = without_cache(self._name, local_data, config_id)
+        return super()._read_pos_data_from_metadata(server_data, local_data, config_id)
+
 
 class PosCategory(models.Model):
     _name = "pos.category"
@@ -62,6 +88,11 @@ class PosCategory(models.Model):
     def _load_pos_data_fields(self, config):
         return self._sr_with_i18n(super()._load_pos_data_fields(config), config)
 
+    @api.model
+    def _read_pos_data_from_metadata(self, server_data, local_data, config_id):
+        local_data = without_cache(self._name, local_data, config_id)
+        return super()._read_pos_data_from_metadata(server_data, local_data, config_id)
+
 
 class ProductAttribute(models.Model):
     _name = "product.attribute"
@@ -70,6 +101,11 @@ class ProductAttribute(models.Model):
     @api.model
     def _load_pos_data_fields(self, config):
         return self._sr_with_i18n(super()._load_pos_data_fields(config), config)
+
+    @api.model
+    def _read_pos_data_from_metadata(self, server_data, local_data, config_id):
+        local_data = without_cache(self._name, local_data, config_id)
+        return super()._read_pos_data_from_metadata(server_data, local_data, config_id)
 
 
 class ProductTemplateAttributeValue(models.Model):
@@ -81,6 +117,11 @@ class ProductTemplateAttributeValue(models.Model):
     @api.model
     def _load_pos_data_fields(self, config):
         return self._sr_with_i18n(super()._load_pos_data_fields(config), config)
+
+    @api.model
+    def _read_pos_data_from_metadata(self, server_data, local_data, config_id):
+        local_data = without_cache(self._name, local_data, config_id)
+        return super()._read_pos_data_from_metadata(server_data, local_data, config_id)
 
 
 class PosConfig(models.Model):
@@ -113,3 +154,18 @@ class PosConfig(models.Model):
         if vals.get("sr_mode"):
             vals = {"show_product_images": True, "show_category_images": True, **vals}
         return super().write(vals)
+
+
+class ResUsers(models.Model):
+    _inherit = "res.users"
+
+    def sr_set_pos_language(self, code):
+        """Language flag of the POS: change the language of the current user."""
+        self.ensure_one()
+        if self != self.env.user:
+            raise AccessError(self.env._("You can only change your own language."))
+        lang = self.env["res.lang"]._lang_get(code)
+        if not lang or not lang.active:
+            raise UserError(self.env._("Language %s is not active.", code))
+        self.sudo().lang = lang.code
+        return True

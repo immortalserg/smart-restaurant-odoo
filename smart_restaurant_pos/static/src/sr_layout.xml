@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+    <t t-name="smart_restaurant_pos.ProductScreen" t-inherit="point_of_sale.ProductScreen" t-inherit-mode="extension">
+        <xpath expr="//div[hasclass('product-screen')]" position="attributes">
+            <attribute name="t-att-class">{'o_sr_layout': this.srMode, 'o_sr_numpad_open': this.pos.srShowNumpad}</attribute>
+        </xpath>
+        <xpath expr="//ActionpadWidget" position="before">
+            <div t-if="this.srMode and !this.currentOrder?.isEmpty()" class="d-flex justify-content-end">
+                <button type="button" class="o_sr_numpad_toggle btn btn-link btn-sm text-muted"
+                        t-att-class="{'active': this.pos.srShowNumpad}"
+                        t-on-click="() => this.srToggleNumpad()" aria-label="Numpad">
+                    <i class="fa fa-calculator me-1" aria-hidden="true"/>
+                    <t t-if="this.pos.srShowNumpad">Hide numpad</t>
+                    <t t-else="">Numpad</t>
+                </button>
+            </div>
+        </xpath>
+    </t>
+
+    <t t-name="smart_restaurant_pos.ProductCard" t-inherit="point_of_sale.ProductCard" t-inherit-mode="extension">
+        <xpath expr="//div[hasclass('product-name')]" position="after">
+            <div t-if="this.srPrice" class="o_sr_tile_price" t-out="this.srPrice"/>
+        </xpath>
+    </t>
+
+    <t t-name="smart_restaurant_pos.Orderline" t-inherit="point_of_sale.Orderline" t-inherit-mode="extension">
+        <xpath expr="//div[hasclass('line-details')]" position="after">
+            <div t-if="this.srQtyButtons" class="o_sr_qty d-flex align-items-center gap-2 mt-1">
+                <button type="button" class="btn btn-light border o_sr_qty_minus"
+                        t-on-click.stop="() => this.srChangeQty(-1)" aria-label="−1" title="−1">−</button>
+                <span class="o_sr_qty_value fw-bold" t-out="this.line.getQuantity()"/>
+                <button type="button" class="btn btn-light border o_sr_qty_plus"
+                        t-on-click.stop="() => this.srChangeQty(1)" aria-label="+1" title="+1">+</button>
+            </div>
+        </xpath>
+    </t>
+</templates>

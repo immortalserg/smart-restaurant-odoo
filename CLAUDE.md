@@ -96,14 +96,24 @@ Decisions already made — do not reopen without the user asking:
   `sr_name_i18n` (JSON {lang: name}, en_US always) on product.template, pos.category,
   product.attribute, product.template.attribute.value (from `product_attribute_value_id`),
   added to `_load_pos_data_fields` when the mode is on. JS `static/src/sr_language.js`:
-  flags (component in the Navbar `status-buttons`, `res.lang.flag_image_url`) set `name`/
-  `display_name` of the loaded records (cart and popup follow reactively), choice in
-  localStorage; `PosOrderline.setFullProductName` and `PosOrder.dataMaker` run with the
+  flags (component in the Navbar `status-buttons`, `res.lang.flag_image_url`) call
+  `res.users.sr_set_pos_language` (own user only) and reload the POS: interface texts are
+  compiled into templates at load, so the UI language only changes on reload; names switch
+  at once before the reload; `PosOrderline.setFullProductName` and `PosOrder.dataMaker` run with the
   cashier-language names (`withBaseNames`) so stored lines, receipts and kitchen data stay in
-  the cashier's language; `body.o_sr_mode` CSS for bigger tiles. Verified end to end in
+  the cashier's language; `body.o_sr_mode` CSS. The POS caches records in IndexedDB and asks the
+  server only for records with a newer write_date (`_read_pos_data_from_metadata`); in the
+  mode `without_cache()` drops the cache list for product.template/product, pos.category,
+  product.attribute and ptav, so translations and a changed user language are always
+  loaded (the hook must be overridden per model class: a method of the mixin listed after
+  the model in `_inherit` comes after `pos.load.mixin` in the MRO and is never reached).
+  Layout of the old SmartRestaurant POS (`sr_layout.js/.xml`): `.product-screen.o_sr_layout`
+  row-reverse (cart right), prices on tiles (`getTaxDetails`, `iface_tax_included`), − / +
+  on order lines (`setQuantity`, `removeOrderline` at 0), numpad hidden by CSS until the
+  "Numpad" link. Verified end to end in
   headless Chrome (order saved in English while the screen was Arabic). Next: stage C
   kitchen button with the KDS.
-- 82 module tests (roles, routing, uniqueness, access, translation rules with mocked
+- 84 module tests (roles, routing, uniqueness, access, translation rules with mocked
   LibreTranslate), green locally on Odoo 20.0 source and in GitHub Actions (`odoo:20`).
 - Installed by the owner on the Home Assistant test instance.
 

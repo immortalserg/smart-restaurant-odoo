@@ -1,8 +1,12 @@
 /**
- * SmartRestaurant mode: language flags switch the names of dishes, categories and
- * modifiers on the cashier's screen. Names come from the loaded field sr_name_i18n.
- * Order lines (full_product_name), receipts and kitchen tickets keep the
- * cashier's language: they are built with the names temporarily set back.
+ * SmartRestaurant mode: language flags.
+ *
+ * A flag changes the cashier's language (res.users.lang) and reloads the POS, so
+ * the whole interface, the receipts and the names follow: Odoo puts interface texts
+ * into the screens when the POS loads. While the page reloads the names of dishes,
+ * categories and modifiers already show the new language (from sr_name_i18n).
+ * Order lines (full_product_name) and kitchen data are always built with the
+ * cashier-language names (withBaseNames).
  */
 import { patch } from "@web/core/utils/patch";
 import { user } from "@web/core/user";
@@ -10,7 +14,6 @@ import { PosStore } from "@point_of_sale/app/services/pos_store";
 import { PosOrder } from "@point_of_sale/app/models/pos_order";
 import { PosOrderline } from "@point_of_sale/app/models/pos_order_line";
 
-const STORAGE_KEY = "smart_restaurant_pos.lang";
 const MODELS = [
     "product.template",
     "product.product",
@@ -119,28 +122,29 @@ patch(PosStore.prototype, {
         }
         srLanguage.base = user.context.lang || "en_US";
         srLanguage.current = srLanguage.base;
-        let saved = null;
-        try {
-            saved = localStorage.getItem(STORAGE_KEY);
-        } catch {
-            saved = null;
-        }
-        const codes = this.srLanguages.map((lang) => lang.code);
-        this.srSetLanguage(saved && codes.includes(saved) ? saved : srLanguage.base);
+        this.srLang = srLanguage.base;
+        // names of records kept from an earlier language are put right at once
+        applyLanguage(this, srLanguage.base);
     },
     get srLanguages() {
         const configured = this.config.sr_language_ids || [];
         const langs = configured.length ? configured : this.models["res.lang"].getAll();
         return [...langs].sort((a, b) => (a.name || "").localeCompare(b.name || ""));
     },
-    srSetLanguage(code) {
+    async srSetLanguage(code) {
+        if (!code || code === this.srLang) {
+            return;
+        }
         applyLanguage(this, code);
         this.srLang = code;
         try {
-            localStorage.setItem(STORAGE_KEY, code);
-        } catch {
-            // private mode or storage disabled: the choice lasts until reload
+            await this.data.call("res.users", "sr_set_pos_language", [[user.userId], code]);
+        } catch (error) {
+            // offline: only the names changed; the interface follows at the next start
+            console.warn("SmartRestaurant: language not saved", error);
+            return;
         }
+        window.location.reload();
     },
 });
 

@@ -16,3 +16,33 @@ msgstr "بدون"
 #: model:product.attribute,name:smart_restaurant_pos.attribute_extras
 msgid "Extras"
 msgstr "إضافات"
+
+#. module: smart_restaurant_pos
+#. odoo-javascript
+#: code:addons/smart_restaurant_pos/static/src/sr_change.xml:0
+msgid "Received"
+msgstr "المستلم"
+
+#. module: smart_restaurant_pos
+#. odoo-javascript
+#: code:addons/smart_restaurant_pos/static/src/sr_change.xml:0
+msgid "Change"
+msgstr "الباقي"
+
+#. module: smart_restaurant_pos
+#. odoo-javascript
+#: code:addons/smart_restaurant_pos/static/src/sr_layout.xml:0
+msgid "Numpad"
+msgstr "لوحة الأرقام"
+
+#. module: smart_restaurant_pos
+#. odoo-javascript
+#: code:addons/smart_restaurant_pos/static/src/sr_layout.xml:0
+msgid "Hide numpad"
+msgstr "إخفاء لوحة الأرقام"
+
+#. module: smart_restaurant_pos
+#. odoo-javascript
+#: code:addons/smart_restaurant_pos/static/src/language_flags.xml:0
+msgid "Language"
+msgstr "اللغة"

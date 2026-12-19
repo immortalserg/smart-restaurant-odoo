@@ -110,7 +110,11 @@ Decisions already made — do not reopen without the user asking:
   Layout of the old SmartRestaurant POS (`sr_layout.js/.xml`): `.product-screen.o_sr_layout`
   row-reverse (cart right), prices on tiles (`getTaxDetails`, `iface_tax_included`), − / +
   on order lines (`setQuantity`, `removeOrderline` at 0), numpad hidden by CSS until the
-  "Numpad" link. Verified end to end in
+  "Numpad" link. Language choice is a dropdown (`SrLanguageSelect`, web `Dropdown`) in the
+  Navbar. Payment done screen (`FeedbackScreen`, `sr_change.js/.xml`, any config): "Received"
+  (`order.amountPaid`) and "Change" (`abs(order.change)`, sign is negative for a sale) under
+  Odoo's "Amount Paid" (which is the order total). JS strings translated in `i18n/*.po`
+  (`#. odoo-javascript`). Verified end to end in
   headless Chrome (order saved in English while the screen was Arabic). Next: stage C
   kitchen button with the KDS.
 - 84 module tests (roles, routing, uniqueness, access, translation rules with mocked

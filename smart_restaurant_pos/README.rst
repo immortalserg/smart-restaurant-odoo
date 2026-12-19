@@ -16,12 +16,15 @@ extras or ingredient names change; Settings → SmartRestaurant → Point of Sal
 
 **SmartRestaurant mode** (Point of Sale settings → PoS Interface), in the look of the old
 SmartRestaurant POS: dishes on the left as white cards with photo and price, the cart on
-the right with − / + on every line, the numpad hidden behind a button. Language flags in
-the top bar change the cashier's language and reload the POS, so the interface, the
+the right with − / + on every line, the numpad hidden behind a button. A language list in
+the top bar changes the cashier's language and reload the POS, so the interface, the
 names of dishes, categories and modifiers and the receipts follow. The flags offer the
 languages chosen in the settings (all active languages when empty). In this mode the
 products, categories and attributes are always reloaded from the server when the POS
 starts, so names never come from an outdated local cache. Payment, tables, presets and
 sessions stay Odoo's own.
+
+After a payment the confirmation screen shows, besides Odoo's "Amount Paid", what the
+customer gave and the change to give back.
 
 License: MIT.

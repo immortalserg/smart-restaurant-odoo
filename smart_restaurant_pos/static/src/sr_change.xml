@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+    <t t-name="smart_restaurant_pos.FeedbackScreen" t-inherit="point_of_sale.FeedbackScreen" t-inherit-mode="extension">
+        <xpath expr="//FeedbackPaymentSummary" position="after">
+            <div t-if="this.srChange and !this.loading()" class="o_sr_change text-center mb-3">
+                <div class="o_sr_received text-muted fs-2">
+                    <span>Received</span>: <span class="fw-bold" t-out="this.srChange.received"/>
+                </div>
+                <div class="o_sr_change_amount fw-bolder">
+                    <span>Change</span>: <span t-out="this.srChange.change"/>
+                </div>
+            </div>
+        </xpath>
+    </t>
+</templates>

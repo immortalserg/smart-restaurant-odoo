@@ -91,20 +91,29 @@ body.o_sr_mode {
     }
 }
 
-.o_sr_flags {
-    .o_sr_flag {
-        min-width: 2.6rem;
-        height: 2.4rem;
+.o_sr_lang {
+    .o_sr_lang_toggle {
+        min-height: 2.6rem;
+    }
+}
 
-        img {
-            width: 1.8rem;
-            height: 1.3rem;
-            object-fit: cover;
-            border-radius: 2px;
-        }
+.o_sr_flag_img {
+    width: 1.8rem;
+    height: 1.3rem;
+    object-fit: cover;
+    border-radius: 2px;
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.08);
+}
 
-        &.active {
-            box-shadow: 0 0 0 2px #2563eb;
-        }
+.o_sr_lang_item {
+    min-width: 12rem;
+    font-size: 1.05rem;
+}
+
+.o_sr_change {
+    .o_sr_change_amount {
+        font-size: 3.5rem;
+        line-height: 1.1;
+        color: #15803d;
     }
 }

@@ -16,3 +16,33 @@ msgstr "Без"
 #: model:product.attribute,name:smart_restaurant_pos.attribute_extras
 msgid "Extras"
 msgstr "Добавки"
+
+#. module: smart_restaurant_pos
+#. odoo-javascript
+#: code:addons/smart_restaurant_pos/static/src/sr_change.xml:0
+msgid "Received"
+msgstr "Получено"
+
+#. module: smart_restaurant_pos
+#. odoo-javascript
+#: code:addons/smart_restaurant_pos/static/src/sr_change.xml:0
+msgid "Change"
+msgstr "Сдача"
+
+#. module: smart_restaurant_pos
+#. odoo-javascript
+#: code:addons/smart_restaurant_pos/static/src/sr_layout.xml:0
+msgid "Numpad"
+msgstr "Клавиатура"
+
+#. module: smart_restaurant_pos
+#. odoo-javascript
+#: code:addons/smart_restaurant_pos/static/src/sr_layout.xml:0
+msgid "Hide numpad"
+msgstr "Скрыть клавиатуру"
+
+#. module: smart_restaurant_pos
+#. odoo-javascript
+#: code:addons/smart_restaurant_pos/static/src/language_flags.xml:0
+msgid "Language"
+msgstr "Язык"

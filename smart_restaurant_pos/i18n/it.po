@@ -16,3 +16,33 @@ msgstr "Senza"
 #: model:product.attribute,name:smart_restaurant_pos.attribute_extras
 msgid "Extras"
 msgstr "Extra"
+
+#. module: smart_restaurant_pos
+#. odoo-javascript
+#: code:addons/smart_restaurant_pos/static/src/sr_change.xml:0
+msgid "Received"
+msgstr "Ricevuto"
+
+#. module: smart_restaurant_pos
+#. odoo-javascript
+#: code:addons/smart_restaurant_pos/static/src/sr_change.xml:0
+msgid "Change"
+msgstr "Resto"
+
+#. module: smart_restaurant_pos
+#. odoo-javascript
+#: code:addons/smart_restaurant_pos/static/src/sr_layout.xml:0
+msgid "Numpad"
+msgstr "Tastierino"
+
+#. module: smart_restaurant_pos
+#. odoo-javascript
+#: code:addons/smart_restaurant_pos/static/src/sr_layout.xml:0
+msgid "Hide numpad"
+msgstr "Nascondi tastierino"
+
+#. module: smart_restaurant_pos
+#. odoo-javascript
+#: code:addons/smart_restaurant_pos/static/src/language_flags.xml:0
+msgid "Language"
+msgstr "Lingua"

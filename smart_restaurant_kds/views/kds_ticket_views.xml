@@ -95,14 +95,15 @@
         <field name="context">{'search_default_today': 1}</field>
     </record>
 
+    <!-- Not first: the app opens its first menu, and this one opens a new window -->
     <menuitem id="menu_sr_kds_screen"
               name="Kitchen Screen"
               parent="smart_restaurant_base.menu_sr_kitchen"
               action="action_sr_kds_screen"
-              sequence="1"/>
+              sequence="20"/>
     <menuitem id="menu_sr_kds_ticket"
               name="Kitchen Tickets"
               parent="smart_restaurant_base.menu_sr_kitchen"
               action="action_sr_kds_ticket"
-              sequence="5"/>
+              sequence="1"/>
 </odoo>

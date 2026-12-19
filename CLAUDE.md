@@ -138,7 +138,7 @@ Decisions already made — do not reopen without the user asking:
   `smart_restaurant_catalog` sets the "Product Unit" precision to at least 3 digits: with 2,
   grams of kg ingredients round to 0 and `pos_stock` refuses to save the order ("Conversion
   Error ... zero quantity").
-- KDS stage 2 (`smart_restaurant_kds` 20.0.0.3.0): real time over Odoo's bus.
+- KDS stage 2 (`smart_restaurant_kds` 20.0.0.3.1): real time over Odoo's bus.
   `sr.kds.ticket._sr_notify()` (on ticket create, state change, prep line cancelled/quantity
   write) sends `config._notify("SR_KDS", [ticket data])` (POS channel = config access token)
   and `bus.bus._sendone(<kitchen token>, "sr_kds_update", {})`; kitchen token in param
@@ -151,6 +151,8 @@ Decisions already made — do not reopen without the user asking:
   when a ticket becomes ready, status rows above the cart (`SrKitchenStatus` before
   `OrderSummary`; no `static props` — Owl 3 refuses them), "Handed over" button calling
   `action_set_state(…, "done")`, text badge on floor tables (`pos_restaurant.floor_screen_element`).
+  Kitchen menu order: Kitchen Tickets first (the app opens its first menu; Kitchen Screen is
+  an `act_url` opening a new window, so it must not be first).
 - 94 module tests (roles, routing, uniqueness, access, translation rules with mocked
   LibreTranslate), green locally on Odoo 20.0 source and in GitHub Actions (`odoo:20`).
 - Installed by the owner on the Home Assistant test instance.

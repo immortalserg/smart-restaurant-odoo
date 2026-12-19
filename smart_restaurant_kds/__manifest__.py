@@ -1,6 +1,6 @@
 {
     "name": "SmartRestaurant KDS",
-    "version": "20.0.0.3.0",
+    "version": "20.0.0.3.1",
     "category": "Sales/Point of Sale",
     "summary": "Kitchen display system for Odoo Point of Sale (Community)",
     "author": "immortalserg",

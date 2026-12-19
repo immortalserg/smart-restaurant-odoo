@@ -127,8 +127,9 @@ class KdsTicket(models.Model):
             stations = Station.search([("company_id", "=", order.company_id.id)])
             for station in stations:
                 accepted = lines.filtered(
-                    lambda rec, st=station, cfg=order.config_id: rec.product_id
-                    and st._accepts(rec.product_id, cfg)
+                    lambda rec, st=station, cfg=order.config_id: (
+                        rec.product_id and st._accepts(rec.product_id, cfg)
+                    )
                 )
                 if not accepted:
                     continue
@@ -167,10 +168,7 @@ class KdsTicketLine(models.Model):
         for line in self:
             pos_line = line.prep_line_id.pos_order_line_id
             line.name = (
-                pos_line.full_product_name
-                or line.product_id.display_name
-                or line.name
-                or ""
+                pos_line.full_product_name or line.product_id.display_name or line.name or ""
             )
             notes = []
             if pos_line.note:

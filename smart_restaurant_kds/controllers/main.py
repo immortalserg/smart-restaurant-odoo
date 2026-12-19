@@ -18,21 +18,21 @@ def _allowed():
 
 class KitchenDisplay(http.Controller):
     def _labels(self):
-        _ = request.env._
+        env = request.env
         return {
-            "title": _("Kitchen"),
-            "all": _("All stations"),
-            "new": _("New"),
-            "preparing": _("Preparing"),
-            "ready": _("Ready"),
-            "start": _("Start"),
-            "done": _("Ready"),
-            "handed": _("Handed over"),
-            "table": _("Table"),
-            "cancelled": _("cancelled"),
-            "empty": _("No orders"),
-            "offline": _("No connection to Odoo"),
-            "back": _("Back"),
+            "title": env._("Kitchen"),
+            "all": env._("All stations"),
+            "new": env._("New"),
+            "preparing": env._("Preparing"),
+            "ready": env._("Ready"),
+            "start": env._("Start"),
+            "done": env._("Ready"),
+            "handed": env._("Handed over"),
+            "table": env._("Table"),
+            "cancelled": env._("cancelled"),
+            "empty": env._("No orders"),
+            "offline": env._("No connection to Odoo"),
+            "back": env._("Back"),
         }
 
     @http.route("/smartrestaurant/kds", type="http", auth="user", methods=["GET"])
@@ -68,7 +68,10 @@ class KitchenDisplay(http.Controller):
         if station_id:
             domain.append(("station_id", "=", int(station_id)))
         tickets = Ticket.search(domain, order="create_date, id", limit=200)
-        return {"now": fields.Datetime.to_string(fields.Datetime.now()), "tickets": tickets._sr_kds_data()}
+        return {
+            "now": fields.Datetime.to_string(fields.Datetime.now()),
+            "tickets": tickets._sr_kds_data(),
+        }
 
     @http.route("/smartrestaurant/kds/state", type="jsonrpc", auth="user")
     def set_state(self, ticket_id, state=None):

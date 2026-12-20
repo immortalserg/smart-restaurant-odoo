@@ -7,6 +7,10 @@
         <field name="arch" type="xml">
             <xpath expr="//app[@name='smart_restaurant_base']" position="inside">
                 <block title="Point of Sale" id="sr_pos_section">
+                    <setting id="sr_order_types" string="Order types: eat here / takeaway"
+                             help="The cashier chooses Eat here or Takeaway for each order (Eat here is the default). Applied to every point of sale of the company.">
+                        <field name="sr_order_types"/>
+                    </setting>
                     <setting id="sr_pos_modifiers" string="Dish modifiers"
                              help="When a dish is chosen in the POS, the cashier ticks Without (ingredients marked Removable in the recipe) and Extras (paid extras of the dish). They are kept up to date automatically when recipes change.">
                         <button name="action_sr_sync_modifiers" type="object" string="Rebuild modifiers"

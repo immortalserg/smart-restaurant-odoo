@@ -137,6 +137,9 @@ class KdsTicket(models.Model):
     @api.model
     def sr_pos_status(self, config_id):
         """Kitchen tickets of the open orders of a POS, for its status badges."""
+        config = self.env["pos.config"].browse(int(config_id))
+        if not config.company_id.sr_kds_enabled:
+            return []
         since = fields.Datetime.now() - timedelta(hours=12)
         tickets = self.search(
             [
@@ -183,6 +186,8 @@ class KdsTicket(models.Model):
             lines = prep_lines.filtered(
                 lambda rec, po=prep_order: rec.prep_order_id == po and rec.quantity > 0
             )
+            if not order.company_id.sr_kds_enabled:
+                continue
             stations = Station.search([("company_id", "=", order.company_id.id)])
             for station in stations:
                 accepted = lines.filtered(

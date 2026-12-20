@@ -15,6 +15,8 @@ class PosConfig(models.Model):
 
     def _sr_kds_stations(self):
         self.ensure_one()
+        if not self.company_id.sr_kds_enabled:
+            return self.env["sr.kds.station"]
         return (
             self.env["sr.kds.station"]
             .sudo()
@@ -28,6 +30,7 @@ class PosConfig(models.Model):
             )
         )
 
+    @api.depends("company_id.sr_kds_enabled")
     @api.depends_context("company")
     def _compute_sr_kds_category_ids_json(self):
         all_categories = None

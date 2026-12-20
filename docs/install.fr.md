@@ -71,6 +71,13 @@ Les paramètres SmartRestaurant ont un interrupteur **« Astuces de prise en mai
 
 Le tableau se met à jour toutes les 30 secondes. Les autres modules ajoutent leurs boutons par la méthode `sr.dashboard._sr_dashboard_sections()`.
 
+## Types de commande et travail sans écran cuisine
+
+Dans les paramètres SmartRestaurant :
+
+- **Écran cuisine (KDS)**, bloc « Cuisine ». Désactivé, les commandes ne vont pas en cuisine : pas de bouton « Envoyer », pas de tickets cuisine ni de statuts sur la caisse. Pour un caissier qui est aussi le cuisinier.
+- **Types de commande : sur place / à emporter**, bloc « Point de vente ». Pour une nouvelle commande, la caisse demande « Sur place » ou « À emporter ». Une commande à table est toujours « Sur place ». Le type est enregistré dans la commande. Appliqué à tous les points de vente de la société.
+
 ## Traduction automatique (LibreTranslate)
 
 1. Installez le module **SmartRestaurant Auto Translate** (Applications).

@@ -6,6 +6,7 @@ class ResConfigSettings(models.TransientModel):
 
     pos_sr_mode = fields.Boolean(related="pos_config_id.sr_mode", readonly=False)
     pos_sr_language_ids = fields.Many2many(related="pos_config_id.sr_language_ids", readonly=False)
+    sr_order_types = fields.Boolean(related="company_id.sr_order_types", readonly=False)
 
     def action_sr_sync_modifiers(self):
         count = self.env["product.template"]._sr_sync_all_modifiers()

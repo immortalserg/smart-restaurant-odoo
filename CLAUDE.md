@@ -27,7 +27,7 @@ Decisions already made — do not reopen without the user asking:
 | `immortalserg/ha-apps` | Home Assistant apps that run Odoo; test environment (see below) |
 | `immortalserg/SmartRestaurant` | Legacy FastAPI frontend for ERPNext/URY. Reference only; its requirements are copied to `docs/legacy-erpnext-requirements.md` |
 
-## Current state (2026-12-19)
+## Current state (2026-12-20)
 
 - `smart_restaurant_base` (application): app menu **SmartRestaurant** (`menu_sr_root`, managers only)
   with Kitchen / Catalog / Configuration (`menu_sr_kitchen`, `menu_sr_catalog`,
@@ -54,6 +54,22 @@ Decisions already made — do not reopen without the user asking:
   (setting "Odoo onboarding tips"); install and setting change call `_sr_apply_onboarding`.
   With tours off the web client clears a tour stuck in localStorage (a stale
   `web_tour.interactive` bundle after an upgrade raised "TourInteractive undefined").
+- Order flow settings (in the SmartRestaurant settings section):
+  - KDS on/off: `res.company.sr_kds_enabled` (kds 20.0.0.5.0, default on, block "Kitchen").
+    Off: `pos.config._sr_kds_stations()` returns nothing (no Send button, no paid-order
+    sending), `_sr_create_from_prep_lines` skips the company, `sr_pos_status` returns [],
+    dashboard hides kitchen tiles and counters.
+  - Order types: `res.company.sr_order_types` (pos 20.0.0.5.0, "Eat here" / "Takeaway").
+    Uses Odoo's presets `smart_restaurant_pos.preset_eat_here|preset_takeaway` (noupdate,
+    identification none, translated). `res.company.write` → `_sr_apply_order_types()` sets
+    `use_presets`, default Eat here and both presets on every config of the company (new
+    configs too, in `pos.config.create`); off turns `use_presets` off only on configs whose
+    presets are exactly ours. Note: related settings fields are written at create of the
+    settings record, so react in `res.company.write`, not in `set_values`.
+  - Run-through without KDS (2026-12-20, headless): New Order → preset popup (Eat here /
+    Takeaway) → dishes (modifiers popup) → Payment → Cash → Validate → Continue; table orders
+    default to Eat here and stay open until paid. Orders store `preset_id`, nothing reaches
+    `pos.prep.order` / tickets.
 - `smart_restaurant_kds`: model `sr.kds.station` (name, sequence, active, color,
   company, `pos_config_ids`, `pos_category_ids`), unique name per company, multi-company
   rule, list/form views, menu Point of Sale → Configuration → Kitchen Stations.
@@ -170,7 +186,7 @@ Decisions already made — do not reopen without the user asking:
   `action_set_state(…, "done")`, text badge on floor tables (`pos_restaurant.floor_screen_element`).
   Kitchen menu order: Kitchen Tickets first (the app opens its first menu; Kitchen Screen is
   an `act_url` opening a new window, so it must not be first).
-- 102 module tests (roles, routing, uniqueness, access, translation rules with mocked
+- 105 module tests (roles, routing, uniqueness, access, translation rules with mocked
   LibreTranslate), green locally on Odoo 20.0 source and in GitHub Actions (`odoo:20`).
 - Installed by the owner on the Home Assistant test instance.
 

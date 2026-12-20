@@ -46,3 +46,25 @@ msgstr "Tuş takımını gizle"
 #: code:addons/smart_restaurant_pos/static/src/language_flags.xml:0
 msgid "Language"
 msgstr "Dil"
+
+#. module: smart_restaurant_pos
+#: model:pos.preset,name:smart_restaurant_pos.preset_eat_here
+msgid "Eat here"
+msgstr "Burada"
+
+#. module: smart_restaurant_pos
+#: model:pos.preset,name:smart_restaurant_pos.preset_takeaway
+msgid "Takeaway"
+msgstr "Paket"
+
+#. module: smart_restaurant_pos
+#: model:ir.model.fields,field_description:smart_restaurant_pos.field_res_company__sr_order_types
+#: model:ir.model.fields,field_description:smart_restaurant_pos.field_res_config_settings__sr_order_types
+#: model_terms:ir.ui.view,arch_db:smart_restaurant_pos.res_config_settings_view_form
+msgid "Order types: eat here / takeaway"
+msgstr "Sipariş türleri: burada / paket"
+
+#. module: smart_restaurant_pos
+#: model_terms:ir.ui.view,arch_db:smart_restaurant_pos.res_config_settings_view_form
+msgid "The cashier chooses Eat here or Takeaway for each order (Eat here is the default). Applied to every point of sale of the company."
+msgstr "Kasiyer her sipariş için Burada veya Paket seçer (varsayılan Burada). Şirketin tüm satış noktalarına uygulanır."

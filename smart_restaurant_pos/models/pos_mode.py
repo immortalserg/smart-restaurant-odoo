@@ -148,7 +148,10 @@ class PosConfig(models.Model):
             if vals.get("sr_mode"):
                 vals.setdefault("show_product_images", True)
                 vals.setdefault("show_category_images", True)
-        return super().create(vals_list)
+        configs = super().create(vals_list)
+        # Setting "Order types: eat here / takeaway" (order_types.py).
+        configs.company_id.filtered("sr_order_types")._sr_apply_order_types()
+        return configs
 
     def write(self, vals):
         if vals.get("sr_mode"):

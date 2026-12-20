@@ -10,6 +10,7 @@ msgstr ""
 #. module: smart_restaurant_kds
 #. odoo-python
 #: code:addons/smart_restaurant_kds/controllers/main.py:0
+#: model_terms:ir.ui.view,arch_db:smart_restaurant_kds.res_config_settings_view_form
 msgid "Kitchen"
 msgstr "Mutfak"
 
@@ -149,6 +150,7 @@ msgstr "Fişlerin geçmişi ve durumları"
 #. module: smart_restaurant_kds
 #. odoo-python
 #: code:addons/smart_restaurant_kds/models/dashboard.py:0
+#: model_terms:ir.ui.view,arch_db:smart_restaurant_kds.res_config_settings_view_form
 msgid "Kitchen stations"
 msgstr "Mutfak istasyonları"
 
@@ -191,3 +193,15 @@ msgstr "Mutfak ekranı"
 #: model:ir.ui.menu,name:smart_restaurant_kds.menu_sr_kds_ticket
 msgid "Kitchen Tickets"
 msgstr "Mutfak fişleri"
+
+#. module: smart_restaurant_kds
+#: model:ir.model.fields,field_description:smart_restaurant_kds.field_res_company__sr_kds_enabled
+#: model:ir.model.fields,field_description:smart_restaurant_kds.field_res_config_settings__sr_kds_enabled
+#: model_terms:ir.ui.view,arch_db:smart_restaurant_kds.res_config_settings_view_form
+msgid "Kitchen display (KDS)"
+msgstr "Mutfak ekranı (KDS)"
+
+#. module: smart_restaurant_kds
+#: model_terms:ir.ui.view,arch_db:smart_restaurant_kds.res_config_settings_view_form
+msgid "Orders go to the kitchen screens and the cashier sees when they are ready. Turn off when the cashier is also the cook."
+msgstr "Siparişler mutfak ekranlarına gider, kasiyer hazır olduklarını görür. Kasiyer aynı zamanda aşçıysa kapatın."

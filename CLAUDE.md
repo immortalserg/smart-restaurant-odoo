@@ -55,17 +55,17 @@ Decisions already made — do not reopen without the user asking:
   With tours off the web client clears a tour stuck in localStorage (a stale
   `web_tour.interactive` bundle after an upgrade raised "TourInteractive undefined").
 - Order flow settings (in the SmartRestaurant settings section):
-  - KDS on/off: `res.company.sr_kds_enabled` (kds 20.0.0.5.0, default on, block "Kitchen").
-    Off: `pos.config._sr_kds_stations()` returns nothing (no Send button, no paid-order
-    sending), `_sr_create_from_prep_lines` skips the company, `sr_pos_status` returns [],
-    dashboard hides kitchen tiles and counters.
-  - Order types: `res.company.sr_order_types` (pos 20.0.0.5.0, "Eat here" / "Takeaway").
-    Uses Odoo's presets `smart_restaurant_pos.preset_eat_here|preset_takeaway` (noupdate,
-    identification none, translated). `res.company.write` → `_sr_apply_order_types()` sets
-    `use_presets`, default Eat here and both presets on every config of the company (new
-    configs too, in `pos.config.create`); off turns `use_presets` off only on configs whose
-    presets are exactly ours. Note: related settings fields are written at create of the
-    settings record, so react in `res.company.write`, not in `set_values`.
+  - KDS on/off: system parameter `smart_restaurant_kds.disabled` (absent = on), settings
+    field `sr_kds_enabled` with get_values/set_values, helper `models/settings.py:kds_enabled(env)`
+    (kds 20.0.0.5.0, block "Kitchen"). Off: `pos.config._sr_kds_stations()` returns nothing
+    (no Send button, no paid-order sending), `_sr_create_from_prep_lines` does nothing,
+    `sr_pos_status` returns [], dashboard hides kitchen tiles and counters.
+  - Order types: system parameter `smart_restaurant_pos.order_types` (pos 20.0.0.5.0, "Eat
+    here" / "Takeaway"), helpers in `models/order_types.py`. Odoo presets
+    `smart_restaurant_pos.preset_eat_here|preset_takeaway` (noupdate, identification none,
+    translated). `set_values` applies them to every config (`use_presets`, default Eat here),
+    new configs too (`pos.config.create`); off turns `use_presets` off only on configs whose
+    presets are exactly ours.
   - Run-through without KDS (2026-12-20, headless): New Order → preset popup (Eat here /
     Takeaway) → dishes (modifiers popup) → Payment → Cash → Validate → Continue; table orders
     default to Eat here and stay open until paid. Orders store `preset_id`, nothing reaches
@@ -227,6 +227,12 @@ Pay).
   hierarchical via `parent_id`).
 
 ## Rules
+
+- **Never add stored fields to `res.company`, `res.users`, `res.partner` or `res.lang`.**
+  They are read on every page, login included: until the module is upgraded every request
+  fails with "column ... does not exist", so the Home Assistant app cannot even log in to
+  upgrade (happened with `res.company.sr_kds_enabled`, fixed by system parameters). Use
+  `ir.config_parameter` or an own model.
 
 - Extend Odoo only through inheritance, `patch()` and `t-inherit`. **Never copy files
   from Odoo (LGPL-3) or OCA (AGPL-3)** into this repo: copied code keeps its license and

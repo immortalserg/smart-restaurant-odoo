@@ -58,7 +58,6 @@ msgid "Takeaway"
 msgstr "Da asporto"
 
 #. module: smart_restaurant_pos
-#: model:ir.model.fields,field_description:smart_restaurant_pos.field_res_company__sr_order_types
 #: model:ir.model.fields,field_description:smart_restaurant_pos.field_res_config_settings__sr_order_types
 #: model_terms:ir.ui.view,arch_db:smart_restaurant_pos.res_config_settings_view_form
 msgid "Order types: eat here / takeaway"

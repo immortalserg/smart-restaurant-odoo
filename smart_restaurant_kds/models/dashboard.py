@@ -2,12 +2,14 @@ from datetime import timedelta
 
 from odoo import api, fields, models
 
+from .settings import kds_enabled
+
 
 class SrDashboard(models.AbstractModel):
     _inherit = "sr.dashboard"
 
     def _sr_kds_allowed(self):
-        if not self.env.company.sr_kds_enabled:
+        if not kds_enabled(self.env):
             return False
         return self._sr_has_any_group(
             "smart_restaurant_base.group_cook", "point_of_sale.group_pos_user"

@@ -11,6 +11,8 @@ import json
 from odoo import api, fields, models
 from odoo.exceptions import AccessError, UserError
 
+from .order_types import apply_order_types, order_types_enabled
+
 
 def names_by_lang(records, field_name):
     """{record id: {lang: name}} for every installed language."""
@@ -150,7 +152,8 @@ class PosConfig(models.Model):
                 vals.setdefault("show_category_images", True)
         configs = super().create(vals_list)
         # Setting "Order types: eat here / takeaway" (order_types.py).
-        configs.company_id.filtered("sr_order_types")._sr_apply_order_types()
+        if order_types_enabled(self.env):
+            apply_order_types(configs, True)
         return configs
 
     def write(self, vals):

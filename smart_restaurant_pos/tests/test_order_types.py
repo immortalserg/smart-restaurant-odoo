@@ -9,6 +9,9 @@ class TestOrderTypes(TransactionCase):
         self.takeaway = self.env.ref("smart_restaurant_pos.preset_takeaway")
         self.config = self.env["pos.config"].create({"name": "SR order types POS"})
 
+    def _set(self, value):
+        self.env["res.config.settings"].create({"sr_order_types": value}).execute()
+
     def test_turn_on_and_off(self):
         settings = self.env["res.config.settings"].create({"sr_order_types": True})
         settings.execute()
@@ -23,7 +26,8 @@ class TestOrderTypes(TransactionCase):
         self.assertFalse(self.config.use_presets)
         self.assertFalse(new_config.use_presets)
 
-    def test_off_keeps_other_presets(self):
+    def test_off_keeps_presets_set_by_hand(self):
+        self._set(True)
         other = self.env["pos.preset"].create({"name": "SR Delivery"})
         self.config.write(
             {
@@ -32,16 +36,6 @@ class TestOrderTypes(TransactionCase):
                 "available_preset_ids": [(6, 0, other.ids)],
             }
         )
-        self.env.company.sr_order_types = True
-        self.env.company.sr_order_types = False
-        # The setting replaced the presets, then turned them off; a config set up by
-        # hand afterwards is left alone.
-        self.config.write(
-            {
-                "use_presets": True,
-                "default_preset_id": other.id,
-                "available_preset_ids": [(6, 0, other.ids)],
-            }
-        )
-        self.env.company.sr_order_types = False
+        self._set(False)
         self.assertTrue(self.config.use_presets)
+        self.assertEqual(self.config.default_preset_id, other)

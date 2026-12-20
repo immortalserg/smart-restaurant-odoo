@@ -2,6 +2,8 @@ import json
 
 from odoo import api, fields, models
 
+from .settings import kds_enabled
+
 
 class PosConfig(models.Model):
     _inherit = "pos.config"
@@ -15,7 +17,7 @@ class PosConfig(models.Model):
 
     def _sr_kds_stations(self):
         self.ensure_one()
-        if not self.company_id.sr_kds_enabled:
+        if not kds_enabled(self.env):
             return self.env["sr.kds.station"]
         return (
             self.env["sr.kds.station"]
@@ -30,7 +32,6 @@ class PosConfig(models.Model):
             )
         )
 
-    @api.depends("company_id.sr_kds_enabled")
     @api.depends_context("company")
     def _compute_sr_kds_category_ids_json(self):
         all_categories = None

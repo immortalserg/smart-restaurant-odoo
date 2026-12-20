@@ -14,6 +14,8 @@ from datetime import timedelta
 from odoo import api, fields, models
 from odoo.exceptions import AccessError, UserError
 
+from .settings import kds_enabled
+
 STATES = [
     ("new", "New"),
     ("preparing", "Preparing"),
@@ -137,8 +139,7 @@ class KdsTicket(models.Model):
     @api.model
     def sr_pos_status(self, config_id):
         """Kitchen tickets of the open orders of a POS, for its status badges."""
-        config = self.env["pos.config"].browse(int(config_id))
-        if not config.company_id.sr_kds_enabled:
+        if not kds_enabled(self.env):
             return []
         since = fields.Datetime.now() - timedelta(hours=12)
         tickets = self.search(
@@ -179,6 +180,8 @@ class KdsTicket(models.Model):
         """Create tickets for newly created preparation lines."""
         Station = self.env["sr.kds.station"].sudo()
         tickets = self.browse()
+        if not kds_enabled(self.env):
+            return tickets
         for prep_order in prep_lines.prep_order_id:
             order = prep_order.pos_order_id
             if not order:
@@ -186,8 +189,6 @@ class KdsTicket(models.Model):
             lines = prep_lines.filtered(
                 lambda rec, po=prep_order: rec.prep_order_id == po and rec.quantity > 0
             )
-            if not order.company_id.sr_kds_enabled:
-                continue
             stations = Station.search([("company_id", "=", order.company_id.id)])
             for station in stations:
                 accepted = lines.filtered(

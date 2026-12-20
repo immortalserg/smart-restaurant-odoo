@@ -90,7 +90,7 @@ class TestKdsTicket(TransactionCase):
         return self.env["sr.kds.ticket"].search([("prep_order_id", "=", prep.id)])
 
     def test_kds_off_sends_nothing(self):
-        self.env.company.sr_kds_enabled = False
+        self.env["res.config.settings"].create({"sr_kds_enabled": False}).execute()
         self.config.invalidate_recordset(["sr_kds_category_ids_json"])
         self.assertEqual(json.loads(self.config.sr_kds_category_ids_json), [])
         self.assertFalse(self._send())
@@ -98,7 +98,7 @@ class TestKdsTicket(TransactionCase):
         data = self.env["sr.dashboard"].with_user(self.cook).get_dashboard()
         self.assertNotIn("kitchen", [section["key"] for section in data["sections"]])
         self.assertFalse(data["kpis"])
-        self.env.company.sr_kds_enabled = True
+        self.env["res.config.settings"].create({"sr_kds_enabled": True}).execute()
         self.config.invalidate_recordset(["sr_kds_category_ids_json"])
         self.assertTrue(json.loads(self.config.sr_kds_category_ids_json))
 

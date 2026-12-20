@@ -67,6 +67,8 @@ L'application **SmartRestaurant** s'ouvre sur un tableau de bord. Il montre les 
 
 Les écrans cuisine et l'écran menu s'ouvrent dans une nouvelle fenêtre. Le lien de cette fenêtre peut être ouvert sur une tablette. L'écran menu reprend toutes les langues installées et le jeton.
 
+Les paramètres SmartRestaurant ont un interrupteur **« Astuces de prise en main Odoo »**. Il est désactivé par défaut : à l'installation, le module coupe les visites guidées d'Odoo pour tous les utilisateurs.
+
 Le tableau se met à jour toutes les 30 secondes. Les autres modules ajoutent leurs boutons par la méthode `sr.dashboard._sr_dashboard_sections()`.
 
 ## Traduction automatique (LibreTranslate)

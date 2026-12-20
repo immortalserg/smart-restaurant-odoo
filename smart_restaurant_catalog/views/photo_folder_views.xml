@@ -77,9 +77,9 @@
                         <field name="sr_photo_folder" placeholder="/share/smartrestaurant/photos"/>
                         <div class="mt8">
                             <button name="action_sr_photo_sync" type="object" string="Sync now"
-                                    class="btn-link" icon="oi-arrow-right"/>
+                                    class="btn-link" icon="east"/>
                             <button name="action_sr_photo_files" type="object" string="Files and matches"
-                                    class="btn-link" icon="oi-arrow-right"/>
+                                    class="btn-link" icon="east"/>
                         </div>
                     </setting>
                     <setting id="sr_photo_auto_sync" string="Sync automatically"

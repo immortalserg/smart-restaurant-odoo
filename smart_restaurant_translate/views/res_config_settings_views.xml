@@ -33,15 +33,15 @@
                             </div>
                             <div class="mt8">
                                 <button name="action_sr_translate_test" type="object"
-                                        string="Test connection" class="btn-link" icon="oi-arrow-right"/>
+                                        string="Test connection" class="btn-link" icon="east"/>
                             </div>
                             <div>
                                 <button name="action_sr_translate_existing" type="object"
-                                        string="Translate existing names" class="btn-link" icon="oi-arrow-right"/>
+                                        string="Translate existing names" class="btn-link" icon="east"/>
                             </div>
                             <div>
                                 <button name="%(smart_restaurant_translate.action_sr_translate_job)d" type="action"
-                                        string="Translation queue" class="btn-link" icon="oi-arrow-right"/>
+                                        string="Translation queue" class="btn-link" icon="east"/>
                             </div>
                         </div>
                     </setting>

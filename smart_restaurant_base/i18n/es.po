@@ -148,3 +148,14 @@ msgstr "Categorías del TPV"
 #: model:ir.ui.menu,name:smart_restaurant_base.menu_sr_users
 msgid "Users and Roles"
 msgstr "Usuarios y roles"
+
+#. module: smart_restaurant_base
+#: model:ir.model.fields,field_description:smart_restaurant_base.field_res_config_settings__sr_onboarding
+#: model_terms:ir.ui.view,arch_db:smart_restaurant_base.res_config_settings_view_form
+msgid "Odoo onboarding tips"
+msgstr "Consejos de introducción de Odoo"
+
+#. module: smart_restaurant_base
+#: model_terms:ir.ui.view,arch_db:smart_restaurant_base.res_config_settings_view_form
+msgid "Odoo's interactive tours (pointers that guide new users). Off by default: they confuse restaurant staff."
+msgstr "Recorridos interactivos de Odoo (indicadores para nuevos usuarios). Desactivados por defecto: confunden al personal del restaurante."

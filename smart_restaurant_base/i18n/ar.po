@@ -148,3 +148,14 @@ msgstr "فئات نقطة البيع"
 #: model:ir.ui.menu,name:smart_restaurant_base.menu_sr_users
 msgid "Users and Roles"
 msgstr "المستخدمون والأدوار"
+
+#. module: smart_restaurant_base
+#: model:ir.model.fields,field_description:smart_restaurant_base.field_res_config_settings__sr_onboarding
+#: model_terms:ir.ui.view,arch_db:smart_restaurant_base.res_config_settings_view_form
+msgid "Odoo onboarding tips"
+msgstr "تلميحات التعريف في Odoo"
+
+#. module: smart_restaurant_base
+#: model_terms:ir.ui.view,arch_db:smart_restaurant_base.res_config_settings_view_form
+msgid "Odoo's interactive tours (pointers that guide new users). Off by default: they confuse restaurant staff."
+msgstr "جولات Odoo التفاعلية (مؤشرات ترشد المستخدمين الجدد). معطلة افتراضيًا: فهي تربك موظفي المطعم."

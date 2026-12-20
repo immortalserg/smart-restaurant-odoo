@@ -1,6 +1,6 @@
 {
     "name": "SmartRestaurant Auto Translate",
-    "version": "20.0.0.1.1",
+    "version": "20.0.0.1.2",
     "category": "Sales/Point of Sale",
     "summary": "Automatic translation of restaurant names through LibreTranslate",
     "author": "immortalserg",

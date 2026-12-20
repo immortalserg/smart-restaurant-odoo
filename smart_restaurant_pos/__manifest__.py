@@ -1,6 +1,6 @@
 {
     "name": "SmartRestaurant POS",
-    "version": "20.0.0.4.1",
+    "version": "20.0.0.4.2",
     "category": "Sales/Point of Sale",
     "summary": "Dish modifiers from recipes (Without / Extras) and a SmartRestaurant mode of "
     "the POS: big photo tiles and language flags",

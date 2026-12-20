@@ -148,3 +148,14 @@ msgstr "Catégories PdV"
 #: model:ir.ui.menu,name:smart_restaurant_base.menu_sr_users
 msgid "Users and Roles"
 msgstr "Utilisateurs et rôles"
+
+#. module: smart_restaurant_base
+#: model:ir.model.fields,field_description:smart_restaurant_base.field_res_config_settings__sr_onboarding
+#: model_terms:ir.ui.view,arch_db:smart_restaurant_base.res_config_settings_view_form
+msgid "Odoo onboarding tips"
+msgstr "Astuces de prise en main Odoo"
+
+#. module: smart_restaurant_base
+#: model_terms:ir.ui.view,arch_db:smart_restaurant_base.res_config_settings_view_form
+msgid "Odoo's interactive tours (pointers that guide new users). Off by default: they confuse restaurant staff."
+msgstr "Visites interactives d'Odoo (pointeurs pour guider les nouveaux utilisateurs). Désactivées par défaut : elles gênent le personnel du restaurant."

@@ -148,3 +148,14 @@ msgstr "Kassa kateqoriyaları"
 #: model:ir.ui.menu,name:smart_restaurant_base.menu_sr_users
 msgid "Users and Roles"
 msgstr "İstifadəçilər və rollar"
+
+#. module: smart_restaurant_base
+#: model:ir.model.fields,field_description:smart_restaurant_base.field_res_config_settings__sr_onboarding
+#: model_terms:ir.ui.view,arch_db:smart_restaurant_base.res_config_settings_view_form
+msgid "Odoo onboarding tips"
+msgstr "Odoo təlim ipucları"
+
+#. module: smart_restaurant_base
+#: model_terms:ir.ui.view,arch_db:smart_restaurant_base.res_config_settings_view_form
+msgid "Odoo's interactive tours (pointers that guide new users). Off by default: they confuse restaurant staff."
+msgstr "Odoo-nun interaktiv turları (yeni istifadəçilərə yol göstərən göstəricilər). Standart olaraq söndürülüb: restoran işçilərini çaşdırır."

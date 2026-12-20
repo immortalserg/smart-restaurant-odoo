@@ -148,3 +148,14 @@ msgstr "Categorias do PDV"
 #: model:ir.ui.menu,name:smart_restaurant_base.menu_sr_users
 msgid "Users and Roles"
 msgstr "Utilizadores e funções"
+
+#. module: smart_restaurant_base
+#: model:ir.model.fields,field_description:smart_restaurant_base.field_res_config_settings__sr_onboarding
+#: model_terms:ir.ui.view,arch_db:smart_restaurant_base.res_config_settings_view_form
+msgid "Odoo onboarding tips"
+msgstr "Dicas de introdução do Odoo"
+
+#. module: smart_restaurant_base
+#: model_terms:ir.ui.view,arch_db:smart_restaurant_base.res_config_settings_view_form
+msgid "Odoo's interactive tours (pointers that guide new users). Off by default: they confuse restaurant staff."
+msgstr "Visitas interativas do Odoo (indicadores para novos utilizadores). Desativadas por omissão: confundem o pessoal do restaurante."

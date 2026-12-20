@@ -10,7 +10,7 @@
                     <setting id="sr_pos_modifiers" string="Dish modifiers"
                              help="When a dish is chosen in the POS, the cashier ticks Without (ingredients marked Removable in the recipe) and Extras (paid extras of the dish). They are kept up to date automatically when recipes change.">
                         <button name="action_sr_sync_modifiers" type="object" string="Rebuild modifiers"
-                                class="btn-link" icon="oi-arrow-right"/>
+                                class="btn-link" icon="east"/>
                     </setting>
                 </block>
             </xpath>

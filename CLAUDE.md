@@ -49,6 +49,11 @@ Decisions already made — do not reopen without the user asking:
   token (POS users only); catalog and translate: their actions (POS managers). Odoo 20 has no
   Font Awesome: icons are `<i class="oi" data-icon="<material symbol name>"/>`, view buttons
   `icon="check"`.
+- Onboarding (`smart_restaurant_base` 20.0.0.2.1): Odoo's interactive tours are off.
+  `res.users._compute_tour_enabled` forces False unless param `smart_restaurant_base.onboarding`
+  (setting "Odoo onboarding tips"); install and setting change call `_sr_apply_onboarding`.
+  With tours off the web client clears a tour stuck in localStorage (a stale
+  `web_tour.interactive` bundle after an upgrade raised "TourInteractive undefined").
 - `smart_restaurant_kds`: model `sr.kds.station` (name, sequence, active, color,
   company, `pos_config_ids`, `pos_category_ids`), unique name per company, multi-company
   rule, list/form views, menu Point of Sale → Configuration → Kitchen Stations.
@@ -165,7 +170,7 @@ Decisions already made — do not reopen without the user asking:
   `action_set_state(…, "done")`, text badge on floor tables (`pos_restaurant.floor_screen_element`).
   Kitchen menu order: Kitchen Tickets first (the app opens its first menu; Kitchen Screen is
   an `act_url` opening a new window, so it must not be first).
-- 100 module tests (roles, routing, uniqueness, access, translation rules with mocked
+- 102 module tests (roles, routing, uniqueness, access, translation rules with mocked
   LibreTranslate), green locally on Odoo 20.0 source and in GitHub Actions (`odoo:20`).
 - Installed by the owner on the Home Assistant test instance.
 

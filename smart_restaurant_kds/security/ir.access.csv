@@ -5,3 +5,10 @@ access_sr_kds_station_pos_user,sr.kds.station.pos_user,sr.kds.station,point_of_s
 access_sr_kds_station_manager,sr.kds.station.manager,sr.kds.station,smart_restaurant_base.group_manager,crud,
 access_sr_kds_station_pos_manager,sr.kds.station.pos_manager,sr.kds.station,point_of_sale.group_pos_manager,crud,
 rule_sr_kds_station_company,KDS station multi-company,sr.kds.station,,crud,"[('company_id', 'in', company_ids)]"
+access_sr_kds_ticket_cook,sr.kds.ticket.cook,sr.kds.ticket,smart_restaurant_base.group_cook,r,
+access_sr_kds_ticket_pos_user,sr.kds.ticket.pos_user,sr.kds.ticket,point_of_sale.group_pos_user,r,
+access_sr_kds_ticket_pos_manager,sr.kds.ticket.pos_manager,sr.kds.ticket,point_of_sale.group_pos_manager,rud,
+access_sr_kds_ticket_line_cook,sr.kds.ticket.line.cook,sr.kds.ticket.line,smart_restaurant_base.group_cook,r,
+access_sr_kds_ticket_line_pos_user,sr.kds.ticket.line.pos_user,sr.kds.ticket.line,point_of_sale.group_pos_user,r,
+access_sr_kds_ticket_line_pos_manager,sr.kds.ticket.line.pos_manager,sr.kds.ticket.line,point_of_sale.group_pos_manager,rud,
+rule_sr_kds_ticket_company,KDS ticket multi-company,sr.kds.ticket,,crud,"[('company_id', 'in', company_ids)]"

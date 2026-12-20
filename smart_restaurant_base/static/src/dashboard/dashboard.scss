@@ -1,0 +1,85 @@
+.o_sr_dashboard {
+    background: #f4f5f7;
+
+    .o_sr_kpi {
+        min-width: 9rem;
+        border-radius: 12px;
+        border: 1px solid #e3e5e8;
+    }
+
+    .o_sr_kpi_value {
+        font-size: 1.8rem;
+        font-weight: 800;
+        line-height: 1.2;
+    }
+
+    .o_sr_kpi_new .o_sr_kpi_value {
+        color: #2563eb;
+    }
+
+    .o_sr_kpi_preparing .o_sr_kpi_value {
+        color: #d97706;
+    }
+
+    .o_sr_kpi_ready .o_sr_kpi_value {
+        color: #15803d;
+    }
+
+    .o_sr_kpi_late .o_sr_kpi_value {
+        color: #dc2626;
+    }
+
+    .o_sr_tiles {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+        gap: 12px;
+    }
+
+    .o_sr_tile {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        min-height: 4.5rem;
+        background: #fff;
+        border: 1px solid #e3e5e8;
+        border-radius: 12px;
+        box-shadow: 0 1px 2px rgba(16, 24, 40, 0.06);
+        padding: 12px 14px;
+        position: relative;
+
+        &:hover {
+            border-color: #2563eb;
+        }
+    }
+
+    .o_sr_tile_icon {
+        font-size: 1.5rem;
+        width: 2rem;
+        text-align: center;
+        color: #2563eb;
+    }
+
+    .o_sr_tile_text {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+    }
+
+    .o_sr_tile_label {
+        font-weight: 600;
+        font-size: 1.02rem;
+    }
+
+    .o_sr_tile_desc {
+        color: #6b7280;
+        font-size: 0.85rem;
+    }
+
+    .o_sr_tile_ext {
+        position: absolute;
+        top: 8px;
+        right: 10px;
+        color: #9ca3af;
+        font-size: 0.8rem;
+    }
+}

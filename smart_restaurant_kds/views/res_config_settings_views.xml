@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.smart.restaurant.kds</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="smart_restaurant_base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//block[@id='sr_general_section']" position="after">
+                <block title="Kitchen" id="sr_kitchen_section">
+                    <setting id="sr_kds_enabled" string="Kitchen display (KDS)"
+                             help="Orders go to the kitchen screens and the cashier sees when they are ready. Turn off when the cashier is also the cook.">
+                        <field name="sr_kds_enabled"/>
+                        <div class="mt-2" invisible="not sr_kds_enabled">
+                            <button name="%(smart_restaurant_kds.action_sr_kds_station)d" type="action"
+                                    string="Kitchen stations" class="btn-link" icon="east"/>
+                        </div>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>

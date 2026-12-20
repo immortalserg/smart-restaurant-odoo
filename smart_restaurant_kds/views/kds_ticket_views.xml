@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_sr_kds_screen" model="ir.actions.act_url">
+        <field name="name">Kitchen Screen</field>
+        <field name="url">/smartrestaurant/kds</field>
+        <field name="target">new</field>
+    </record>
+
+    <record id="view_sr_kds_ticket_list" model="ir.ui.view">
+        <field name="name">sr.kds.ticket.list</field>
+        <field name="model">sr.kds.ticket</field>
+        <field name="arch" type="xml">
+            <list string="Kitchen Tickets" create="false" edit="false"
+                  decoration-info="state == 'new'" decoration-warning="state == 'preparing'"
+                  decoration-success="state == 'ready'" decoration-muted="state == 'done'">
+                <field name="create_date" string="Sent"/>
+                <field name="number"/>
+                <field name="station_id"/>
+                <field name="table_name"/>
+                <field name="preset_name"/>
+                <field name="customer_name" optional="hide"/>
+                <field name="state" widget="badge"/>
+                <field name="preparing_date" optional="hide"/>
+                <field name="ready_date" optional="show"/>
+                <field name="ready_uid" optional="hide"/>
+                <field name="done_date" optional="hide"/>
+                <field name="pos_order_id" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_sr_kds_ticket_form" model="ir.ui.view">
+        <field name="name">sr.kds.ticket.form</field>
+        <field name="model">sr.kds.ticket</field>
+        <field name="arch" type="xml">
+            <form string="Kitchen Ticket" create="false" edit="false">
+                <header>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="number"/>
+                            <field name="station_id"/>
+                            <field name="pos_order_id"/>
+                            <field name="table_name"/>
+                            <field name="preset_name"/>
+                            <field name="customer_name"/>
+                        </group>
+                        <group>
+                            <field name="create_date" string="Sent"/>
+                            <field name="preparing_date"/>
+                            <field name="preparing_uid"/>
+                            <field name="ready_date"/>
+                            <field name="ready_uid"/>
+                            <field name="done_date"/>
+                            <field name="done_uid"/>
+                        </group>
+                    </group>
+                    <field name="line_ids">
+                        <list>
+                            <field name="quantity"/>
+                            <field name="name"/>
+                            <field name="note"/>
+                            <field name="cancelled"/>
+                        </list>
+                    </field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_sr_kds_ticket_search" model="ir.ui.view">
+        <field name="name">sr.kds.ticket.search</field>
+        <field name="model">sr.kds.ticket</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="number"/>
+                <field name="station_id"/>
+                <field name="pos_order_id"/>
+                <filter name="open" string="Open" domain="[('state', '!=', 'done')]"/>
+                <filter name="today" string="Today"
+                        domain="[('create_date', '>=', (context_today()).strftime('%Y-%m-%d'))]"/>
+                <separator/>
+                <filter name="group_state" string="State" context="{'group_by': 'state'}"/>
+                <filter name="group_station" string="Station" context="{'group_by': 'station_id'}"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_sr_kds_ticket" model="ir.actions.act_window">
+        <field name="name">Kitchen Tickets</field>
+        <field name="res_model">sr.kds.ticket</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_today': 1}</field>
+    </record>
+
+    <!-- Not first: the app opens its first menu, and this one opens a new window -->
+    <menuitem id="menu_sr_kds_screen"
+              name="Kitchen Screen"
+              parent="smart_restaurant_base.menu_sr_kitchen"
+              action="action_sr_kds_screen"
+              sequence="20"/>
+    <menuitem id="menu_sr_kds_ticket"
+              name="Kitchen Tickets"
+              parent="smart_restaurant_base.menu_sr_kitchen"
+              action="action_sr_kds_ticket"
+              sequence="1"/>
+</odoo>

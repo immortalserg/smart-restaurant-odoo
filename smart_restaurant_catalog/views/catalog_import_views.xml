@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_sr_catalog_import_form" model="ir.ui.view">
+        <field name="name">sr.catalog.import.form</field>
+        <field name="model">sr.catalog.import</field>
+        <field name="arch" type="xml">
+            <form string="Import catalog">
+                <field name="state" invisible="1"/>
+                <div invisible="state != 'upload'">
+                    <p>Upload an Excel (.xlsx) or JSON file with ingredients, dishes and recipes.
+                       Download an export first to get a ready template.</p>
+                    <group>
+                        <field name="file" filename="filename" required="state == 'upload'"/>
+                        <field name="filename" invisible="1"/>
+                        <field name="update_existing"/>
+                    </group>
+                </div>
+                <div invisible="state == 'upload'">
+                    <div class="alert alert-info" role="status" invisible="not summary">
+                        <field name="summary" nolabel="1"/>
+                    </div>
+                    <div class="alert alert-warning" role="alert" invisible="not file_errors">
+                        <field name="file_errors" nolabel="1"/>
+                    </div>
+                    <field name="line_ids" readonly="state == 'done'">
+                        <list editable="bottom" create="false" delete="false"
+                              decoration-danger="status == 'error' or result == 'failed'"
+                              decoration-muted="status == 'unchanged'"
+                              decoration-success="result == 'done'">
+                            <field name="to_apply" readonly="status in ('error', 'unchanged')"/>
+                            <field name="kind" readonly="1"/>
+                            <field name="name" readonly="1"/>
+                            <field name="category" readonly="1"/>
+                            <field name="uom" readonly="1"/>
+                            <field name="price" readonly="1"/>
+                            <field name="recipe_summary" readonly="1" optional="show"/>
+                            <field name="ref" readonly="1" optional="hide"/>
+                            <field name="status" readonly="1" widget="badge"
+                                   decoration-success="status == 'create'"
+                                   decoration-warning="status == 'update'"
+                                   decoration-danger="status == 'error'"/>
+                            <field name="changes" readonly="1"/>
+                            <field name="error" readonly="1"/>
+                            <field name="result" readonly="1" optional="show"/>
+                        </list>
+                    </field>
+                </div>
+                <footer>
+                    <button name="action_preview" type="object" string="Preview" class="btn-primary"
+                            invisible="state != 'upload'"/>
+                    <button name="action_apply" type="object" string="Apply" class="btn-primary"
+                            invisible="state != 'preview'"/>
+                    <button name="action_back" type="object" string="Back" invisible="state != 'preview'"/>
+                    <button string="Close" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_sr_catalog_import" model="ir.actions.act_window">
+        <field name="name">Import catalog</field>
+        <field name="res_model">sr.catalog.import</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

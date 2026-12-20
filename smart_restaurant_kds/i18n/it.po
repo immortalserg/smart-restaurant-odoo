@@ -1,0 +1,206 @@
+# Translation of SmartRestaurant KDS
+msgid ""
+msgstr ""
+"Project-Id-Version: smart_restaurant_kds 20.0\n"
+"Language: it\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#. module: smart_restaurant_kds
+#. odoo-python
+#: code:addons/smart_restaurant_kds/controllers/main.py:0
+#: model_terms:ir.ui.view,arch_db:smart_restaurant_kds.res_config_settings_view_form
+msgid "Kitchen"
+msgstr "Cucina"
+
+#. module: smart_restaurant_kds
+#. odoo-python
+#: code:addons/smart_restaurant_kds/controllers/main.py:0
+msgid "All stations"
+msgstr "Tutte le postazioni"
+
+#. module: smart_restaurant_kds
+#. odoo-python
+#: code:addons/smart_restaurant_kds/controllers/main.py:0
+msgid "New"
+msgstr "Nuovi"
+
+#. module: smart_restaurant_kds
+#. odoo-javascript
+#. odoo-python
+#: code:addons/smart_restaurant_kds/controllers/main.py:0
+#: code:addons/smart_restaurant_kds/static/src/pos/kitchen_status.js:0
+msgid "Preparing"
+msgstr "In preparazione"
+
+#. module: smart_restaurant_kds
+#. odoo-javascript
+#. odoo-python
+#: code:addons/smart_restaurant_kds/controllers/main.py:0
+#: code:addons/smart_restaurant_kds/static/src/pos/kitchen_status.js:0
+msgid "Ready"
+msgstr "Pronto"
+
+#. module: smart_restaurant_kds
+#. odoo-python
+#: code:addons/smart_restaurant_kds/controllers/main.py:0
+msgid "Start"
+msgstr "Inizia"
+
+#. module: smart_restaurant_kds
+#. odoo-javascript
+#. odoo-python
+#: code:addons/smart_restaurant_kds/controllers/main.py:0
+#: code:addons/smart_restaurant_kds/static/src/pos/kitchen_status.js:0
+msgid "Handed over"
+msgstr "Consegnato"
+
+#. module: smart_restaurant_kds
+#. odoo-python
+#: code:addons/smart_restaurant_kds/controllers/main.py:0
+msgid "Table"
+msgstr "Tavolo"
+
+#. module: smart_restaurant_kds
+#. odoo-python
+#: code:addons/smart_restaurant_kds/controllers/main.py:0
+msgid "cancelled"
+msgstr "annullato"
+
+#. module: smart_restaurant_kds
+#. odoo-python
+#: code:addons/smart_restaurant_kds/controllers/main.py:0
+msgid "No orders"
+msgstr "Nessun ordine"
+
+#. module: smart_restaurant_kds
+#. odoo-python
+#: code:addons/smart_restaurant_kds/controllers/main.py:0
+msgid "No connection to Odoo"
+msgstr "Nessuna connessione a Odoo"
+
+#. module: smart_restaurant_kds
+#. odoo-python
+#: code:addons/smart_restaurant_kds/controllers/main.py:0
+msgid "Back"
+msgstr "Indietro"
+
+#. module: smart_restaurant_kds
+#. odoo-javascript
+#: code:addons/smart_restaurant_kds/static/src/pos/kitchen_status.js:0
+msgid "In the kitchen"
+msgstr "In cucina"
+
+#. module: smart_restaurant_kds
+#. odoo-javascript
+#: code:addons/smart_restaurant_kds/static/src/pos/kitchen_status.js:0
+msgid "table %s"
+msgstr "tavolo %s"
+
+#. module: smart_restaurant_kds
+#. odoo-javascript
+#: code:addons/smart_restaurant_kds/static/src/pos/kitchen_status.js:0
+msgid "Order %(number)s is ready — %(where)s"
+msgstr "Ordine %(number)s pronto — %(where)s"
+
+#. module: smart_restaurant_kds
+#. odoo-javascript
+#: code:addons/smart_restaurant_kds/static/src/pos/kitchen_status.js:0
+msgid "Order %(number)s is ready"
+msgstr "Ordine %(number)s pronto"
+
+#. module: smart_restaurant_kds
+#. odoo-python
+#: code:addons/smart_restaurant_kds/models/dashboard.py:0
+msgid "Kitchen screen: all stations"
+msgstr "Schermo cucina: tutte le postazioni"
+
+#. module: smart_restaurant_kds
+#. odoo-python
+#: code:addons/smart_restaurant_kds/models/dashboard.py:0
+msgid "Every ticket on one screen"
+msgstr "Tutti i ticket su uno schermo"
+
+#. module: smart_restaurant_kds
+#. odoo-python
+#: code:addons/smart_restaurant_kds/models/dashboard.py:0
+#, python-format
+msgid "Kitchen screen: %s"
+msgstr "Schermo cucina: %s"
+
+#. module: smart_restaurant_kds
+#. odoo-python
+#: code:addons/smart_restaurant_kds/models/dashboard.py:0
+msgid "Opens in a new window, for a kitchen tablet"
+msgstr "Si apre in una nuova finestra, per un tablet in cucina"
+
+#. module: smart_restaurant_kds
+#. odoo-python
+#: code:addons/smart_restaurant_kds/models/dashboard.py:0
+msgid "Kitchen tickets"
+msgstr "Ticket cucina"
+
+#. module: smart_restaurant_kds
+#. odoo-python
+#: code:addons/smart_restaurant_kds/models/dashboard.py:0
+msgid "History and states of the tickets"
+msgstr "Storico e stati dei ticket"
+
+#. module: smart_restaurant_kds
+#. odoo-python
+#: code:addons/smart_restaurant_kds/models/dashboard.py:0
+#: model_terms:ir.ui.view,arch_db:smart_restaurant_kds.res_config_settings_view_form
+msgid "Kitchen stations"
+msgstr "Postazioni cucina"
+
+#. module: smart_restaurant_kds
+#. odoo-python
+#: code:addons/smart_restaurant_kds/models/dashboard.py:0
+msgid "Which categories go to which screen"
+msgstr "Quali categorie su quale schermo"
+
+#. module: smart_restaurant_kds
+#. odoo-python
+#: code:addons/smart_restaurant_kds/models/dashboard.py:0
+msgid "New in the kitchen"
+msgstr "Nuovi in cucina"
+
+#. module: smart_restaurant_kds
+#. odoo-python
+#: code:addons/smart_restaurant_kds/models/dashboard.py:0
+msgid "Ready to hand over"
+msgstr "Pronti da consegnare"
+
+#. module: smart_restaurant_kds
+#. odoo-python
+#: code:addons/smart_restaurant_kds/models/dashboard.py:0
+msgid "Waiting over 15 min"
+msgstr "In attesa da oltre 15 min"
+
+#. module: smart_restaurant_kds
+#: model:ir.ui.menu,name:smart_restaurant_kds.menu_sr_app_kds_station
+#: model:ir.ui.menu,name:smart_restaurant_kds.menu_sr_kds_station
+msgid "Kitchen Stations"
+msgstr "Postazioni cucina"
+
+#. module: smart_restaurant_kds
+#: model:ir.ui.menu,name:smart_restaurant_kds.menu_sr_kds_screen
+msgid "Kitchen Screen"
+msgstr "Schermo cucina"
+
+#. module: smart_restaurant_kds
+#: model:ir.ui.menu,name:smart_restaurant_kds.menu_sr_kds_ticket
+msgid "Kitchen Tickets"
+msgstr "Ticket cucina"
+
+#. module: smart_restaurant_kds
+#: model:ir.model.fields,field_description:smart_restaurant_kds.field_res_config_settings__sr_kds_enabled
+#: model_terms:ir.ui.view,arch_db:smart_restaurant_kds.res_config_settings_view_form
+msgid "Kitchen display (KDS)"
+msgstr "Schermo cucina (KDS)"
+
+#. module: smart_restaurant_kds
+#: model_terms:ir.ui.view,arch_db:smart_restaurant_kds.res_config_settings_view_form
+msgid "Orders go to the kitchen screens and the cashier sees when they are ready. Turn off when the cashier is also the cook."
+msgstr "Gli ordini vanno agli schermi della cucina e il cassiere vede quando sono pronti. Disattivare se il cassiere è anche il cuoco."

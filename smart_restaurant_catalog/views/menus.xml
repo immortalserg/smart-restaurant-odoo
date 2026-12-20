@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_sr_ingredients"
+              name="Ingredients"
+              parent="smart_restaurant_base.menu_sr_catalog"
+              action="action_sr_ingredients"
+              sequence="15"/>
+    <menuitem id="menu_sr_recipes"
+              name="Recipes"
+              parent="smart_restaurant_base.menu_sr_catalog"
+              action="action_sr_recipes"
+              sequence="25"/>
+    <menuitem id="menu_sr_catalog_import"
+              name="Import"
+              parent="smart_restaurant_base.menu_sr_catalog"
+              action="action_sr_catalog_import"
+              sequence="40"/>
+    <menuitem id="menu_sr_catalog_export"
+              name="Export"
+              parent="smart_restaurant_base.menu_sr_catalog"
+              action="action_sr_catalog_export"
+              sequence="45"/>
+    <menuitem id="menu_sr_catalog_photos"
+              name="Upload Photos"
+              parent="smart_restaurant_base.menu_sr_catalog"
+              action="action_sr_catalog_photo_upload"
+              sequence="50"/>
+    <menuitem id="menu_sr_photo_folder"
+              name="Photo Folder"
+              parent="smart_restaurant_base.menu_sr_catalog"
+              action="action_sr_photo_file"
+              sequence="55"/>
+</odoo>

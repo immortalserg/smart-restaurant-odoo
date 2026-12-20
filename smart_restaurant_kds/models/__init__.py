@@ -1,1 +1,1 @@
-from . import kds_station
+from . import dashboard, kds_station, kds_ticket, pos_config, settings

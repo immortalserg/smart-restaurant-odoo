@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="product_template_form_view_sr_catalog" model="ir.ui.view">
+        <field name="name">product.template.form.sr.catalog</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//span[@name='purchase_option']" position="after">
+                <span name="sr_ingredient_option" class="d-inline-flex">
+                    <field name="sr_is_ingredient" widget="boolean_checkbox" class="w-auto"/>
+                    <label for="sr_is_ingredient"/>
+                </span>
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page string="Paid extras" name="sr_extras" invisible="sr_is_ingredient or not available_in_pos">
+                    <field name="sr_extra_ids">
+                        <list editable="bottom">
+                            <field name="sequence" widget="handle"/>
+                            <field name="ingredient_id" domain="[('product_tmpl_id.sr_is_ingredient', '=', True)]"/>
+                            <field name="quantity"/>
+                            <field name="uom_id" options="{'no_create': True}"/>
+                            <field name="extra_price"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="mrp_bom_form_view_sr_catalog" model="ir.ui.view">
+        <field name="name">mrp.bom.form.sr.catalog</field>
+        <field name="model">mrp.bom</field>
+        <field name="inherit_id" ref="mrp.mrp_bom_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='bom_line_ids']/list/field[@name='product_qty']" position="after">
+                <field name="sr_removable" optional="show"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="action_sr_ingredients" model="ir.actions.act_window">
+        <field name="name">Ingredients</field>
+        <field name="res_model">product.template</field>
+        <field name="view_mode">list,kanban,form</field>
+        <field name="domain">[('sr_is_ingredient', '=', True)]</field>
+        <field name="context">{
+            'default_sr_is_ingredient': True,
+            'default_type': 'consu',
+            'default_is_storable': True,
+            'default_sale_ok': False,
+            'default_available_in_pos': False,
+        }</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Add your first ingredient</p>
+            <p>Ingredients are used in dish recipes and are not sold in the Point of Sale.
+               You can also import them: Catalog → Import / Export.</p>
+        </field>
+    </record>
+
+    <record id="action_sr_recipes" model="ir.actions.act_window">
+        <field name="name">Recipes</field>
+        <field name="res_model">mrp.bom</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('type', '=', 'phantom')]</field>
+        <field name="context">{'default_type': 'phantom'}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No recipes yet</p>
+            <p>A recipe is a kit bill of materials: selling the dish consumes its ingredients.</p>
+        </field>
+    </record>
+</odoo>

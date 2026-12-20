@@ -1,0 +1,90 @@
+# Translation of smart_restaurant_catalog
+msgid ""
+msgstr ""
+"Project-Id-Version: smart_restaurant_catalog 20.0\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#. module: smart_restaurant_catalog
+#. odoo-python
+#: code:addons/smart_restaurant_catalog/models/dashboard.py:0
+#: model:ir.ui.menu,name:smart_restaurant_catalog.menu_sr_ingredients
+msgid "Ingredients"
+msgstr "Ingredientes"
+
+#. module: smart_restaurant_catalog
+#. odoo-python
+#: code:addons/smart_restaurant_catalog/models/dashboard.py:0
+#: model:ir.ui.menu,name:smart_restaurant_catalog.menu_sr_recipes
+msgid "Recipes"
+msgstr "Recetas"
+
+#. module: smart_restaurant_catalog
+#. odoo-python
+#: code:addons/smart_restaurant_catalog/models/dashboard.py:0
+msgid "Ingredients of each dish, removable ones"
+msgstr "Ingredientes de cada plato, los que se pueden quitar"
+
+#. module: smart_restaurant_catalog
+#. odoo-python
+#: code:addons/smart_restaurant_catalog/models/dashboard.py:0
+msgid "Import catalog"
+msgstr "Importar catálogo"
+
+#. module: smart_restaurant_catalog
+#. odoo-python
+#: code:addons/smart_restaurant_catalog/models/dashboard.py:0
+msgid "XLSX or JSON: ingredients, dishes, recipes"
+msgstr "XLSX o JSON: ingredientes, platos, recetas"
+
+#. module: smart_restaurant_catalog
+#. odoo-python
+#: code:addons/smart_restaurant_catalog/models/dashboard.py:0
+msgid "Export catalog"
+msgstr "Exportar catálogo"
+
+#. module: smart_restaurant_catalog
+#. odoo-python
+#: code:addons/smart_restaurant_catalog/models/dashboard.py:0
+msgid "Upload photos"
+msgstr "Subir fotos"
+
+#. module: smart_restaurant_catalog
+#. odoo-python
+#: code:addons/smart_restaurant_catalog/models/dashboard.py:0
+msgid "Files or ZIP, matched by name"
+msgstr "Archivos o ZIP, asociados por nombre"
+
+#. module: smart_restaurant_catalog
+#. odoo-python
+#: code:addons/smart_restaurant_catalog/models/dashboard.py:0
+msgid "Photo folder"
+msgstr "Carpeta de fotos"
+
+#. module: smart_restaurant_catalog
+#. odoo-python
+#: code:addons/smart_restaurant_catalog/models/dashboard.py:0
+msgid "Pictures from the shared folder"
+msgstr "Imágenes de la carpeta compartida"
+
+#. module: smart_restaurant_catalog
+#: model:ir.ui.menu,name:smart_restaurant_catalog.menu_sr_catalog_import
+msgid "Import"
+msgstr "Importar"
+
+#. module: smart_restaurant_catalog
+#: model:ir.ui.menu,name:smart_restaurant_catalog.menu_sr_catalog_export
+msgid "Export"
+msgstr "Exportar"
+
+#. module: smart_restaurant_catalog
+#: model:ir.ui.menu,name:smart_restaurant_catalog.menu_sr_catalog_photos
+msgid "Upload Photos"
+msgstr "Subir fotos"
+
+#. module: smart_restaurant_catalog
+#: model:ir.ui.menu,name:smart_restaurant_catalog.menu_sr_photo_folder
+msgid "Photo Folder"
+msgstr "Carpeta de fotos"

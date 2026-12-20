@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_sr_menu" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.sr.menu</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="smart_restaurant_base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//app[@name='smart_restaurant_base']" position="inside">
+                <block title="Menu screens" id="sr_menu_section">
+                    <setting id="sr_menu_board" string="Menu screen for guests"
+                             help="Open this address on a screen (Fully Kiosk, Home Assistant Webpage card, browser). Dishes, prices and photos update by themselves.">
+                        <field name="sr_menu_board_url" widget="CopyClipboardChar" readonly="1"/>
+                        <div class="text-muted small mt8">
+                            Options: <code>langs=ru_RU,fr_FR,de_DE</code> (languages in turn),
+                            <code>rotate=20</code> (seconds per language), <code>categories=1,2</code>,
+                            <code>columns=3</code>, <code>theme=light</code>, <code>photos=0</code>,
+                            <code>descriptions=0</code>, <code>title=...</code>.
+                        </div>
+                    </setting>
+                    <setting id="sr_menu_token" string="Access token"
+                             help="Needed by menu screens and the menu API (JSON, photos). It gives access to the menu only.">
+                        <field name="sr_menu_token" widget="CopyClipboardChar"/>
+                        <button name="action_sr_menu_new_token" type="object" string="New token"
+                                class="btn-link" icon="east"
+                                confirm="Screens using the old token will stop working. Continue?"/>
+                    </setting>
+                    <setting id="sr_menu_public" string="Menu without token"
+                             help="Only for a trusted local network: anybody who can reach Odoo can read the menu.">
+                        <field name="sr_menu_public"/>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>

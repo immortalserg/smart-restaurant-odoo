@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- SmartRestaurant app: everything for running the restaurant in one place.
+         It opens the dashboard, whose buttons follow the rights of the user. -->
+    <record id="action_sr_dashboard" model="ir.actions.client">
+        <field name="name">SmartRestaurant</field>
+        <field name="tag">smart_restaurant_base.dashboard</field>
+    </record>
+
+    <menuitem id="menu_sr_root"
+              name="SmartRestaurant"
+              action="action_sr_dashboard"
+              groups="group_cook,group_cashier,group_manager,point_of_sale.group_pos_user"
+              web_icon="smart_restaurant_base,static/description/icon.png"
+              sequence="49"/>
+
+    <menuitem id="menu_sr_dashboard"
+              name="Dashboard"
+              parent="menu_sr_root"
+              action="action_sr_dashboard"
+              sequence="1"/>
+
+    <!-- Kitchen: filled by smart_restaurant_kds. -->
+    <menuitem id="menu_sr_kitchen" name="Kitchen" parent="menu_sr_root" sequence="10"
+              groups="group_cook,point_of_sale.group_pos_user"/>
+
+    <menuitem id="menu_sr_catalog" name="Catalog" parent="menu_sr_root" sequence="20"
+              groups="point_of_sale.group_pos_manager"/>
+    <menuitem id="menu_sr_products"
+              name="Products"
+              parent="menu_sr_catalog"
+              action="point_of_sale.product_template_action_pos_product"
+              sequence="10"/>
+    <menuitem id="menu_sr_pos_categories"
+              name="POS Categories"
+              parent="menu_sr_catalog"
+              action="point_of_sale.product_pos_category_action"
+              sequence="20"/>
+
+    <menuitem id="menu_sr_config" name="Configuration" parent="menu_sr_root" sequence="90"
+              groups="point_of_sale.group_pos_manager"/>
+
+    <record id="action_sr_settings" model="ir.actions.act_window">
+        <field name="name">Settings</field>
+        <field name="res_model">res.config.settings</field>
+        <field name="view_mode">form</field>
+        <field name="context">{'module': 'smart_restaurant_base', 'bin_size': False}</field>
+    </record>
+
+    <menuitem id="menu_sr_settings"
+              name="Settings"
+              parent="menu_sr_config"
+              action="action_sr_settings"
+              groups="base.group_system"
+              sequence="10"/>
+    <menuitem id="menu_sr_points_of_sale"
+              name="Points of Sale"
+              parent="menu_sr_config"
+              action="point_of_sale.action_pos_config_tree"
+              sequence="20"/>
+    <menuitem id="menu_sr_users"
+              name="Users and Roles"
+              parent="menu_sr_config"
+              action="base.action_res_users"
+              groups="base.group_erp_manager"
+              sequence="30"/>
+    <menuitem id="menu_sr_languages"
+              name="Languages"
+              parent="menu_sr_config"
+              action="base.res_lang_act_window"
+              groups="base.group_system"
+              sequence="40"/>
+</odoo>

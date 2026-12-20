@@ -1,0 +1,161 @@
+# Translation of smart_restaurant_base
+msgid ""
+msgstr ""
+"Project-Id-Version: smart_restaurant_base 20.0\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#. module: smart_restaurant_base
+#: model:ir.ui.menu,name:smart_restaurant_base.menu_sr_dashboard
+msgid "Dashboard"
+msgstr "لوحة المعلومات"
+
+#. module: smart_restaurant_base
+#. odoo-python
+#: code:addons/smart_restaurant_base/models/dashboard.py:0
+msgid "Point of Sale"
+msgstr "نقطة البيع"
+
+#. module: smart_restaurant_base
+#. odoo-python
+#: code:addons/smart_restaurant_base/models/dashboard.py:0
+#: model:ir.ui.menu,name:smart_restaurant_base.menu_sr_kitchen
+msgid "Kitchen"
+msgstr "المطبخ"
+
+#. module: smart_restaurant_base
+#. odoo-python
+#: code:addons/smart_restaurant_base/models/dashboard.py:0
+msgid "Screens"
+msgstr "الشاشات"
+
+#. module: smart_restaurant_base
+#. odoo-python
+#: code:addons/smart_restaurant_base/models/dashboard.py:0
+#: model:ir.ui.menu,name:smart_restaurant_base.menu_sr_catalog
+msgid "Catalog"
+msgstr "الكتالوج"
+
+#. module: smart_restaurant_base
+#. odoo-python
+#: code:addons/smart_restaurant_base/models/dashboard.py:0
+#: model:ir.ui.menu,name:smart_restaurant_base.menu_sr_config
+msgid "Configuration"
+msgstr "الإعدادات"
+
+#. module: smart_restaurant_base
+#. odoo-python
+#: code:addons/smart_restaurant_base/models/dashboard.py:0
+msgid "Register open"
+msgstr "الصندوق مفتوح"
+
+#. module: smart_restaurant_base
+#. odoo-python
+#: code:addons/smart_restaurant_base/models/dashboard.py:0
+msgid "Register closed"
+msgstr "الصندوق مغلق"
+
+#. module: smart_restaurant_base
+#. odoo-python
+#: code:addons/smart_restaurant_base/models/dashboard.py:0
+msgid "Point of Sale dashboard"
+msgstr "لوحة نقطة البيع"
+
+#. module: smart_restaurant_base
+#. odoo-python
+#: code:addons/smart_restaurant_base/models/dashboard.py:0
+msgid "Open and close registers, sessions"
+msgstr "فتح وإغلاق الصناديق، الجلسات"
+
+#. module: smart_restaurant_base
+#. odoo-python
+#: code:addons/smart_restaurant_base/models/dashboard.py:0
+msgid "Orders"
+msgstr "الطلبات"
+
+#. module: smart_restaurant_base
+#. odoo-python
+#: code:addons/smart_restaurant_base/models/dashboard.py:0
+msgid "Orders of the points of sale"
+msgstr "طلبات نقاط البيع"
+
+#. module: smart_restaurant_base
+#. odoo-python
+#: code:addons/smart_restaurant_base/models/dashboard.py:0
+#: model:ir.ui.menu,name:smart_restaurant_base.menu_sr_products
+msgid "Products"
+msgstr "المنتجات"
+
+#. module: smart_restaurant_base
+#. odoo-python
+#: code:addons/smart_restaurant_base/models/dashboard.py:0
+msgid "Dishes and drinks sold in the POS"
+msgstr "الأطباق والمشروبات المباعة في نقطة البيع"
+
+#. module: smart_restaurant_base
+#. odoo-python
+#: code:addons/smart_restaurant_base/models/dashboard.py:0
+msgid "POS categories"
+msgstr "فئات نقطة البيع"
+
+#. module: smart_restaurant_base
+#. odoo-python
+#: code:addons/smart_restaurant_base/models/dashboard.py:0
+#: model:ir.ui.menu,name:smart_restaurant_base.menu_sr_settings
+msgid "Settings"
+msgstr "الإعدادات"
+
+#. module: smart_restaurant_base
+#. odoo-python
+#: code:addons/smart_restaurant_base/models/dashboard.py:0
+msgid "SmartRestaurant settings"
+msgstr "إعدادات SmartRestaurant"
+
+#. module: smart_restaurant_base
+#. odoo-python
+#: code:addons/smart_restaurant_base/models/dashboard.py:0
+#: model:ir.ui.menu,name:smart_restaurant_base.menu_sr_points_of_sale
+msgid "Points of Sale"
+msgstr "نقاط البيع"
+
+#. module: smart_restaurant_base
+#. odoo-python
+#: code:addons/smart_restaurant_base/models/dashboard.py:0
+msgid "Users and roles"
+msgstr "المستخدمون والأدوار"
+
+#. module: smart_restaurant_base
+#. odoo-python
+#: code:addons/smart_restaurant_base/models/dashboard.py:0
+msgid "Cooks, cashiers, managers"
+msgstr "الطهاة، أمناء الصندوق، المدراء"
+
+#. module: smart_restaurant_base
+#. odoo-python
+#: code:addons/smart_restaurant_base/models/dashboard.py:0
+#: model:ir.ui.menu,name:smart_restaurant_base.menu_sr_languages
+msgid "Languages"
+msgstr "اللغات"
+
+#. module: smart_restaurant_base
+#: model:ir.ui.menu,name:smart_restaurant_base.menu_sr_pos_categories
+msgid "POS Categories"
+msgstr "فئات نقطة البيع"
+
+#. module: smart_restaurant_base
+#: model:ir.ui.menu,name:smart_restaurant_base.menu_sr_users
+msgid "Users and Roles"
+msgstr "المستخدمون والأدوار"
+
+#. module: smart_restaurant_base
+#: model:ir.model.fields,field_description:smart_restaurant_base.field_res_config_settings__sr_onboarding
+#: model_terms:ir.ui.view,arch_db:smart_restaurant_base.res_config_settings_view_form
+msgid "Odoo onboarding tips"
+msgstr "تلميحات التعريف في Odoo"
+
+#. module: smart_restaurant_base
+#: model_terms:ir.ui.view,arch_db:smart_restaurant_base.res_config_settings_view_form
+msgid "Odoo's interactive tours (pointers that guide new users). Off by default: they confuse restaurant staff."
+msgstr "جولات Odoo التفاعلية (مؤشرات ترشد المستخدمين الجدد). معطلة افتراضيًا: فهي تربك موظفي المطعم."
